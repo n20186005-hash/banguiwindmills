@@ -1,5 +1,12 @@
 ---
 import { attraction } from '../config';
+import type { Language, SiteMessages } from '../i18n/ui';
+
+interface Props {
+  t: SiteMessages;
+  lang: Language;
+}
+
 const { t, lang } = Astro.props;
 const lat = attraction.lat;
 const lng = attraction.lng;
@@ -145,14 +152,130 @@ const lng = attraction.lng;
 </section>
 
 <script>
-  const widget = document.getElementById('weather-widget');
-  if (widget) {
+  import type { Language } from '../i18n/ui';
+
+  interface Forecast {
+    current: {
+      time?: string;
+      temperature_2m: number;
+      relative_humidity_2m: number;
+      apparent_temperature: number;
+      precipitation: number;
+      weather_code: number;
+      wind_speed_10m: number;
+    };
+    daily: {
+      time: string[];
+      weather_code: number[];
+      temperature_2m_max: number[];
+      temperature_2m_min: number[];
+      precipitation_probability_max: number[];
+      uv_index_max?: (number | null)[];
+    };
+    hourly?: { precipitation_probability?: (number | null)[] };
+  }
+
+  interface MarineForecast {
+    hourly: {
+      time: string[];
+      sea_level_height_msl: (number | null)[];
+      wave_height?: (number | null)[];
+    };
+  }
+
+  interface AdviceContext {
+    precipProbMax: number;
+    precipProbNow: number;
+    isLightRain: boolean;
+    isModRain: boolean;
+    isHeavyRain: boolean;
+    isThunder: boolean;
+    tempMax: number;
+    tempMin: number;
+    uvMax: number;
+    windLevel: number;
+    isClear: boolean;
+    isCloudy: boolean;
+    isFog: boolean;
+  }
+
+  interface AdviceRule {
+    test: (context: AdviceContext) => boolean;
+    out: Partial<Record<'travel' | 'activity' | 'carry' | 'risk', Record<Language, string>>>;
+  }
+
+  interface TideEvent {
+    i: number;
+    t: string;
+    v: number;
+    type: 'high' | 'low';
+  }
+
+  function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null;
+  }
+
+  function isNumber(value: unknown): value is number {
+    return typeof value === 'number' && Number.isFinite(value);
+  }
+
+  function isArrayOf<T>(value: unknown, check: (item: unknown) => item is T): value is T[] {
+    return Array.isArray(value) && value.every(check);
+  }
+
+  function isString(value: unknown): value is string {
+    return typeof value === 'string';
+  }
+
+  function isNullableNumber(value: unknown): value is number | null {
+    return value === null || isNumber(value);
+  }
+
+  function isForecast(value: unknown): value is Forecast {
+    if (!isRecord(value) || !isRecord(value.current) || !isRecord(value.daily)) return false;
+    const { current, daily, hourly } = value;
+    return (current.time === undefined || isString(current.time))
+      && ['temperature_2m', 'relative_humidity_2m', 'apparent_temperature', 'precipitation', 'weather_code', 'wind_speed_10m']
+        .every(key => isNumber(current[key]))
+      && isArrayOf(daily.time, isString)
+      && isArrayOf(daily.weather_code, isNumber)
+      && isArrayOf(daily.temperature_2m_max, isNumber)
+      && isArrayOf(daily.temperature_2m_min, isNumber)
+      && isArrayOf(daily.precipitation_probability_max, isNumber)
+      && (daily.uv_index_max === undefined || isArrayOf(daily.uv_index_max, isNullableNumber))
+      && (hourly === undefined || (isRecord(hourly)
+        && (hourly.precipitation_probability === undefined || isArrayOf(hourly.precipitation_probability, isNullableNumber))));
+  }
+
+  function isMarineForecast(value: unknown): value is MarineForecast {
+    if (!isRecord(value) || !isRecord(value.hourly)) return false;
+    const { hourly } = value;
+    return isArrayOf(hourly.time, isString)
+      && isArrayOf(hourly.sea_level_height_msl, isNullableNumber)
+      && (hourly.wave_height === undefined || isArrayOf(hourly.wave_height, isNullableNumber));
+  }
+
+  function element(id: string): HTMLElement {
+    const node = document.getElementById(id);
+    if (!node) throw new Error(`Missing weather element: ${id}`);
+    return node;
+  }
+
+  const root = document.getElementById('weather-widget');
+  if (root) {
+    const widget = root;
     const lat = widget.dataset.lat;
     const lng = widget.dataset.lng;
-    const lang = widget.dataset.lang || 'en';
+    const locale = widget.dataset.lang;
+    const lang: Language = locale === 'zh' || locale === 'fil' ? locale : 'en';
+    const widgetText = {
+      umbrella: widget.dataset.umb || '',
+      noUmbrella: widget.dataset.noumb || '',
+      today: widget.dataset.today || 'Today',
+    };
 
     // WMO weather code → localized description
-    const WMO = {
+    const WMO: Partial<Record<number, Record<Language, string>>> = {
       0: { en: 'Clear sky', zh: '晴朗', fil: 'Malinaw na langit' },
       1: { en: 'Mainly clear', zh: '大致晴朗', fil: 'Halos malinaw' },
       2: { en: 'Partly cloudy', zh: '局部多云', fil: 'Bahagyang maulap' },
@@ -182,7 +305,7 @@ const lng = attraction.lng;
       96: { en: 'Thunderstorm w/ hail', zh: '雷暴伴冰雹', fil: 'Kulog at yelo' },
       99: { en: 'Thunderstorm w/ hail', zh: '雷暴伴冰雹', fil: 'Kulog at yelo' },
     };
-    const ICON = {
+    const ICON: Partial<Record<number, string>> = {
       0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️', 45: '🌫️', 48: '🌫️',
       51: '🌦️', 53: '🌦️', 55: '🌦️', 56: '🌧️', 57: '🌧️',
       61: '🌧️', 63: '🌧️', 65: '🌧️', 66: '🌧️', 67: '🌧️',
@@ -190,8 +313,8 @@ const lng = attraction.lng;
       80: '🌦️', 81: '🌦️', 82: '⛈️', 85: '🌨️', 86: '🌨️',
       95: '⛈️', 96: '⛈️', 99: '⛈️',
     };
-    const d = (code) => (WMO[code] ? WMO[code][lang] || WMO[code].en : '—');
-    const ic = (code) => ICON[code] || '🌡️';
+    const d = (code: number) => WMO[code]?.[lang] ?? '—';
+    const ic = (code: number) => ICON[code] || '🌡️';
 
     // Localized UI titles
     const TXT = {
@@ -217,14 +340,14 @@ const lng = attraction.lng;
       tideActNow: { en: 'It is low tide now — great for beachcombing and reef photography.', zh: '当前正值低潮，是赶海、礁石拍摄的好时机。', fil: 'Low tide ngayon — magandang oras para sa baybayin at litrato sa bato.' },
       tideActNext: { en: 'Next low tide ~{t} — best for beachcombing & reef photos 1–2h around it.', zh: '下次低潮约 {t}，前后 1–2 小时适合赶海、礁石拍摄。', fil: 'Susunod na low tide ~{t} — maganda ang baybayin at litrato sa bato 1–2 oras bago/dahil.' },
     };
-    const L = (o) => (o ? (o[lang] || o.en) : '');
+    const L = <T,>(messages: Record<Language, T>): T => messages[lang];
 
     // Trilingual helper
-    const T = (en, zh, fil) => ({ en, zh, fil });
+    const T = (en: string, zh: string, fil: string) => ({ en, zh, fil });
 
     // --- Advice rule library (condition → tourist-facing text) ---
     // Each rule: test(ctx) → boolean; out: {travel?, activity?, carry?, risk?} (trilingual)
-    const RULES = [
+    const RULES: AdviceRule[] = [
       // 🌂 Precipitation
       {
         test: (c) => c.precipProbMax >= 60 || c.precipProbNow >= 60,
@@ -337,7 +460,7 @@ const lng = attraction.lng;
       },
     ];
 
-    function beaufort(kmh) {
+    function beaufort(kmh: number) {
       const s = [1, 5, 11, 19, 28, 38, 49, 61, 74, 88, 102, 117];
       let lvl = 0;
       for (let i = 0; i < s.length; i++) if (kmh > s[i]) lvl = i + 1;
@@ -348,7 +471,7 @@ const lng = attraction.lng;
     const CACHE_KEY = `bw-weather-${lat},${lng}`;
     const CACHE_TTL = 30 * 60 * 1000;
 
-    function render(data) {
+    function render(data: Forecast) {
       const cur = data.current;
       const daily = data.daily;
       const hourly = data.hourly;
@@ -371,19 +494,19 @@ const lng = attraction.lng;
       const isClear = code === 0;
       const isCloudy = [2, 3].includes(code);
 
-      const ctx = { code, isThunder, isHeavyRain, isModRain, isLightRain, isFog, isClear, isCloudy,
-        tempMax, tempMin, precipProbNow: nowPrecip || 0, precipProbMax, windKmh, windLevel, uvMax: uvMax || 0 };
+      const ctx: AdviceContext = { isThunder, isHeavyRain, isModRain, isLightRain, isFog, isClear, isCloudy,
+        tempMax, tempMin, precipProbNow: nowPrecip || 0, precipProbMax, windLevel, uvMax: uvMax || 0 };
 
       // Basic card
-      document.getElementById('w-temp').textContent = `${Math.round(cur.temperature_2m)}°`;
-      document.getElementById('w-feels').textContent = `${Math.round(cur.apparent_temperature)}°`;
-      document.getElementById('w-wind').textContent = `${Math.round(windKmh)} km/h · ${windLevel}级`;
-      document.getElementById('w-humidity').textContent = `${cur.relative_humidity_2m}%`;
-      document.getElementById('w-precip').textContent = nowPrecip != null ? `${nowPrecip}%` : '—';
-      document.getElementById('w-icon').textContent = ic(code);
-      document.getElementById('w-cond').textContent = d(code);
+      element('w-temp').textContent = `${Math.round(cur.temperature_2m)}°`;
+      element('w-feels').textContent = `${Math.round(cur.apparent_temperature)}°`;
+      element('w-wind').textContent = `${Math.round(windKmh)} km/h · ${lang === 'zh' ? `${windLevel}级` : lang === 'fil' ? `antas ${windLevel}` : `force ${windLevel}`}`;
+      element('w-humidity').textContent = `${cur.relative_humidity_2m}%`;
+      element('w-precip').textContent = nowPrecip != null ? `${nowPrecip}%` : '—';
+      element('w-icon').textContent = ic(code);
+      element('w-cond').textContent = d(code);
 
-      const uvEl = document.getElementById('w-uv');
+      const uvEl = element('w-uv');
       if (uvMax != null) {
         const band = uvMax < 3 ? 0 : uvMax < 6 ? 1 : uvMax < 8 ? 2 : 3;
         uvEl.textContent = `${uvMax} · ${L(TXT.uvBand)[band] || ''}`;
@@ -391,7 +514,7 @@ const lng = attraction.lng;
         uvEl.textContent = '—';
       }
 
-      const upd = document.getElementById('w-updated');
+      const upd = element('w-updated');
       if (cur.time) {
         const dt = new Date(cur.time);
         upd.textContent = `${dt.getHours().toString().padStart(2,'0')}:${dt.getMinutes().toString().padStart(2,'0')}`;
@@ -406,30 +529,30 @@ const lng = attraction.lng;
         if (r.out.carry) carry.push(L(r.out.carry));
         if (r.out.risk) risk.push(L(r.out.risk));
       }
-      const dedupe = (arr) => Array.from(new Set(arr));
+      const dedupe = (arr: string[]) => Array.from(new Set(arr));
 
       const travelU = dedupe(travel), activityU = dedupe(activity), carryU = dedupe(carry), riskU = dedupe(risk);
 
       // Risk banner (red, pinned top)
-      const riskBox = document.getElementById('w-risk');
+      const riskBox = element('w-risk');
       if (riskU.length) {
         const sep = lang === 'zh' ? '；' : lang === 'fil' ? '. ' : ' ';
-        document.getElementById('w-risk-label').textContent = L(TXT.risk);
-        document.getElementById('w-risk-body').textContent = riskU.join(sep);
+        element('w-risk-label').textContent = L(TXT.risk);
+        element('w-risk-body').textContent = riskU.join(sep);
         riskBox.classList.remove('hidden');
       } else {
         riskBox.classList.add('hidden');
       }
 
       // If no advice at all, fall back to the simple umbrella tip
-      const adviceBox = document.getElementById('w-advice');
-      const umbrella = document.getElementById('w-umbrella');
+      const adviceBox = element('w-advice');
+      const umbrella = element('w-umbrella');
       if (travelU.length || activityU.length || carryU.length) {
         umbrella.classList.add('hidden');
         adviceBox.classList.remove('hidden');
-        const fill = (wrapId, listId, arr) => {
-          const wrap = document.getElementById(wrapId);
-          const list = document.getElementById(listId);
+        const fill = (wrapId: string, listId: string, arr: string[]) => {
+          const wrap = element(wrapId);
+          const list = element(listId);
           if (arr.length) {
             list.innerHTML = arr.map((x) => `<li class="flex gap-1.5"><span class="text-ocean">•</span><span>${x}</span></li>`).join('');
             wrap.classList.remove('hidden');
@@ -437,9 +560,9 @@ const lng = attraction.lng;
             wrap.classList.add('hidden');
           }
         };
-        document.getElementById('w-travel-title').textContent = L(TXT.travel);
-        document.getElementById('w-activity-title').textContent = L(TXT.activity);
-        document.getElementById('w-carry-title').textContent = L(TXT.carry);
+        element('w-travel-title').textContent = L(TXT.travel);
+        element('w-activity-title').textContent = L(TXT.activity);
+        element('w-carry-title').textContent = L(TXT.carry);
         fill('w-travel-wrap', 'w-travel', travelU);
         fill('w-activity-wrap', 'w-activity', activityU);
         fill('w-carry-wrap', 'w-carry', carryU);
@@ -448,13 +571,13 @@ const lng = attraction.lng;
         const todayMaxP = daily.precipitation_probability_max ? daily.precipitation_probability_max[0] : 0;
         const needUmbrella = (todayMaxP >= 40) || (cur.precipitation > 0);
         const tip = needUmbrella
-          ? (window.__wText ? window.__wText.umbrella : '')
-          : (window.__wText ? window.__wText.noUmbrella : '');
+          ? widgetText.umbrella
+          : widgetText.noUmbrella;
         if (tip) { umbrella.textContent = tip; umbrella.classList.remove('hidden'); }
       }
 
       // 7-day forecast
-      const fc = document.getElementById('w-forecast');
+      const fc = element('w-forecast');
       fc.innerHTML = '';
       const days = daily.time.length;
       for (let i = 0; i < days; i++) {
@@ -465,7 +588,7 @@ const lng = attraction.lng;
         const el = document.createElement('div');
         el.className = 'rounded-xl bg-turbine/50 p-3 text-center';
         el.innerHTML = `
-          <div class="text-xs font-medium text-stone">${isToday ? (window.__wText ? window.__wText.today : 'Today') : wdName}</div>
+          <div class="text-xs font-medium text-stone">${isToday ? widgetText.today : wdName}</div>
           <div class="text-[10px] text-stone/60">${mName} ${dt.getDate()}</div>
           <div class="my-1 text-2xl leading-none">${ic(daily.weather_code[i])}</div>
           <div class="text-sm font-semibold text-navy">${Math.round(daily.temperature_2m_max[i])}°</div>
@@ -479,11 +602,12 @@ const lng = attraction.lng;
     // ---- Tides (Open-Meteo Marine Weather API) ----
     const TIDE_CACHE_KEY = `bw-tide-${lat},${lng}`;
 
-    function parseTides(time, level) {
+    function parseTides(time: string[], level: (number | null)[]) {
       const n = time.length;
-      const ev = [];
+      const ev: TideEvent[] = [];
       for (let i = 1; i < n - 1; i++) {
         const a = level[i - 1], b = level[i], c = level[i + 1];
+        if (a == null || b == null || c == null) continue;
         if (b > a && b >= c) ev.push({ i, t: time[i], v: b, type: 'high' });
         else if (b < a && b <= c) ev.push({ i, t: time[i], v: b, type: 'low' });
       }
@@ -502,8 +626,9 @@ const lng = attraction.lng;
       try {
         const raw = localStorage.getItem(TIDE_CACHE_KEY);
         if (raw) {
-          const p = JSON.parse(raw);
-          if (Date.now() - p.ts < CACHE_TTL) cached = p.data;
+          const entry: unknown = JSON.parse(raw);
+          if (isRecord(entry) && isNumber(entry.ts) && Date.now() - entry.ts < CACHE_TTL
+            && isMarineForecast(entry.data)) cached = entry.data;
         }
       } catch (e) {}
       const m = cached || await fetchTides();
@@ -520,15 +645,14 @@ const lng = attraction.lng;
       try {
         const res = await fetch(url);
         if (!res.ok) return null;
-        const j = await res.json();
-        if (!j.hourly || !j.hourly.sea_level_height_msl) return null;
-        return j;
+        const payload: unknown = await res.json();
+        return isMarineForecast(payload) ? payload : null;
       } catch (e) {
         return null;
       }
     }
 
-    function renderTides(m) {
+    function renderTides(m: MarineForecast) {
       const time = m.hourly.time;
       const level = m.hourly.sea_level_height_msl;
       const wave = m.hourly.wave_height;
@@ -542,26 +666,26 @@ const lng = attraction.lng;
         idx = i;
       }
       const base = new Date(time[idx]);
-      const upcoming = events.filter((e) => new Date(e.t) >= base - 30 * 60000).slice(0, 4);
+      const upcoming = events.filter((e) => new Date(e.t).getTime() >= base.getTime() - 30 * 60000).slice(0, 4);
 
-      let state = null;
+      let state: "rising" | "falling";
       if (upcoming.length) state = upcoming[0].type === 'high' ? 'rising' : 'falling';
       else {
         const a = level[Math.max(0, idx - 1)], b = level[Math.min(level.length - 1, idx + 1)];
-        state = b >= a ? 'rising' : 'falling';
+        state = (b ?? 0) >= (a ?? 0) ? 'rising' : 'falling';
       }
 
-      document.getElementById('w-tide-title').textContent = L(TXT.tideTitle);
-      document.getElementById('w-tide-state').textContent = L(TXT[state]);
-      document.getElementById('w-tide-now-label').textContent = L(TXT.current);
-      document.getElementById('w-tide-now').textContent = `${Number(level[idx]).toFixed(1)} m`;
+      element('w-tide-title').textContent = L(TXT.tideTitle);
+      element('w-tide-state').textContent = L(TXT[state]);
+      element('w-tide-now-label').textContent = L(TXT.current);
+      element('w-tide-now').textContent = `${level[idx]?.toFixed(1) ?? '—'} m`;
 
-      const waveEl = document.getElementById('w-tide-wave');
+      const waveEl = element('w-tide-wave');
       if (wave && wave[idx] != null) waveEl.textContent = `${L(TXT.wave)} ${Number(wave[idx]).toFixed(1)} m`;
       else waveEl.textContent = '';
 
-      document.getElementById('w-tide-next-label').textContent = L(TXT.nextLabel);
-      document.getElementById('w-tide-list').innerHTML = upcoming.map((e) => {
+      element('w-tide-next-label').textContent = L(TXT.nextLabel);
+      element('w-tide-list').innerHTML = upcoming.map((e) => {
         const dt = new Date(e.t);
         const hh = `${dt.getHours().toString().padStart(2, '0')}:${dt.getMinutes().toString().padStart(2, '0')}`;
         const typeLbl = e.type === 'high' ? L(TXT.high) : L(TXT.low);
@@ -569,51 +693,46 @@ const lng = attraction.lng;
       }).join('');
 
       let note = L(TXT.tideNote);
-      if (wave && wave[idx] != null && wave[idx] >= 1.5) note = L(TXT.waveNote) + ' ' + note;
-      document.getElementById('w-tide-note').textContent = note;
+      if ((wave?.[idx] ?? 0) >= 1.5) note = L(TXT.waveNote) + ' ' + note;
+      element('w-tide-note').textContent = note;
 
       // Tide-based activity tip → appends to "游玩安排 / What to do"
       const nextLow = upcoming.find((e) => e.type === 'low');
       if (nextLow) {
         const lowDt = new Date(nextLow.t);
         const hh = `${lowDt.getHours().toString().padStart(2, '0')}:${lowDt.getMinutes().toString().padStart(2, '0')}`;
-        const diffH = (lowDt - base) / 3600000;
+        const diffH = (lowDt.getTime() - base.getTime()) / 3600000;
         const tip = Math.abs(diffH) <= 1.5
           ? L(TXT.tideActNow)
           : (TXT.tideActNext[lang] || TXT.tideActNext.en).replace('{t}', hh);
-        const actList = document.getElementById('w-activity');
+        const actList = element('w-activity');
         const li = document.createElement('li');
         li.className = 'flex gap-1.5';
         li.innerHTML = `<span class="text-ocean">•</span><span>${tip}</span>`;
         actList.appendChild(li);
-        document.getElementById('w-activity-title').textContent = L(TXT.activity);
-        document.getElementById('w-activity-wrap').classList.remove('hidden');
-        document.getElementById('w-advice').classList.remove('hidden');
-        document.getElementById('w-umbrella').classList.add('hidden');
+        element('w-activity-title').textContent = L(TXT.activity);
+        element('w-activity-wrap').classList.remove('hidden');
+        element('w-advice').classList.remove('hidden');
+        element('w-umbrella').classList.add('hidden');
       }
 
-      document.getElementById('w-tide').classList.remove('hidden');
+      element('w-tide').classList.remove('hidden');
     }
 
     function showError() {
-      document.getElementById('weather-loading').classList.add('hidden');
-      document.getElementById('weather-content').classList.add('hidden');
-      document.getElementById('weather-error').classList.remove('hidden');
+      element('weather-loading').classList.add('hidden');
+      element('weather-content').classList.add('hidden');
+      element('weather-error').classList.remove('hidden');
     }
 
     async function load() {
-      window.__wText = {
-        umbrella: widget.dataset.umb || '',
-        noUmbrella: widget.dataset.noumb || '',
-        today: widget.dataset.today || 'Today',
-      };
-
       let cached = null;
       try {
         const raw = localStorage.getItem(CACHE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Date.now() - parsed.ts < CACHE_TTL) cached = parsed.data;
+          const entry: unknown = JSON.parse(raw);
+          if (isRecord(entry) && isNumber(entry.ts) && Date.now() - entry.ts < CACHE_TTL
+            && isForecast(entry.data)) cached = entry.data;
         }
       } catch (e) {}
 
@@ -622,8 +741,8 @@ const lng = attraction.lng;
       if (!cached) {
         try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (e) {}
       }
-      document.getElementById('weather-loading').classList.add('hidden');
-      document.getElementById('weather-content').classList.remove('hidden');
+      element('weather-loading').classList.add('hidden');
+      element('weather-content').classList.remove('hidden');
       try {
         render(data);
       } catch (e) {
@@ -642,7 +761,8 @@ const lng = attraction.lng;
       try {
         const res = await fetch(url);
         if (!res.ok) return null;
-        return await res.json();
+        const payload: unknown = await res.json();
+        return isForecast(payload) ? payload : null;
       } catch (e) {
         return null;
       }
