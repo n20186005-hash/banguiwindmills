@@ -1,0 +1,147 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Ilocos Norte Provincial Capitol",
+    "desc": "Completed in 1925, Laoag’s capitol remains a working provincial government building. Its historical marker records the building’s design, wartime history and later remodelling.",
+    "intro": "Completed in 1925, Laoag’s capitol remains a working provincial government building. Its historical marker records the building’s design, wartime history and later remodelling.",
+    "plan": "Visit information",
+    "body": "Ask for the Provincial Capitol in central Laoag, across from Museo Ilocos Norte. Use marked crossings between the two stops.",
+    "map": "Map and visitor reviews",
+    "nearby": "Continue to a nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Ilocos Norte Provincial Capitol",
+    "credit": "Photo: Ilocos Norte",
+    "source": "Official sources",
+    "qs": [
+      [
+        "Where in Laoag is the capitol?",
+        "Ask for the Provincial Capitol in central Laoag, across from Museo Ilocos Norte. Use marked crossings between the two stops."
+      ],
+      [
+        "What is visible from the front grounds?",
+        "From the front grounds, look for the Corinthian columns and relief in the pediment."
+      ],
+      [
+        "May visitors go inside?",
+        "Ask security before entering the building. A façade visit can be planned around publicly accessible areas."
+      ],
+      [
+        "Where is the building’s history recorded?",
+        "Read the province’s marker account to place the 1950s remodelling in context."
+      ],
+      [
+        "Where can I stand for a photo?",
+        "Stay out of vehicle lanes when framing photos, and leave entrances clear for people coming to work."
+      ],
+      [
+        "What is across the road from the capitol?",
+        "Cross to Museo Ilocos Norte for exhibits on provincial life and crafts. Check its admission separately."
+      ]
+    ],
+    "seoTitle": "Ilocos Norte Provincial Capitol · Laoag City | Visitor guide"
+  },
+  "zh": {
+    "title": "北伊罗戈省政府大楼",
+    "desc": "Laoag 的省政府大楼于 1925 年完工，至今仍用于省政府办公。历史标牌记录了建筑设计、战时经历和后续改建。",
+    "intro": "Laoag 的省政府大楼于 1925 年完工，至今仍用于省政府办公。历史标牌记录了建筑设计、战时经历和后续改建。",
+    "plan": "参观信息",
+    "body": "请司机送到 Laoag 市中心的省政府大楼，它在北伊罗戈博物馆对面。两站之间从指定过街处通行。",
+    "map": "地图与游客评价",
+    "nearby": "继续前往附近景点",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "北伊罗戈省政府大楼",
+    "credit": "摄影：Ilocos Norte",
+    "source": "官方资料",
+    "qs": [
+      [
+        "省政府大楼在 Laoag 哪里？",
+        "请司机送到 Laoag 市中心的省政府大楼，它在北伊罗戈博物馆对面。两站之间从指定过街处通行。"
+      ],
+      [
+        "从正面能看到哪些建筑细节？",
+        "可从前方广场观察科林斯柱和山墙浮雕。"
+      ],
+      [
+        "游客可以进入办公楼吗？",
+        "入内前询问保安。观赏外观可安排在允许公众通行的区域。"
+      ],
+      [
+        "哪里能读到大楼历史？",
+        "可先读省政府公布的标牌说明，了解 20 世纪 50 年代的改建。"
+      ],
+      [
+        "在哪里站着拍照比较合适？",
+        "取景时不要进入车道，并给进出办公楼的人员留出通道。"
+      ],
+      [
+        "大楼对面是什么？",
+        "到对面的北伊罗戈博物馆可以看本地生活和工艺展陈，博物馆的入场安排需另查。"
+      ]
+    ],
+    "seoTitle": "北伊罗戈省政府大楼 · Laoag City | 游览指南"
+  },
+  "fil": {
+    "title": "Kapitolyo ng Ilocos Norte",
+    "desc": "Natapos noong 1925 ang kapitolyo sa Laoag at ginagamit pa rin ng pamahalaang panlalawigan. Nakatala sa pananda ang disenyo, panahon ng digmaan at mga pagbabago sa gusali.",
+    "intro": "Natapos noong 1925 ang kapitolyo sa Laoag at ginagamit pa rin ng pamahalaang panlalawigan. Nakatala sa pananda ang disenyo, panahon ng digmaan at mga pagbabago sa gusali.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Hanapin ang kapitolyo sa sentro ng Laoag, sa tapat ng Museo Ilocos Norte. Gumamit ng tawiran sa pagitan ng dalawa.",
+    "map": "Mapa at mga review",
+    "nearby": "Tumuloy sa kalapit na pasyalan",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Kapitolyo ng Ilocos Norte",
+    "credit": "Larawan: Ilocos Norte",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Saan sa Laoag ang kapitolyo?",
+        "Hanapin ang kapitolyo sa sentro ng Laoag, sa tapat ng Museo Ilocos Norte. Gumamit ng tawiran sa pagitan ng dalawa."
+      ],
+      [
+        "Ano ang makikita mula sa harap?",
+        "Mula sa harapang bakuran, tingnan ang mga kolum na Corinto at ang relief sa tatsulok na bahagi ng harapan."
+      ],
+      [
+        "Maaari bang pumasok ang mga bisita?",
+        "Magtanong sa guwardiya bago pumasok. Maaaring tingnan ang harapan mula sa mga bahaging bukas sa publiko."
+      ],
+      [
+        "Saan mababasa ang kasaysayan ng gusali?",
+        "Basahin ang paliwanag ng lalawigan tungkol sa pananda upang maunawaan ang pagsasaayos noong dekada 1950."
+      ],
+      [
+        "Saan magandang tumayo para sa litrato?",
+        "Umiwas sa daanan ng sasakyan habang kumukuha ng larawan at huwag harangan ang mga pasukan."
+      ],
+      [
+        "Ano ang nasa tapat ng kapitolyo?",
+        "Tumawid sa Museo Ilocos Norte upang makita ang mga eksibit tungkol sa buhay at likhang-kamay sa lalawigan. Hiwalay ang pagpasok doon."
+      ]
+    ],
+    "seoTitle": "Kapitolyo ng Ilocos Norte · Laoag City | Gabay sa pagbisita"
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/ilocos-norte-capitol/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["ilocos-norte-capitol"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Ilocos Norte Provincial Capitol",description:c.desc,url:base+path(lang),image:base+'/nearby/ilocos-norte-capitol.jpg',address:{'@type':'PostalAddress',addressLocality:"Laoag City",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.seoTitle}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="ilocos-norte-capitol" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/ilocos-norte-capitol.jpg" alt={c.photo} width="1024" height="512" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15927344562">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["ilocos-norte-capitol"]} />
+<NearbyVisit slug="ilocos-norte-capitol" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["ilocos-norte-capitol"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/museo-ilocos-norte/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="ilocos-norte-capitol" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://ilocosnorte.gov.ph/news/nhcp-unveils-marker-commemorating-ilocos-norte-capitol">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["ilocos-norte-capitol"].approach[lang]}/></body></html>

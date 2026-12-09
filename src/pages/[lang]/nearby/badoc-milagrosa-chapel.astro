@@ -1,0 +1,147 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "La Virgen Milagrosa Coastal Chapel",
+    "desc": "The coastal chapel in Badoc commemorates the local tradition of the arrival by sea of the image of La Virgen Milagrosa. The province lists it on its coastal itinerary and describes its boat-like design.",
+    "intro": "The coastal chapel in Badoc commemorates the local tradition of the arrival by sea of the image of La Virgen Milagrosa. The province lists it on its coastal itinerary and describes its boat-like design.",
+    "plan": "Visit information",
+    "body": "Ask for the coastal chapel in La Milagrosa, Badoc. Arrange a return ride if your driver will leave you at the cove.",
+    "map": "Map and visitor reviews",
+    "nearby": "Continue to a nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "La Virgen Milagrosa Coastal Chapel",
+    "credit": "Photo: Alaric A. Yanos / Ilocos Norte",
+    "source": "Official sources",
+    "qs": [
+      [
+        "How do I reach the cove?",
+        "Ask for the coastal chapel in La Milagrosa, Badoc. Arrange a return ride if your driver will leave you at the cove."
+      ],
+      [
+        "What angle shows the chapel’s shape?",
+        "Look at the building from land to see the boat-like shape. Keep clear of the surf while looking back at the cove."
+      ],
+      [
+        "What if the chapel door is closed?",
+        "Check for services or local access notices. If the door is closed, plan your stop around the exterior and shoreline views from permitted areas."
+      ],
+      [
+        "Where is the venerated image kept?",
+        "Treat the story of the image’s arrival as local tradition. For the enshrined image, ask at the basilica in town."
+      ],
+      [
+        "Can I combine this with a boat trip?",
+        "If you also plan a boat trip, ask locally which departure point is operating and follow sea-condition advisories."
+      ],
+      [
+        "How do I reach the other church?",
+        "Saint John the Baptist Basilica is inland in Badoc. Set a separate destination for that church."
+      ]
+    ],
+    "seoTitle": "La Virgen Milagrosa Coastal Chapel · Badoc | Visitor guide"
+  },
+  "zh": {
+    "title": "Badoc 海边 La Virgen Milagrosa 小堂",
+    "desc": "Badoc 海边的小堂纪念 La Virgen Milagrosa 圣像由海上抵达的当地传说。省旅游行程将这里列为海岸一站，并介绍其船形设计。",
+    "intro": "Badoc 海边的小堂纪念 La Virgen Milagrosa 圣像由海上抵达的当地传说。省旅游行程将这里列为海岸一站，并介绍其船形设计。",
+    "plan": "参观信息",
+    "body": "请司机送到 Badoc 的 La Milagrosa 海岸小堂。若司机不会在海湾等候，请提前约好回程车。",
+    "map": "地图与游客评价",
+    "nearby": "继续前往附近景点",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Badoc 海边 La Virgen Milagrosa 小堂",
+    "credit": "摄影：Alaric A. Yanos / Ilocos Norte",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎么到这个海湾？",
+        "请司机送到 Badoc 的 La Milagrosa 海岸小堂。若司机不会在海湾等候，请提前约好回程车。"
+      ],
+      [
+        "从哪里能看清小堂的船形？",
+        "先从陆地上看建筑的船形外观。回望海湾时与浪区保持距离。"
+      ],
+      [
+        "小堂关门时怎么看？",
+        "留意礼拜及出入公告。小堂关闭时，可在允许停留的位置看外观和海岸。"
+      ],
+      [
+        "圣像供奉在哪里？",
+        "圣像抵达的故事属于当地传说。想看供奉的圣像，可到镇中心圣殿询问。"
+      ],
+      [
+        "能把乘船排在同一趟行程吗？",
+        "如计划另行乘船，请向当地确认当前使用的上船点，并遵守海况公告。"
+      ],
+      [
+        "怎样去镇中心的圣殿？",
+        "圣若翰洗者圣殿位于 Badoc 镇内，前往时请另设导航目的地。"
+      ]
+    ],
+    "seoTitle": "Badoc 海边 La Virgen Milagrosa 小堂 · Badoc | 游览指南"
+  },
+  "fil": {
+    "title": "Kapilya ng La Virgen Milagrosa sa Baybayin",
+    "desc": "Ginugunita ng kapilya sa baybayin ng Badoc ang tradisyon ng pagdating sa dagat ng imahen ng La Virgen Milagrosa. Kabilang ito sa rutang baybayin ng lalawigan at kahawig ng bangka ang disenyo.",
+    "intro": "Ginugunita ng kapilya sa baybayin ng Badoc ang tradisyon ng pagdating sa dagat ng imahen ng La Virgen Milagrosa. Kabilang ito sa rutang baybayin ng lalawigan at kahawig ng bangka ang disenyo.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Hanapin ang kapilya sa baybayin ng La Milagrosa, Badoc. Magtakda ng sundo kung hindi maghihintay ang drayber.",
+    "map": "Mapa at mga review",
+    "nearby": "Tumuloy sa kalapit na pasyalan",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Kapilya ng La Virgen Milagrosa sa Baybayin",
+    "credit": "Larawan: Alaric A. Yanos / Ilocos Norte",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Paano makarating sa look?",
+        "Hanapin ang kapilya sa baybayin ng La Milagrosa, Badoc. Magtakda ng sundo kung hindi maghihintay ang drayber."
+      ],
+      [
+        "Saan makikita ang hugis ng kapilya?",
+        "Tingnan ang hugis-bangka ng gusali mula sa lupa. Umiwas sa alon habang pinagmamasdan ang look."
+      ],
+      [
+        "Ano ang gagawin kung sarado ang kapilya?",
+        "Tingnan kung may pagsamba o abiso tungkol sa pagpasok. Kung sarado, tingnan ang labas at baybayin mula sa pinapayagang lugar."
+      ],
+      [
+        "Saan nakaluklok ang imahen?",
+        "Ituring na lokal na tradisyon ang salaysay ng pagdating ng imahen. Itanong sa basilika sa bayan kung nais makita ang imaheng nakaluklok."
+      ],
+      [
+        "Puwede bang isabay ang pagsakay sa bangka?",
+        "Kung sasakay din ng bangka, itanong kung saan ang kasalukuyang sakayan at sundin ang mga abiso tungkol sa dagat."
+      ],
+      [
+        "Paano pupunta sa basilika?",
+        "Nasa loob ng bayan ng Badoc ang Basilika ni San Juan Bautista. Itakda iyon bilang hiwalay na destinasyon."
+      ]
+    ],
+    "seoTitle": "Kapilya ng La Virgen Milagrosa sa Baybayin · Badoc | Gabay sa pagbisita"
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/badoc-milagrosa-chapel/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["badoc-milagrosa-chapel"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"La Virgen Milagrosa Coastal Chapel",description:c.desc,url:base+path(lang),image:base+'/nearby/badoc-milagrosa-chapel.jpg',address:{'@type':'PostalAddress',addressLocality:"Badoc",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.seoTitle}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="badoc-milagrosa-chapel" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/badoc-milagrosa-chapel.jpg" alt={c.photo} width="1024" height="683" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15902270936">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["badoc-milagrosa-chapel"]} />
+<NearbyVisit slug="badoc-milagrosa-chapel" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["badoc-milagrosa-chapel"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/badoc-basilica/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="badoc-milagrosa-chapel" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.ilocosnorte.ph/tour">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["badoc-milagrosa-chapel"].approach[lang]}/></body></html>

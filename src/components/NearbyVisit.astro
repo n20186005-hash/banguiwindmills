@@ -1,0 +1,242 @@
+---
+import places from "../i18n/nearby-visit-info.json";
+import guides from "../i18n/nearby-guide-details.json";
+
+type Language = "en" | "zh" | "fil";
+type VisitKind = "trail" | "parish" | "coast" | "controlled" | "museum" | "boat" | "office" | "road" | "private";
+type Place = {
+  city: string;
+  approach: Record<Language, string>;
+  kind: VisitKind;
+  text: Record<Language, { tagline: string; tip: string; feature: string }>;
+  schedule?: Record<Language, { hours: string; price: string }>;
+};
+
+interface Props {
+  slug: keyof typeof places;
+  lang: Language;
+  part: "hero" | "details" | "end";
+  transportHeading?: string;
+  transportBody?: string;
+}
+
+const { slug, lang, part, transportHeading, transportBody } = Astro.props;
+const place = places[slug] as Place;
+const guide = guides[slug];
+const text = place.text[lang];
+const approach = place.approach[lang];
+const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guide.query);
+const feeGuide = "https://www.ilocosnorte.ph/tour/fees";
+
+const translate = (en: string, zh: string, fil: string) => ({ en, zh, fil })[lang];
+const labels = {
+  basics: translate("At a glance", "基础信息", "Pangunahing impormasyon"),
+  location: translate("Town or city", "所在城镇", "Bayan o lungsod"),
+  entrance: translate("Arrival point", "到达位置", "Puntong bababaan"),
+  kind: translate("Site type", "景点类型", "Uri ng pasyalan"),
+  hours: translate("Opening hours", "开放时间", "Oras ng pagbisita"),
+  timing: translate("When to visit", "到访时段", "Kailan pupunta"),
+  fees: translate("Tickets and charges", "门票与费用", "Tiket at bayad"),
+  transport: translate("Getting there", "交通方式", "Pagpunta"),
+  explore: translate("Discover the place", "景区特色与观察重点", "Tuklasin ang lugar"),
+  route: translate("Suggested route", "游览路线", "Iminungkahing ruta"),
+  tips: translate("Before you go", "游览须知", "Bago umalis"),
+  photo: translate("Photo spots", "拍摄机位", "Mga lugar para sa larawan"),
+  lodging: translate("Where to stay", "住宿建议", "Saan maaaring tumuloy"),
+  reviews: translate("Visitor reviews", "游客评价", "Mga pagsusuri ng bisita"),
+  ratings: translate("See ratings and reviews on Google Maps", "在 Google 地图查看评分与评价", "Tingnan ang marka at pagsusuri sa Google Maps"),
+  directions: translate("Address and map", "交通指南与地图", "Lokasyon at mapa"),
+  map: translate("Find this place on Google Maps", "在 Google 地图查找本景点", "Hanapin ang lugar sa Google Maps"),
+  feeSource: translate("Provincial hours and fee guide", "省旅游部门开放与收费表", "Oras at bayad mula sa turismo ng lalawigan"),
+  faq: translate("Practical questions", "实用问答", "Mga praktikal na tanong"),
+  languages: translate("Guide languages", "详情页语言", "Mga wika ng gabay"),
+};
+
+const visitRules: Record<VisitKind, { kind: string; timing: string; charge: string; exit: string; question: string }> = {
+  trail: {
+    kind: translate("Waterfall trail", "瀑布步道", "Landas sa talon"),
+    timing: translate("Start in the morning and allow daylight for the return. Agree on departure time at the trailhead.", "上午进山，给折返留足日照时间。到步道口先约好出发时间。", "Magsimula sa umaga at maglaan ng liwanag sa pagbalik. Magtakda ng oras sa pasukan ng landas."),
+    charge: translate("Ask at the trailhead about entrance and guide charges before starting.", "出发前在步道口问清门票及向导费用。", "Itanong sa pasukan ang bayad sa pagpasok at gabay bago magsimula."),
+    exit: translate("Allow time to return along the approved trail and meet your ride at the agreed point.", "沿允许通行的步道原路返回，到约定点等车。", "Maglaan ng oras sa pagbalik sa pinapayagang landas at makipagkita sa sundo."),
+    question: translate("How should I prepare for the return walk?", "徒步往返要注意什么？", "Ano ang paghahanda sa lakad pabalik?"),
+  },
+  parish: {
+    kind: translate("Active place of worship", "仍在使用的礼拜场所", "Aktibong lugar ng pagsamba"),
+    timing: translate("Plan an exterior visit in daylight. For interior access, align your visit with the parish’s service schedule.", "白天看外观。打算入内时，按堂区礼拜安排选时间。", "Tingnan ang labas sa araw. Para pumasok, iayon ang pagbisita sa iskedyul ng pagsamba."),
+    charge: translate("Ask the parish about any separate museum access or group visit arrangements.", "若另参观附设展馆或组织团体到访，请向堂区查询相关安排。", "Itanong sa parokya ang hiwalay na pasok sa museo o tuntunin para sa grupo."),
+    exit: translate("Return through the open visitor area, giving people entering or leaving the service space.", "从开放区域返回，给进出礼拜的人让路。", "Bumalik sa bukas na bahagi at magbigay-daan sa mga pumapasok o lumalabas."),
+    question: translate("How can I visit respectfully during parish activity?", "遇上堂区活动时怎样参观？", "Paano bumisita nang may paggalang habang may gawain sa parokya?"),
+  },
+  coast: {
+    kind: translate("Shore or open-air viewpoint", "岸边或户外观赏点", "Baybayin o tanawan sa labas"),
+    timing: translate("Choose daylight and plan around the conditions on the shore or at the viewpoint.", "选择白天到达，按岸边或观景点当天的通行情况安排行程。", "Pumunta sa araw at iayon ang oras sa lagay ng baybayin o tanawan."),
+    charge: translate("Use the posted terms at your chosen access point. Private facilities set their own charges.", "按所选入口告示办理。私营设施各自收费。", "Sundin ang nakapaskil sa napiling pasukan. Hiwalay ang singil ng pribadong pasilidad."),
+    exit: translate("Return along dry ground to your arrival point and leave space for others using the approach.", "沿干燥地面回到来时的入口，给同行和对向游客留路。", "Bumalik sa pinanggalingan sa tuyong lupa at magbigay-daan sa ibang bisita."),
+    question: translate("What should I keep in mind outdoors?", "户外游览要留意什么？", "Ano ang dapat tandaan sa labas?"),
+  },
+  controlled: {
+    kind: translate("Site with designated visitor areas", "设指定游客区域的场地", "Pasyalang may nakalaang lugar para sa bisita"),
+    timing: translate("Arrange a daylight stop around the operator’s visitor schedule.", "按经营方的访客安排选择白天到访。", "Isaayos ang pagbisita sa araw ayon sa oras ng operator."),
+    charge: translate("Agree on the visit or activity price with the operator before booking.", "预订前与经营方问清参观或活动费用。", "Alamin sa operator ang bayad sa pagbisita o gawain bago magpareserba."),
+    exit: translate("Follow staff instructions back to the departure point and stay clear of service and activity lanes.", "按工作人员指引回到上下客点，避开检修车道和项目运行区域。", "Sundin ang kawani pabalik sa sakayan at umiwas sa daanan ng serbisyo o gawain."),
+    question: translate("What should I ask before starting an activity?", "参加项目前要先问清什么？", "Ano ang dapat itanong bago magsimula ng gawain?"),
+  },
+  museum: {
+    kind: translate("Museum or heritage property", "博物馆或历史场所", "Museo o pamanang pook"),
+    timing: translate("Arrange your visit through the museum’s visitor desk, particularly for groups.", "按馆方访客服务安排参观，团体可提前联系。", "Ayusin sa tanggapan ng museo ang pagbisita, lalo na kung grupo."),
+    charge: translate("Check admission at the visitor desk before entering the galleries.", "进入展厅前在访客服务台查询门票安排。", "Tingnan ang bayad sa tanggapan bago pumasok sa galeriya."),
+    exit: translate("Allow time for the labels and return via the public visitor exit.", "给阅读展签留时间，参观完从游客出口离开。", "Maglaan ng oras sa mga etiketa at lumabas sa daan ng mga bisita."),
+    question: translate("What should I plan before entering the exhibits?", "进展区前怎样安排行程？", "Ano ang dapat planuhin bago pumasok sa eksibit?"),
+  },
+  boat: {
+    kind: translate("Offshore landforms", "近海岛屿", "Mga pulo malapit sa pampang"),
+    timing: translate("Plan the shore view in daylight. Set sailing time directly with the boat operator.", "白天适合岸上观景。乘船行程直接与船家约定出发时间。", "Planuhin ang pagtanaw sa araw. Itakda ang oras ng paglayag sa bangkero."),
+    charge: translate("Agree on the fare, return trip and any landing charges before boarding.", "登船前商定船费、返程及登岸费用。", "Pagkasunduan ang pamasahe, balik at bayad sa pagdaong bago sumakay."),
+    exit: translate("Stay on permitted shore if boats are not running, or return on the sailing you booked.", "停航时在开放岸段观岛；乘船游客按约定船次返回。", "Manatili sa pinapayagang pampang kung walang bangka o bumalik sa napagkasunduang biyahe."),
+    question: translate("How should I arrange the crossing?", "去双岛的船程怎么安排？", "Paano aayusin ang pagtawid sa mga pulo?"),
+  },
+  office: {
+    kind: translate("Working government building", "仍在办公的政府建筑", "Aktibong gusali ng pamahalaan"),
+    timing: translate("View the frontage in daylight and ask security before entering.", "白天观赏建筑正面，入内前询问保安。", "Tingnan ang harapan sa araw at magtanong sa guwardiya bago pumasok."),
+    charge: translate("Plan the visit around the exterior and public grounds.", "以建筑外观和开放前庭为参观范围。", "Ituon ang pagbisita sa labas at pampublikong bakuran."),
+    exit: translate("Use the pedestrian crossing when continuing across J.P. Rizal Street.", "前往 J.P. Rizal 街对侧时走人行横道。", "Gumamit ng tawiran kapag tatawid sa J.P. Rizal Street."),
+    question: translate("How should I move around the capitol?", "省政府大楼周边怎样参观？", "Paano libutin ang kapitolyo?"),
+  },
+  road: {
+    kind: translate("Working national highway bridge", "仍在使用的国道桥梁", "Aktibong tulay sa pambansang kalsada"),
+    timing: translate("Drive in daylight and follow current highway advisories and signs.", "选择白天乘车，通过时遵守公路公告与现场路标。", "Bumiyahe sa araw at sundin ang mga anunsiyo at karatula sa kalsada."),
+    charge: translate("Plan for a road journey and any fare agreed with your driver.", "按车行停靠安排，乘车费用提前与司机约定。", "Planuhin ang biyahe sa kalsada at ang pamasahe sa drayber."),
+    exit: translate("Stay in the vehicle where there is no authorized stop. Continue with traffic toward your next destination.", "无允许停靠点时留在车内，随车流继续前往下一站。", "Manatili sa sasakyan kung walang pinapayagang hintuan at magpatuloy kasabay ng trapiko."),
+    question: translate("What if no stopping area is available?", "没有允许停车的位置怎么办？", "Paano kung walang pinapayagang hintuan?"),
+  },
+  private: {
+    kind: translate("Private heritage village and lodging", "私营民居村与住宿场地", "Pribadong pamanang baryo at tuluyan"),
+    timing: translate("Arrange a day visit or check-in directly with the property before travelling.", "出发前直接向经营方预约日间参观或办理住宿安排。", "Ayusin mismo sa tagapangasiwa ang pagbisita sa araw o oras ng pagdating."),
+    charge: translate("Ask the property for the day-visit terms. Overnight room rates are separate.", "向经营方查询日间参观费用，住宿房价另计。", "Itanong sa tagapangasiwa ang bayad sa pagbisita sa araw. Hiwalay ang presyo ng kuwarto."),
+    exit: translate("Return through the public guest area and avoid paths reserved for overnight guests.", "从开放的访客区域返回，避开住客专用小径。", "Bumalik sa lugar ng bisita at umiwas sa landas na nakalaan para sa mga nag-oovernight."),
+    question: translate("What do I need to arrange as a day visitor?", "日间到访要提前安排什么？", "Ano ang dapat ayusin para sa pagbisita sa araw?"),
+  },
+};
+
+const rules = visitRules[place.kind];
+const schedule = place.schedule?.[lang];
+const stayByCity: Record<string, string> = {
+  Adams: translate("Stay in Adams for an early trail start, or use Pagudpud as a coast base and arrange both legs of the inland ride.", "想早走步道可住 Adams；若住 Pagudpud 海岸，提前约好山路接送往返。", "Tumuloy sa Adams para makapagsimula nang maaga, o sa Pagudpud at ayusin ang balikan sa loob ng lupain."),
+  Bacarra: translate("Laoag works as a base before a northbound stop in Bacarra. For a shorter morning ride, look near Bacarra town centre.", "北上去 Bacarra 可从 Laoag 起程；若想缩短早上的车程，可选 Bacarra 镇中心附近。", "Maaaring tumuloy sa Laoag bago bumiyahe pahilaga sa Bacarra. Para sa mas maikling biyahe sa umaga, tumingin sa sentro ng Bacarra."),
+  Badoc: translate("Choose Badoc town centre for the basilica and Luna museum, or look toward Currimao for an overnight stop on a coast itinerary.", "圣殿和 Luna 博物馆安排在一起时可住 Badoc 镇中心；走海岸线可考虑在 Currimao 过夜。", "Piliin ang sentro ng Badoc para sa basilika at museo ng Luna, o ang Currimao para sa magdamagang hinto sa baybayin."),
+  Burgos: translate("For Burgos and nearby coast stops, use Laoag or Pagudpud as a base and arrange a road transfer before the visit.", "串游 Burgos 及沿岸景点，可住 Laoag 或 Pagudpud，提前安排车行接送。", "Para sa Burgos at mga kalapit na hinto, tumuloy sa Laoag o Pagudpud at isaayos ang sasakyan bago bumisita."),
+  Dumalneg: translate("Stay near your guide’s meeting point for an early start. If based in Bangui or Pagudpud, agree on both pickup times before travelling.", "想早出发可住在向导会合点附近；若住 Bangui 或 Pagudpud，先约好去程和返程接车时间。", "Tumuloy malapit sa tagpuan ng gabay para maagang makaalis. Kung sa Bangui o Pagudpud, ayusin ang dalawang oras ng sundo."),
+  Pagudpud: translate("Choose Saud for beach access or Balaoi for Maira-ira and the eastern coast. Use the site’s named approach when booking a ride.", "偏重海滩可住 Saud；以 Maira-ira 和东岸为主可住 Balaoi。约车时说清具体景点入口。", "Piliin ang Saud para sa dalampasigan o Balaoi para sa Maira-ira at silangang baybayin. Banggitin ang pasukan kapag nag-aayos ng sakay."),
+  "Laoag City": translate("Central Laoag keeps the museum, cathedral and capitol within the same city circuit. Choose a starting point with easy access to the sidewalks.", "住 Laoag 市中心可串游博物馆、教堂和省政府大楼。选方便步行出发的街区。", "Magkakalapit sa sentro ng Laoag ang museo, katedral at kapitolyo. Pumili ng tuluyang madaling puntahan mula sa bangketa."),
+  Paoay: translate("Stay in Paoay town for the church or near the lake for an early lakeside visit. Allow road transfers between the centre, lake and dunes.", "以教堂为主可住 Paoay 镇区；想一早到湖边可选湖畔。镇中心、湖区与沙丘之间另留车程。", "Tumuloy sa bayan ng Paoay para sa simbahan o malapit sa lawa para sa maagang pagbisita. Maglaan ng biyahe sa pagitan ng sentro, lawa at buhanginan."),
+  "Batac City": translate("Stay in central Batac for a weekday museum visit or use Laoag as a base and plan a separate drive to Batac.", "工作日参观博物馆可住 Batac 市中心，也可住 Laoag 并单独安排往返 Batac 的车程。", "Tumuloy sa sentro ng Batac para sa museo sa araw ng trabaho o sa Laoag at maglaan ng hiwalay na biyahe."),
+  Sarrat: translate("Laoag is a practical base for the Sarrat church and birthplace pair. Leave room for the earlier museum closing time.", "串游 Sarrat 教堂和故居可住 Laoag，安排行程时留意故居展馆较早闭馆。", "Praktikal ang Laoag bilang tuluyan para sa simbahan at lugar na sinilangan sa Sarrat. Isaalang-alang ang mas maagang pagsasara ng museo."),
+  Currimao: translate("Choose lodging in Currimao for a coast itinerary. Book the heritage village directly if you want to stay inside the property.", "海岸行程可选 Currimao 的住宿。若想住进民居村，直接向经营方预订。", "Pumili ng tuluyan sa Currimao para sa rutang baybayin. Direktang magpareserba sa pamanang baryo kung nais manatili roon."),
+  Vintar: translate("Use Laoag as a base for the river park or stay nearer Vintar if you are arranging an early group visit.", "游览河谷公园可住 Laoag；团体若要早到，也可考虑离 Vintar 更近的住宿。", "Tumuloy sa Laoag para sa liwasan sa ilog o humanap ng mas malapit sa Vintar kung maagang pupunta ang grupo."),
+};
+
+const arrival = translate("Begin at ", "从这里开始参观：", "Magsimula sa ") + approach + ".";
+const languageLinks: { code: Language; htmlCode: string; label: string }[] = [
+  { code: "en", htmlCode: "en", label: "English" },
+  { code: "zh", htmlCode: "zh", label: "中文" },
+  { code: "fil", htmlCode: "tl", label: "Filipino" },
+];
+const walk = guide.byLanguage[lang].walk;
+const lead = walk.split(/(?<=。)|(?<=\.) (?=[A-Z][a-z]{2})/u)[0] ?? walk;
+const routeSteps = [arrival, lead, rules.exit];
+---
+
+{part === "hero" && (
+  <div data-visit-hero class="mt-4 space-y-3">
+    <p class="text-xl text-navy">{text.tagline}</p>
+    <p class="text-sm">{schedule?.hours ?? rules.timing}</p>
+    <div class="flex flex-wrap gap-x-5 gap-y-2">
+      <a class="text-ocean underline" href={map}>{labels.map}</a>
+      <a class="text-ocean underline" href="#visitor-reviews">{labels.ratings}</a>
+    </div>
+    <nav aria-label={labels.languages} class="flex flex-wrap gap-x-4 text-sm">
+      {languageLinks.map(({ code, htmlCode, label }) => (
+        <a class="text-ocean underline" href={`/${code}/nearby/${slug}/`} lang={htmlCode} hreflang={htmlCode} aria-current={code === lang ? "page" : undefined}>{label}</a>
+      ))}
+    </nav>
+  </div>
+)}
+
+{part === "details" && (
+  <div class="mt-10 space-y-9">
+    <section aria-labelledby="visit-basics">
+      <h2 id="visit-basics" class="text-2xl font-bold">{labels.basics}</h2>
+      <dl class="mt-4 divide-y divide-slate-200 rounded-lg bg-slate-50 px-4">
+        {[[labels.kind, rules.kind], [labels.location, place.city + ", Ilocos Norte"], [labels.entrance, approach]].map(([label, value]) => (
+          <div class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr]">
+            <dt class="font-semibold">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section aria-labelledby="visit-hours">
+      <h2 id="visit-hours" class="text-2xl font-bold">{schedule ? labels.hours : labels.timing}</h2>
+      <p class="mt-3">{schedule?.hours ?? rules.timing}</p>
+    </section>
+    <section aria-labelledby="visit-fees">
+      <h2 id="visit-fees" class="text-2xl font-bold">{labels.fees}</h2>
+      <p class="mt-3">{schedule?.price ?? rules.charge}</p>
+      {schedule && <a class="mt-2 inline-block text-ocean underline" href={feeGuide}>{labels.feeSource}</a>}
+    </section>
+    <section aria-labelledby="visit-transport">
+      <h2 id="visit-transport" class="text-2xl font-bold">{labels.transport}</h2>
+      {transportHeading && <h3 class="mt-3 font-semibold">{transportHeading}</h3>}
+      <p class="mt-3">{transportBody}</p>
+    </section>
+    <section aria-labelledby="visit-highlights">
+      <h2 id="visit-highlights" class="text-2xl font-bold">{labels.explore}</h2>
+      <p class="mt-3">{text.feature}</p>
+    </section>
+    <section aria-labelledby="walking-route">
+      <h2 id="walking-route" class="text-2xl font-bold">{labels.route}</h2>
+      <ol class="mt-3 list-decimal space-y-2 pl-6">
+        {routeSteps.map(step => <li>{step}</li>)}
+      </ol>
+    </section>
+    <section aria-labelledby="visit-tips">
+      <h2 id="visit-tips" class="text-2xl font-bold">{labels.tips}</h2>
+      <p class="mt-3">{text.tip}</p>
+    </section>
+    <section aria-labelledby="photo-spots">
+      <h2 id="photo-spots" class="text-2xl font-bold">{labels.photo}</h2>
+      <p class="mt-3">{walk}</p>
+    </section>
+    <section aria-labelledby="visit-lodging">
+      <h2 id="visit-lodging" class="text-2xl font-bold">{labels.lodging}</h2>
+      <p class="mt-3">{stayByCity[place.city]}</p>
+    </section>
+  </div>
+)}
+
+{part === "end" && (
+  <div class="mt-10 space-y-9">
+    <section aria-labelledby="visit-practical-faq">
+      <h2 id="visit-practical-faq" class="text-2xl font-bold">{labels.faq}</h2>
+      <h3 class="mt-4 font-semibold">{rules.question}</h3>
+      <p class="mt-2">{text.tip}</p>
+      <h3 class="mt-4 font-semibold">{translate("What destination should I give the driver?", "约车应该报哪个下车点？", "Anong lugar ang sasabihin sa drayber?")}</h3>
+      <p class="mt-2">{translate("Use this arrival point: ", "请把这个到达位置告诉司机：", "Sabihin ang puntong ito: ")}{approach}. {translate("Show the map link with the name and town if there is a similarly named place.", "遇到名称相近的地点，给司机看下方带城镇名的地图链接。", "Ipakita ang mapa na may pangalan at bayan kung may kahawig na pangalan ang ibang lugar.")}</p>
+      {schedule && (
+        <>
+          <h3 class="mt-4 font-semibold">{translate("What hours and charges are published?", "官方公布的参观时间和费用是多少？", "Ano ang nakalistang oras at bayad?")}</h3>
+          <p class="mt-2">{schedule.hours}. {schedule.price}</p>
+        </>
+      )}
+    </section>
+    <section aria-labelledby="visitor-reviews">
+      <h2 id="visitor-reviews" class="scroll-mt-24 text-2xl font-bold">{labels.reviews}</h2>
+      <a href={map} class="mt-3 inline-block text-ocean underline">{labels.ratings}</a>
+    </section>
+    <section aria-labelledby="visit-map">
+      <h2 id="visit-map" class="text-2xl font-bold">{labels.directions}</h2>
+      <p class="mt-3">{approach}</p>
+      <a href={map} class="mt-3 inline-block text-ocean underline">{labels.map}</a>
+    </section>
+  </div>
+)}

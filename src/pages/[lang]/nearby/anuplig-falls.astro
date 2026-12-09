@@ -1,0 +1,144 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Anuplig Falls, Adams: trail and visitor guide",
+    "desc": "Plan the walk to Anuplig Falls from Adams, Ilocos Norte. Find the starting point, trail advice and what to check after rain.",
+    "intro": "Anuplig Falls is a forest cascade with two basins in Adams, inland from Pagudpud. Philippine News Agency documented a walk of about 2.8 km from the town proper in 2017. Allow time for the walk back and ask in town which approach is currently in use.",
+    "plan": "Trail and transport",
+    "body": "From the coast, head inland toward Adams from Pancian, Pagudpud. Arrange a return ride if you are relying on local transport. The Adams municipal government has organized treks to the falls. Ask its tourism office where to start, whether a guide is available and whether recent rain has affected the trail.",
+    "map": "Map and visitor reviews",
+    "nearby": "Plan your next stop at Kabigan Falls",
+    "back": "Return to Bangui Windmills",
+    "faq": "Trail questions",
+    "photo": "Anuplig Falls surrounded by forest in Adams",
+    "credit": "Photo by Constantine Agustin",
+    "source": "Government visitor information",
+    "qs": [
+      [
+        "Where do I start?",
+        "Begin in Adams town proper and ask the tourism office to point you to the current trailhead."
+      ],
+      [
+        "How much time should I allow?",
+        "Plan for the return walk as well as time at the falls. The 2.8 km figure describes the approach from town in a 2017 report, so ask about the current route."
+      ],
+      [
+        "Do I need a guide?",
+        "Check in Adams before setting out. Ask whether a guide is available and where to meet."
+      ],
+      [
+        "What if it has rained?",
+        "Ask about water levels and trail conditions. Postpone the walk if officials or guides advise against it."
+      ],
+      [
+        "Can I swim or jump?",
+        "Follow local directions at the basin. Never jump into water of unknown depth and stay out of strong flow."
+      ],
+      [
+        "Is this the same as Kabigan Falls?",
+        "They are separate sites. Anuplig is in Adams, while Kabigan is in Pagudpud. Use the town name when arranging transport."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "Anuplig 瀑布：Adams 步道与交通指南",
+    "desc": "从北伊罗戈省 Adams 镇中心前往 Anuplig 瀑布，了解出发点、步道和雨后注意事项。",
+    "intro": "Anuplig 瀑布位于 Pagudpud 内陆的 Adams，林间瀑流形成两处水潭。菲律宾通讯社 2017 年报道，从镇中心步行前往约 2.8 公里。记得给回程留时间，并在镇上确认目前使用的路线。",
+    "plan": "步道与交通",
+    "body": "从海岸出发，可在 Pagudpud 的 Pancian 转往内陆 Adams。若依赖当地交通，先约好回程车辆。Adams 市政府曾组织前往瀑布的徒步活动。可向镇旅游部门询问出发点、有无向导以及雨后步道情况。",
+    "map": "查看地图和游客评价",
+    "nearby": "继续前往 Kabigan 瀑布",
+    "back": "返回 Bangui 风车指南",
+    "faq": "徒步常见问题",
+    "photo": "Adams 林间的 Anuplig 瀑布",
+    "credit": "摄影：Constantine Agustin",
+    "source": "政府资料",
+    "qs": [
+      [
+        "从哪里出发？",
+        "先到 Adams 镇中心，请旅游部门指明当前使用的步道入口。"
+      ],
+      [
+        "需要预留多久？",
+        "给往返步行和瀑布停留都留出时间。约 2.8 公里是 2017 年报道中的单程距离，当前路线请在镇上确认。"
+      ],
+      [
+        "需要向导吗？",
+        "出发前在 Adams 问清是否有向导，以及应在哪里会合。"
+      ],
+      [
+        "下过雨还能去吗？",
+        "先询问水位和步道情况。若当地人员或向导建议暂缓，请改期。"
+      ],
+      [
+        "能游泳或跳水吗？",
+        "遵循水潭周边的现场指引。不要跳入不清楚深度的水域，水流急时不要下水。"
+      ],
+      [
+        "它和 Kabigan 瀑布是同一处吗？",
+        "Anuplig 在 Adams，Kabigan 在 Pagudpud。约车时请同时说清瀑布名和所在城镇。"
+      ]
+    ]
+  },
+  "fil": {
+    "title": "Anuplig Falls sa Adams: gabay sa paglalakad at pagpunta",
+    "desc": "Alamin kung paano magpunta sa Anuplig Falls mula sa sentro ng Adams, Ilocos Norte, at kung ano ang dapat itanong matapos umulan.",
+    "intro": "Nasa gubat ng Adams, sa loob ng lupain mula Pagudpud, ang Anuplig Falls at ang dalawang lunas nito. Iniulat ng Philippine News Agency noong 2017 na humigit-kumulang 2.8 km ang lakad mula sa sentro ng bayan. Maglaan ng oras sa pagbalik at itanong sa bayan ang rutang ginagamit ngayon.",
+    "plan": "Daan at sasakyan",
+    "body": "Mula sa baybayin, dumaan sa Pancian, Pagudpud, patungong Adams. Kung aasa sa lokal na sasakyan, ayusin din ang sakay pabalik. Nag-organisa na ang munisipyo ng Adams ng paglalakad patungo sa talon. Itanong sa tanggapan ng turismo ang simula ng daan, kung may gabay, at kung naapektuhan ng ulan ang landas.",
+    "map": "Mapa at mga review ng bisita",
+    "nearby": "Tumuloy sa Kabigan Falls",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Mga tanong tungkol sa paglalakad",
+    "photo": "Anuplig Falls sa kagubatan ng Adams",
+    "credit": "Larawan ni Constantine Agustin",
+    "source": "Impormasyon mula sa pamahalaan",
+    "qs": [
+      [
+        "Saan magsisimula?",
+        "Magsimula sa sentro ng Adams at itanong sa tanggapan ng turismo kung saan ang kasalukuyang pasukan sa landas."
+      ],
+      [
+        "Gaano karaming oras ang ilalaan?",
+        "Isama ang lakad pabalik at ang oras sa talon. Tantiya noong 2017 ang 2.8 km mula sa bayan, kaya itanong ang kasalukuyang ruta."
+      ],
+      [
+        "Kailangan ba ng gabay?",
+        "Magtanong sa Adams bago umalis kung may gabay at kung saan kayo magkikita."
+      ],
+      [
+        "Paano kung umulan?",
+        "Itanong ang lagay ng landas at taas ng tubig. Ipagpaliban ang paglakad kung iyon ang payo ng awtoridad o gabay."
+      ],
+      [
+        "Puwede bang lumangoy o tumalon?",
+        "Sundin ang mga tagubilin sa may tubig. Huwag tumalon kung hindi alam ang lalim at umiwas sa malakas na agos."
+      ],
+      [
+        "Iisa ba ito sa Kabigan Falls?",
+        "Magkaibang lugar ang dalawa. Nasa Adams ang Anuplig at nasa Pagudpud ang Kabigan. Banggitin ang bayan kapag nag-aayos ng sasakyan."
+      ]
+    ]
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/anuplig-falls/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["anuplig-falls"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:'Anuplig Falls',description:c.desc,url:base+path(lang),image:base+'/nearby/anuplig-falls.jpg',address:{'@type':'PostalAddress',addressLocality:'Adams',addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.title}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="anuplig-falls" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/anuplig-falls.jpg" alt={c.photo} width="1024" height="768" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/11249521@N00/3597508294">{c.credit}</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["anuplig-falls"]} />
+<NearbyVisit slug="anuplig-falls" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["anuplig-falls"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/kabigan-falls/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="anuplig-falls" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.pna.gov.ph/articles/1011423">Philippine News Agency</a> · <a class="underline" href="https://www.ilocosnorte.ph/tour/fees">Ilocos Norte Tourism</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["anuplig-falls"].approach[lang]}/></body></html>

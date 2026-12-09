@@ -1,0 +1,144 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Museo Ilocos Norte",
+    "desc": "The museum lists its address as General Luna corner Llanes Streets in Laoag. Tell a city tricycle driver that you are going to the old Tabacalera building.",
+    "intro": "Museo Ilocos Norte occupies Laoag’s former Tabacalera building, built for the colonial tobacco monopoly. Its collections document the daily lives of communities across the province through tools, cloth and household objects.",
+    "plan": "Visit information",
+    "body": "The museum lists its address as General Luna corner Llanes Streets in Laoag. Tell a city tricycle driver that you are going to the old Tabacalera building.",
+    "map": "Map and visitor reviews",
+    "nearby": "Nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Museo Ilocos Norte",
+    "credit": "Photo by David Stanley",
+    "source": "Official sources",
+    "qs": [
+      [
+        "How do I get there?",
+        "The museum lists its address as General Luna corner Llanes Streets in Laoag. Tell a city tricycle driver that you are going to the old Tabacalera building."
+      ],
+      [
+        "What should I see first?",
+        "Spend time in the Abel Iloco and basket galleries. The museum’s labels often give the local name and origin of an object, worth comparing between towns."
+      ],
+      [
+        "What should I check before arriving?",
+        "Check the provincial fee table and contact the museum before planning a late arrival or a group visit. Its published phone number is (077) 770-4587."
+      ],
+      [
+        "What is distinctive about this stop?",
+        "The tobacco history explains the building. Look for the displays on farming, fishing, weaving and home life for a wider picture of Ilocos Norte."
+      ],
+      [
+        "What should I ask or watch for on site?",
+        "Ask at the desk if your group needs a route that avoids stairs. Confirm which galleries you can reach during your visit."
+      ],
+      [
+        "What else can I visit nearby?",
+        "Start at the museum for context, then visit Bacarra Church separately while heading north from Laoag."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "北伊罗戈博物馆",
+    "desc": "博物馆地址是 Laoag 的 General Luna 街与 Llanes 街路口。在市区坐三轮车时，可告诉司机去旧 Tabacalera 大楼。",
+    "intro": "北伊罗戈博物馆设在 Laoag 的旧 Tabacalera 大楼，建筑原为殖民时期烟草专卖机构所用。馆藏通过工具、织物和家用器物呈现本省不同社区的日常生活。",
+    "plan": "参观信息",
+    "body": "博物馆地址是 Laoag 的 General Luna 街与 Llanes 街路口。在市区坐三轮车时，可告诉司机去旧 Tabacalera 大楼。",
+    "map": "地图和游客评价",
+    "nearby": "附近下一站",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "北伊罗戈博物馆",
+    "credit": "摄影：David Stanley",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎么到达？",
+        "博物馆地址是 Laoag 的 General Luna 街与 Llanes 街路口。在市区坐三轮车时，可告诉司机去旧 Tabacalera 大楼。"
+      ],
+      [
+        "从哪里开始参观？",
+        "可留时间看 Abel Iloco 织物和篮具展区。许多展签会标出器物在当地的名称和来源，适合比较不同城镇的叫法。"
+      ],
+      [
+        "出发前要确认什么？",
+        "若安排傍晚到达或团体参观，先查看省旅游收费表并致电馆方。博物馆公布的电话是 (077) 770-4587。"
+      ],
+      [
+        "这站有什么特色？",
+        "烟草史解释了大楼的来历。想了解更广泛的北伊罗戈生活，可参观农耕、渔业、纺织和家居展区。"
+      ],
+      [
+        "到场后需要留意什么？",
+        "同行者需要避开楼梯时，可在服务台询问无台阶路线，并确认当日可到达的展区。"
+      ],
+      [
+        "附近可以接着去哪一站？",
+        "可先在馆内了解本地历史，从 Laoag 北上时再单独参观 Bacarra 教堂。"
+      ]
+    ]
+  },
+  "fil": {
+    "title": "Museo Ilocos Norte",
+    "desc": "Nasa kanto ng General Luna at Llanes sa Laoag ang museo. Sabihin sa drayber ng traysikel na sa lumang gusaling Tabacalera ka bababa.",
+    "intro": "Nasa dating gusaling Tabacalera sa Laoag ang museo. Itinayo ito para sa monopolyo sa tabako noong panahon ng mga Espanyol. Makikita rito ang mga kagamitan, tela at gamit sa bahay mula sa iba’t ibang pamayanan ng lalawigan.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Nasa kanto ng General Luna at Llanes sa Laoag ang museo. Sabihin sa drayber ng traysikel na sa lumang gusaling Tabacalera ka bababa.",
+    "map": "Mapa at mga review",
+    "nearby": "Kalapit na hinto",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Museo Ilocos Norte",
+    "credit": "Larawan ni David Stanley",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Paano makarating?",
+        "Nasa kanto ng General Luna at Llanes sa Laoag ang museo. Sabihin sa drayber ng traysikel na sa lumang gusaling Tabacalera ka bababa."
+      ],
+      [
+        "Ano ang unang titingnan?",
+        "Maglaan ng oras sa mga galeriya ng Abel Iloco at mga basket. Madalas nakasulat sa etiketa ang lokal na pangalan at pinagmulan ng gamit, kaya maihahambing ang tawag sa iba’t ibang bayan."
+      ],
+      [
+        "Ano ang titingnan bago umalis?",
+        "Tingnan ang tala ng bayad ng lalawigan at tumawag sa museo kung hapon na ang dating o kung grupo ang bibisita. Ang nakalista nilang numero ay (077) 770-4587."
+      ],
+      [
+        "Ano ang natatangi sa lugar?",
+        "Ipinapaliwanag ng kasaysayan ng tabako ang pinagmulan ng gusali. Hanapin din ang mga eksibit tungkol sa pagsasaka, pangingisda, paghahabi at tahanan."
+      ],
+      [
+        "Ano ang dapat itanong o bantayan?",
+        "Magtanong sa tanggapan kung kailangan ng grupong umiwas sa hagdan. Kumpirmahin kung aling galeriya ang maaabot sa araw na iyon."
+      ],
+      [
+        "Saan pa maaaring pumunta?",
+        "Unahin ang museo para sa konteksto, saka dumaan nang hiwalay sa Simbahan ng Bacarra sa paglalakbay pahilaga mula Laoag."
+      ]
+    ]
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/museo-ilocos-norte/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["museo-ilocos-norte"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Museo Ilocos Norte",description:c.desc,url:base+path(lang),image:base+'/nearby/museo-ilocos-norte.jpg',address:{'@type':'PostalAddress',addressLocality:"Laoag City",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.title}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="museo-ilocos-norte" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/museo-ilocos-norte.jpg" alt={c.photo} width="1024" height="768" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/davidstanleytravel/48016228941">{c.credit}</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["museo-ilocos-norte"]} />
+<NearbyVisit slug="museo-ilocos-norte" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["museo-ilocos-norte"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/bacarra-church/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="museo-ilocos-norte" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://museoilocosnorte.com/contact-us/">{c.title}</a> · <a class="underline" href="https://www.ilocosnorte.ph/tour/fees">Ilocos Norte Tourism</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["museo-ilocos-norte"].approach[lang]}/></body></html>

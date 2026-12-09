@@ -1,0 +1,147 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Sitio Remedios Heritage Village",
+    "desc": "This coastal property in Barangay Victoria recreates an Ilocos village with reconstructed traditional houses. The province features it in its heritage itinerary, and the property also hosts overnight guests.",
+    "intro": "This coastal property in Barangay Victoria recreates an Ilocos village with reconstructed traditional houses. The province features it in its heritage itinerary, and the property also hosts overnight guests.",
+    "plan": "Visit information",
+    "body": "Ask your driver for Sitio Remedios in Victoria, Currimao. Confirm where the property admits day visitors before travelling.",
+    "map": "Map and visitor reviews",
+    "nearby": "Continue to a nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Sitio Remedios Heritage Village",
+    "credit": "Photo: Ilocos Norte",
+    "source": "Official sources",
+    "qs": [
+      [
+        "What address should I give my driver?",
+        "Ask your driver for Sitio Remedios in Victoria, Currimao. Confirm where the property admits day visitors before travelling."
+      ],
+      [
+        "Which areas can a day visitor see?",
+        "If staff allow a walk, start with the shared spaces and look at the house fronts from the paths."
+      ],
+      [
+        "Should I contact the property before arriving?",
+        "Contact the property about day visits, bookings and private events. Ask separately about overnight rates if you intend to stay."
+      ],
+      [
+        "How does the village show traditional architecture?",
+        "Look at the layout of houses and paths together to see how the property interprets an Ilocos village."
+      ],
+      [
+        "What should I ask before taking pictures?",
+        "Ask staff where photography is permitted and respect signs around guest rooms and event areas."
+      ],
+      [
+        "Is Paoay Church walkable from here?",
+        "Paoay Church makes a separate inland stop. Allow travel time from Currimao rather than treating both as a walking circuit."
+      ]
+    ],
+    "seoTitle": "Sitio Remedios Heritage Village · Currimao | Visitor guide"
+  },
+  "zh": {
+    "title": "Sitio Remedios 民居村",
+    "desc": "这处位于 Victoria 村海岸的私营场地以重建传统民居呈现伊罗戈村落。它列在省旅游的文化行程中，也接待住客。",
+    "intro": "这处位于 Victoria 村海岸的私营场地以重建传统民居呈现伊罗戈村落。它列在省旅游的文化行程中，也接待住客。",
+    "plan": "参观信息",
+    "body": "请司机前往 Currimao 的 Victoria 村 Sitio Remedios。出行前向场地方确认日间游客的入口。",
+    "map": "地图与游客评价",
+    "nearby": "继续前往附近景点",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Sitio Remedios 民居村",
+    "credit": "摄影：Ilocos Norte",
+    "source": "官方资料",
+    "qs": [
+      [
+        "给司机什么地址？",
+        "请司机前往 Currimao 的 Victoria 村 Sitio Remedios。出行前向场地方确认日间游客的入口。"
+      ],
+      [
+        "日间游客可参观哪些地方？",
+        "如果工作人员允许步行参观，可先看公共空间，再从小径观察民居正面。"
+      ],
+      [
+        "到访前需要联系场地吗？",
+        "请向场地方询问日间参观、预约及包场活动。若需过夜，另问住宿价格。"
+      ],
+      [
+        "村子如何呈现传统建筑？",
+        "把房屋和小径连起来观察，看看场地怎样再现伊罗戈村落的布局。"
+      ],
+      [
+        "拍照前应确认什么？",
+        "请问工作人员哪里可拍照，并遵守客房和活动区的提示。"
+      ],
+      [
+        "可以从这里走到 Paoay 教堂吗？",
+        "Paoay 教堂是另一处内陆景点，从 Currimao 前往要留出车程。"
+      ]
+    ],
+    "seoTitle": "Sitio Remedios 民居村 · Currimao | 游览指南"
+  },
+  "fil": {
+    "title": "Sitio Remedios Heritage Village",
+    "desc": "Nasa baybayin ng Barangay Victoria ang pribadong lugar na ito, na may mga muling itinayong tradisyonal na bahay. Kasama ito sa rutang pangpamana ng lalawigan at tumatanggap din ng mga bisitang magdamag.",
+    "intro": "Nasa baybayin ng Barangay Victoria ang pribadong lugar na ito, na may mga muling itinayong tradisyonal na bahay. Kasama ito sa rutang pangpamana ng lalawigan at tumatanggap din ng mga bisitang magdamag.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Sabihin sa drayber na sa Sitio Remedios sa Victoria, Currimao ka pupunta. Kumpirmahin ang pasukan para sa mga bisitang hindi magdamag.",
+    "map": "Mapa at mga review",
+    "nearby": "Tumuloy sa kalapit na pasyalan",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Sitio Remedios Heritage Village",
+    "credit": "Larawan: Ilocos Norte",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Anong lugar ang sasabihin sa drayber?",
+        "Sabihin sa drayber na sa Sitio Remedios sa Victoria, Currimao ka pupunta. Kumpirmahin ang pasukan para sa mga bisitang hindi magdamag."
+      ],
+      [
+        "Aling bahagi ang makikita ng bisita sa araw?",
+        "Kung pinahihintulutan ang paglalakad, unahin ang mga lugar na magkakasama at tingnan ang mga harapan mula sa landas."
+      ],
+      [
+        "Dapat bang makipag-ugnayan bago dumating?",
+        "Kontakin ang lugar tungkol sa pagbisita sa araw, reserbasyon at pribadong gawain. Hiwalay na itanong ang presyo kung magpapalipas ng gabi."
+      ],
+      [
+        "Paano ipinakikita rito ang tradisyonal na bahay?",
+        "Tingnan nang magkakasama ang ayos ng mga bahay at landas upang makita kung paano ipinakikita ang isang baryo sa Ilocos."
+      ],
+      [
+        "Ano ang dapat itanong bago maglitrato?",
+        "Itanong kung saan maaaring kumuha ng larawan at igalang ang mga karatula malapit sa kuwarto at lugar ng mga pagtitipon."
+      ],
+      [
+        "Malalakad ba mula rito ang Simbahan ng Paoay?",
+        "Hiwalay na hinto sa loob ng lupain ang Simbahan ng Paoay. Maglaan ng oras sa biyahe mula Currimao."
+      ]
+    ],
+    "seoTitle": "Sitio Remedios Heritage Village · Currimao | Gabay sa pagbisita"
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/sitio-remedios/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["sitio-remedios"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Sitio Remedios Heritage Village",description:c.desc,url:base+path(lang),image:base+'/nearby/sitio-remedios.jpg',address:{'@type':'PostalAddress',addressLocality:"Currimao",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.seoTitle}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="sitio-remedios" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/sitio-remedios.jpg" alt={c.photo} width="1024" height="679" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/9553632942">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["sitio-remedios"]} />
+<NearbyVisit slug="sitio-remedios" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["sitio-remedios"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/paoay-church/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="sitio-remedios" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.ilocosnorte.ph/tour">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["sitio-remedios"].approach[lang]}/></body></html>

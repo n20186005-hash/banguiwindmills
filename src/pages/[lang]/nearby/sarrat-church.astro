@@ -1,0 +1,145 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Santa Monica Parish Church, Sarrat",
+    "desc": "Set your destination to Santa Monica Parish in Sarrat, east of Laoag. Confirm a pickup point before leaving your driver.",
+    "intro": "The church and tower of Santa Monica Parish date to 1779 according to the historical marker record. The parish is an active place of worship. The National Historical Commission of the Philippines has announced restoration work, so check with the parish about current access.",
+    "plan": "Visit information",
+    "body": "Set your destination to Santa Monica Parish in Sarrat, east of Laoag. Confirm a pickup point before leaving your driver.",
+    "map": "Map and visitor reviews",
+    "nearby": "Nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Santa Monica Parish Church, Sarrat",
+    "credit": "Photo: Ilocos Norte",
+    "source": "Official sources",
+    "qs": [
+      [
+        "How do I get there?",
+        "Set your destination to Santa Monica Parish in Sarrat, east of Laoag. Confirm a pickup point before leaving your driver."
+      ],
+      [
+        "What should I see first?",
+        "Start with the brick façade from an open visitor area, then look for the tower and convent buildings as parts of the same complex."
+      ],
+      [
+        "What should I check before arriving?",
+        "Ask the parish about access near Mass and check for restoration barriers. Give worshippers room at the doors."
+      ],
+      [
+        "What is distinctive about this stop?",
+        "The original historical marker disappeared after the 1983 earthquake. Use the NHCP record to read its text before visiting."
+      ],
+      [
+        "What should I ask or watch for on site?",
+        "The record describes several convents built after fires. Enjoy the surviving structures from permitted areas and avoid active works."
+      ],
+      [
+        "What else can I visit nearby?",
+        "Continue to Laoag Cathedral if you want to compare a town parish with a diocesan cathedral. Allow separate travel time."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "Sarrat 圣莫尼卡教堂",
+    "desc": "导航选择 Laoag 以东的 Sarrat 圣莫尼卡堂，下车前与司机约好接送点。",
+    "intro": "历史标牌记录显示，圣莫尼卡堂与钟楼建于 1779 年。这里仍是礼拜场所。菲律宾国家历史委员会已宣布修缮工作，出发前请向堂区确认开放范围。",
+    "plan": "参观信息",
+    "body": "导航选择 Laoag 以东的 Sarrat 圣莫尼卡堂，下车前与司机约好接送点。",
+    "map": "地图和游客评价",
+    "nearby": "附近下一站",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Sarrat 圣莫尼卡教堂",
+    "credit": "照片：北伊罗戈旅游相册",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎么到达？",
+        "导航选择 Laoag 以东的 Sarrat 圣莫尼卡堂，下车前与司机约好接送点。"
+      ],
+      [
+        "从哪里开始参观？",
+        "先从开放区域看砖砌正面，再找同一建筑群内的钟楼和修道院建筑。"
+      ],
+      [
+        "出发前要确认什么？",
+        "先向堂区询问弥撒前后的参观安排，留意修缮围挡，并给进出教堂的礼拜者留路。"
+      ],
+      [
+        "这站有什么特色？",
+        "原历史标牌在 1983 年地震后遗失。出发前可在国家历史委员会登记册阅读标牌原文。"
+      ],
+      [
+        "到场后需要留意什么？",
+        "登记册记载了火灾后数次重建修道院的历史。请从允许进入的区域观察现存建筑，避开施工。"
+      ],
+      [
+        "附近可以接着去哪一站？",
+        "若想比较镇堂和教区主教座堂，可继续前往 Laoag 主教座堂，两站之间另留车程。"
+      ]
+    ]
+  },
+  "fil": {
+    "title": "Simbahan ng Santa Monica sa Sarrat",
+    "desc": "Hanapin ang Parokya ng Santa Monica sa Sarrat, silangan ng Laoag. Magkasundo sa lugar ng sunduan bago bumaba.",
+    "intro": "Ayon sa tala ng panandang pangkasaysayan, itinayo ang simbahan at kampanaryo noong 1779. Aktibong lugar ito ng pagsamba. Nagpahayag ang NHCP ng pagsasaayos, kaya itanong sa parokya kung aling bahagi ang bukas.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Hanapin ang Parokya ng Santa Monica sa Sarrat, silangan ng Laoag. Magkasundo sa lugar ng sunduan bago bumaba.",
+    "map": "Mapa at mga review",
+    "nearby": "Kalapit na hinto",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Simbahan ng Santa Monica sa Sarrat",
+    "credit": "Larawan: Ilocos Norte",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Paano makarating?",
+        "Hanapin ang Parokya ng Santa Monica sa Sarrat, silangan ng Laoag. Magkasundo sa lugar ng sunduan bago bumaba."
+      ],
+      [
+        "Ano ang unang titingnan?",
+        "Magsimula sa harapang ladrilyo mula sa bukas na bahagi, saka tingnan ang kampanaryo at kumbento bilang mga bahagi ng iisang kompleks."
+      ],
+      [
+        "Ano ang titingnan bago umalis?",
+        "Itanong sa parokya ang pagpasok malapit sa oras ng misa. Sundin ang mga harang at bigyang-daan ang mga sumasamba."
+      ],
+      [
+        "Ano ang natatangi sa lugar?",
+        "Nawala ang orihinal na pananda matapos ang lindol noong 1983. Basahin ang teksto sa talaan ng NHCP bago bumisita."
+      ],
+      [
+        "Ano ang dapat itanong o bantayan?",
+        "Inilalarawan ng talaan ang muling pagtatayo ng kumbento matapos ang mga sunog. Magmasid mula sa pinapayagang lugar at umiwas sa ginagawang bahagi."
+      ],
+      [
+        "Saan pa maaaring pumunta?",
+        "Tumuloy sa Katedral ng Laoag kung nais ihambing ang parokya ng bayan sa katedral ng diyosesis. Maglaan ng oras sa biyahe."
+      ]
+    ]
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/sarrat-church/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["sarrat-church"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Santa Monica Parish Church",description:c.desc,url:base+path(lang),image:base+'/nearby/sarrat-church.jpg',address:{'@type':'PostalAddress',addressLocality:"Sarrat",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.title}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="sarrat-church" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/sarrat-church.jpg" alt={c.photo} width="1024" height="683" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15740454388">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["sarrat-church"]} />
+<NearbyVisit slug="sarrat-church" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<figure class="mt-8"><img src="/nearby/sarrat-church-second.jpg" alt={({"en": "The entrance façade and bell tower of Santa Monica Church", "zh": "Sarrat 圣莫尼卡教堂的正立面与钟楼", "fil": "Harapan at kampanaryo ng Simbahan ng Santa Monica"})[lang]} width="1024" height="683" loading="lazy" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15740608360">{({en:"Photo: Ilocos Norte tourism album",zh:"照片：北伊罗戈旅游相册",fil:"Larawan: Album ng turismo ng Ilocos Norte"})[lang]}</a></figcaption></figure>
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["sarrat-church"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/laoag-cathedral/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="sarrat-church" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://philhistoricsites.nhcp.gov.ph/registry_database/church-of-sarrat/">{c.title}</a> · <a class="underline" href="https://www.pna.gov.ph/articles/1259822">Philippine News Agency</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["sarrat-church"].approach[lang]}/></body></html>

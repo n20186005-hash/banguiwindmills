@@ -395,7 +395,7 @@
     "eyebrow": "Mapa",
     "title": "Hanapin ang Bangui Windmills sa Mapa",
     "subtitle": "Matatagpuan sa baybayin ng Bangui Bay, hilagang bahagi ng Ilocos Norte.",
-    "addressLabel": "Address",
+    "addressLabel": "Lokasyon",
     "addressValue": "Bangui Bay, Bangui, Ilocos Norte, 2920 Pilipinas",
     "hoursLabel": "Oras ng pagbubukas",
     "hoursValue": "Bukas 24 oras — pampublikong lugar ng pagtingin",
@@ -411,11 +411,11 @@
     "resourcesTitle": "Mga pampublikong sanggunian",
     "resources": [
       { "label": "Google Maps", "url": "https://maps.app.goo.gl/6rStRyytritErtFk6" },
-      { "label": "Philippine DOT", "url": "https://www.tourism.gov.ph" },
+      { "label": "Kagawaran ng Turismo", "url": "https://www.tourism.gov.ph" },
       { "label": "Ilocos Norte", "url": "https://www.ilocosnorte.gov.ph" }
     ],
     "visitTitle": "Bisitahin",
-    "addressLabel": "Address",
+    "addressLabel": "Lokasyon",
     "addressValue": "Bangui Bay, Bangui, Ilocos Norte, 2920 Pilipinas",
     "mapsLabel": "Buksan sa Google Maps",
     "disclaimer": "Ang lahat ng ipinakitang larawan ay ari-arian at may copyright ng kanilang orihinal na photographer. Kung may anumang isyu sa copyright, mangyaring makipag-ugnayan sa amin.",
@@ -425,7 +425,7 @@
   },
   "weather": {
     "eyebrow": "Kondisyon ngayon",
-    "title": "Panahon at 7-Araw na Forecast",
+    "title": "Panahon at Taya para sa Pitong Araw",
     "subtitle": "Ang kondisyon sa baybayin ng Bangui Bay, patuloy na ina-update para madaling mapagplano ang iyong biyahe.",
     "loading": "Kinukuha ang kasalukuyang panahon…",
     "error": "Hindi makuha ang update ng panahon ngayon. Subukan muli mamaya.",

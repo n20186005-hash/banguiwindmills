@@ -1,9 +1,16 @@
 ---
 import { attraction } from '../config';
 
-const { t, lang } = Astro.props;
+const { t, lang, mapHref } = Astro.props;
+
+const a11y = lang === 'zh'
+  ? { home: 'Bangui 风车首页', primary: '主导航', mobile: '手机导航', toggle: '切换菜单' }
+  : lang === 'fil'
+    ? { home: 'Pangunahing pahina ng Bangui Windmills', primary: 'Pangunahing nabigasyon', mobile: 'Nabigasyon sa telepono', toggle: 'Buksan o isara ang menu' }
+    : { home: 'Bangui Windmills — Home', primary: 'Main navigation', mobile: 'Mobile navigation', toggle: 'Toggle menu' };
 
 const homeHref = `/${lang}/`;
+const sectionHref = (anchor: string) => Astro.url.pathname.replace(/\/$/, '') === `/${lang}` ? anchor : `${homeHref}${anchor}`;
 
 const navItems = [
   { label: t.header.intro, href: '#introduction' },
@@ -22,7 +29,7 @@ const navItems = [
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between">
       <!-- Logo -->
-      <a href={homeHref} class="flex items-center gap-2.5 group" aria-label="Bangui Windmills — Home">
+      <a href={homeHref} class="flex items-center gap-2.5 group" aria-label={a11y.home}>
         <img
           src="/favicon.svg"
           alt=""
@@ -38,17 +45,17 @@ const navItems = [
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+      <nav class="hidden md:flex items-center gap-1" aria-label={a11y.primary}>
         {navItems.map((item) => (
           <a
-            href={item.href}
+            href={sectionHref(item.href)}
             class="rounded-lg px-3 py-2 text-sm font-medium text-stone transition-colors hover:text-ocean hover:bg-turbine/50"
           >
             {item.label}
           </a>
         ))}
         <a
-          href={import.meta.env.PROD ? '#map-section' : '#map-section'}
+          href={mapHref ?? sectionHref('#map-section')}
           class="ml-2 rounded-lg bg-ocean px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-ocean-dark"
         >
           {t.header.map}
@@ -59,7 +66,7 @@ const navItems = [
       <button
         id="mobile-menu-btn"
         class="md:hidden rounded-lg p-2 text-stone hover:bg-turbine/50 transition-colors"
-        aria-label="Toggle menu"
+        aria-label={a11y.toggle}
       >
         <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -72,17 +79,17 @@ const navItems = [
 
     <!-- Mobile Nav -->
     <div id="mobile-menu" class="hidden md:hidden pb-4">
-      <nav class="flex flex-col gap-1 rounded-2xl bg-white/95 backdrop-blur-md p-3 shadow-lg border border-turbine/50" aria-label="Mobile navigation">
+      <nav class="flex flex-col gap-1 rounded-2xl bg-white/95 backdrop-blur-md p-3 shadow-lg border border-turbine/50" aria-label={a11y.mobile}>
         {navItems.map((item) => (
           <a
-            href={item.href}
+            href={sectionHref(item.href)}
             class="rounded-lg px-4 py-2.5 text-sm font-medium text-stone hover:text-ocean hover:bg-turbine/50 transition-colors"
           >
             {item.label}
           </a>
         ))}
         <a
-          href="#map-section"
+          href={mapHref ?? sectionHref('#map-section')}
           class="mt-1 rounded-lg bg-ocean px-4 py-2.5 text-sm font-semibold text-white text-center hover:bg-ocean-dark transition-colors"
         >
           {t.header.map}

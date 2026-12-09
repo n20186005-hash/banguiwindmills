@@ -1,0 +1,147 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Sarrat Birthplace Museum",
+    "desc": "The province lists the Sarrat Birthplace as a heritage visit connected with the childhood of Ferdinand Marcos Sr. Visit for the house as well as the historical interpretation in its displays.",
+    "intro": "The province lists the Sarrat Birthplace as a heritage visit connected with the childhood of Ferdinand Marcos Sr. Visit for the house as well as the historical interpretation in its displays.",
+    "plan": "Visit information",
+    "body": "Set the destination to the birthplace in Sarrat. Use the town name when arranging transport to distinguish it from the Batac and Paoay museums.",
+    "map": "Map and visitor reviews",
+    "nearby": "Continue to a nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Sarrat Birthplace Museum",
+    "credit": "Photo: Ilocos Norte",
+    "source": "Official sources",
+    "qs": [
+      [
+        "Which Marcos museum should I search for?",
+        "Set the destination to the birthplace in Sarrat. Use the town name when arranging transport to distinguish it from the Batac and Paoay museums."
+      ],
+      [
+        "How should I begin the house visit?",
+        "Begin at the visitor entrance and read the introductory timeline before looking at the rooms."
+      ],
+      [
+        "Where can I check admission?",
+        "Check the Sarrat Birthplace row in the provincial fee guide. Confirm admission categories when arriving with a group."
+      ],
+      [
+        "How can I identify original objects?",
+        "Ask which objects are original when the display does not say. The house visit and its interpretation are both part of the stop."
+      ],
+      [
+        "Can I take photos inside the house?",
+        "Ask about stairs and photography at the desk before starting the visit."
+      ],
+      [
+        "Is Santa Monica Church nearby?",
+        "Santa Monica Church is another heritage stop in Sarrat. Plan the church visit around parish services."
+      ]
+    ],
+    "seoTitle": "Sarrat Birthplace Museum · Sarrat | Visitor guide"
+  },
+  "zh": {
+    "title": "Sarrat 出生地博物馆",
+    "desc": "省旅游部门把 Sarrat 出生地列为与费迪南德·马科斯早年有关的历史景点。可同时观察建筑和展览呈现的历史。",
+    "intro": "省旅游部门把 Sarrat 出生地列为与费迪南德·马科斯早年有关的历史景点。可同时观察建筑和展览呈现的历史。",
+    "plan": "参观信息",
+    "body": "导航选 Sarrat 出生地。向司机说清城镇名称，以免与 Batac 或 Paoay 的博物馆混淆。",
+    "map": "地图与游客评价",
+    "nearby": "继续前往附近景点",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Sarrat 出生地博物馆",
+    "credit": "摄影：Ilocos Norte",
+    "source": "官方资料",
+    "qs": [
+      [
+        "地图上应找哪一座马科斯博物馆？",
+        "导航选 Sarrat 出生地。向司机说清城镇名称，以免与 Batac 或 Paoay 的博物馆混淆。"
+      ],
+      [
+        "如何开始参观故居？",
+        "从游客入口进馆，先读开头的时间线，再参观各房间。"
+      ],
+      [
+        "去哪查入场费用？",
+        "出发前查看省旅游收费表中的 Sarrat Birthplace 条目。团体到达时可问清适用的票种。"
+      ],
+      [
+        "怎样分辨原件？",
+        "展签没说明是否原件时，可以向馆方询问。也可留意房屋本身如何呈现当地家庭生活。"
+      ],
+      [
+        "故居内可以拍照吗？",
+        "参观前在服务台问清楼梯通行及馆内拍照规定。"
+      ],
+      [
+        "圣莫尼卡教堂在附近吗？",
+        "圣莫尼卡教堂是同镇的另一处历史景点，安排到访时可避开礼拜。"
+      ]
+    ],
+    "seoTitle": "Sarrat 出生地博物馆 · Sarrat | 游览指南"
+  },
+  "fil": {
+    "title": "Museo ng Lugar na Sinilangan sa Sarrat",
+    "desc": "Nakalista sa turismo ng lalawigan ang lugar na sinilangan ni Ferdinand Marcos Sr. sa Sarrat. Tingnan ang bahay at basahin ang paliwanag sa mga eksibit.",
+    "intro": "Nakalista sa turismo ng lalawigan ang lugar na sinilangan ni Ferdinand Marcos Sr. sa Sarrat. Tingnan ang bahay at basahin ang paliwanag sa mga eksibit.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Hanapin ang lugar na sinilangan sa Sarrat. Banggitin ang bayan sa drayber upang maiba ito sa mga museo sa Batac at Paoay.",
+    "map": "Mapa at mga review",
+    "nearby": "Tumuloy sa kalapit na pasyalan",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Museo ng Lugar na Sinilangan sa Sarrat",
+    "credit": "Larawan: Ilocos Norte",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Aling museo ni Marcos ang hahanapin sa mapa?",
+        "Hanapin ang lugar na sinilangan sa Sarrat. Banggitin ang bayan sa drayber upang maiba ito sa mga museo sa Batac at Paoay."
+      ],
+      [
+        "Paano sisimulan ang pagbisita sa bahay?",
+        "Magsimula sa pasukan ng bisita at basahin ang panimulang tala ng mga taon bago tingnan ang mga silid."
+      ],
+      [
+        "Saan titingnan ang bayad?",
+        "Tingnan ang tala ng Sarrat Birthplace sa gabay ng lalawigan. Kumpirmahin ang kategorya ng bayad kung grupo ang bibisita."
+      ],
+      [
+        "Paano malalaman kung alin ang orihinal?",
+        "Kung hindi malinaw sa etiketa, itanong kung alin ang orihinal. Pagmasdan din ang bahay bilang bahagi ng kasaysayan."
+      ],
+      [
+        "Puwede bang kumuha ng litrato sa loob?",
+        "Itanong sa tanggapan ang tungkol sa hagdan at pagkuha ng larawan bago magsimula."
+      ],
+      [
+        "Malapit ba ang Simbahan ng Santa Monica?",
+        "Isa pang pamanang lugar sa Sarrat ang Simbahan ng Santa Monica. Iayon ang oras ng pagbisita sa mga gawain ng parokya."
+      ]
+    ],
+    "seoTitle": "Museo ng Lugar na Sinilangan sa Sarrat · Sarrat | Gabay sa pagbisita"
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/sarrat-birthplace/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["sarrat-birthplace"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Sarrat Birthplace Museum",description:c.desc,url:base+path(lang),image:base+'/nearby/sarrat-birthplace.jpg',address:{'@type':'PostalAddress',addressLocality:"Sarrat",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.seoTitle}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="sarrat-birthplace" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/sarrat-birthplace.jpg" alt={c.photo} width="1024" height="683" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15305658034">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["sarrat-birthplace"]} />
+<NearbyVisit slug="sarrat-birthplace" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["sarrat-birthplace"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/sarrat-church/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="sarrat-birthplace" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.ilocosnorte.ph/tour/fees">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["sarrat-birthplace"].approach[lang]}/></body></html>

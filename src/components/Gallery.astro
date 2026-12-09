@@ -1,5 +1,10 @@
 ---
-const { t } = Astro.props;
+const { t, lang } = Astro.props;
+const a11y = lang === 'zh'
+  ? { view: '查看大图', dialog: '照片浏览', close: '关闭照片', prev: '上一张照片', next: '下一张照片' }
+  : lang === 'fil'
+    ? { view: 'Palakihin ang larawan', dialog: 'Tingnan ang larawan', close: 'Isara ang larawan', prev: 'Naunang larawan', next: 'Susunod na larawan' }
+    : { view: 'View full-size photo', dialog: 'Photo lightbox', close: 'Close lightbox', prev: 'Previous photo', next: 'Next photo' };
 const photos = t.gallery.photos;
 ---
 
@@ -17,13 +22,13 @@ const photos = t.gallery.photos;
 
     <!-- Gallery Grid -->
     <div class="reveal columns-2 gap-4 sm:columns-3 lg:columns-4">
-      {photos.map((photo, i) => (
+      {photos.map((photo: { file: string; alt: string; caption: string }, i: number) => (
         <button
           class="gallery-item mb-4 block w-full overflow-hidden rounded-xl cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean"
           data-index={i}
           data-file={photo.file}
           data-alt={photo.alt}
-          aria-label={`View photo ${i + 1} full-size`}
+          aria-label={`${a11y.view} ${i + 1}`}
         >
           <img
             src={`/gallery/${photo.file}`}
@@ -61,11 +66,11 @@ const photos = t.gallery.photos;
     </div>
 
     <!-- Lightbox -->
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label={a11y.dialog}>
       <button
         id="lightbox-close"
         class="absolute top-4 right-4 z-10 rounded-full bg-white/10 p-2 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-        aria-label="Close lightbox"
+        aria-label={a11y.close}
       >
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -74,7 +79,7 @@ const photos = t.gallery.photos;
       <button
         id="lightbox-prev"
         class="absolute left-4 z-10 rounded-full bg-white/10 p-2 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-        aria-label="Previous photo"
+        aria-label={a11y.prev}
       >
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -83,7 +88,7 @@ const photos = t.gallery.photos;
       <button
         id="lightbox-next"
         class="absolute right-4 z-10 rounded-full bg-white/10 p-2 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-        aria-label="Next photo"
+        aria-label={a11y.next}
       >
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />

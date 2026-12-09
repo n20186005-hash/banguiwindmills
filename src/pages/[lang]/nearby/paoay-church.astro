@@ -1,0 +1,144 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Paoay Church",
+    "desc": "Set your destination to St. Augustine Parish Church in Paoay town proper. If arriving with a driver, arrange pickup near the plaza.",
+    "intro": "Paoay Church anchors the town plaza and forms part of UNESCO’s Baroque Churches of the Philippines. Walk around the exterior to see the massive buttresses that brace the building.",
+    "plan": "Visit information",
+    "body": "Set your destination to St. Augustine Parish Church in Paoay town proper. If arriving with a driver, arrange pickup near the plaza.",
+    "map": "Map and visitor reviews",
+    "nearby": "Nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Paoay Church",
+    "credit": "Photo by David Stanley",
+    "source": "Official sources",
+    "qs": [
+      [
+        "How do I get there?",
+        "Set your destination to St. Augustine Parish Church in Paoay town proper. If arriving with a driver, arrange pickup near the plaza."
+      ],
+      [
+        "What should I see first?",
+        "Start from the plaza for a full view of the front, then go around the side to see the buttresses in profile."
+      ],
+      [
+        "What should I check before arriving?",
+        "Ask the parish before entering during a service. If the church is closed, the exterior and plaza are still the focus of this stop."
+      ],
+      [
+        "What is distinctive about this stop?",
+        "Look for the broad side supports and the separate bell tower. Plan one stop for the whole church complex."
+      ],
+      [
+        "What should I ask or watch for on site?",
+        "For photos of the frontage, step back into the public plaza and leave the church doorway clear."
+      ],
+      [
+        "What else can I visit nearby?",
+        "The lakeside Malacañang museum is a separate stop in Barangay Suba. Set a new map destination rather than walking toward the lake without a route."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "Paoay 镇的石砌教堂",
+    "desc": "导航选 Paoay 镇中心的圣奥古斯丁堂。乘车前往的话，可与司机约在镇广场附近会合。",
+    "intro": "Paoay 教堂位于镇广场，是联合国教科文组织所列菲律宾巴洛克教堂之一。沿外侧走一圈，可以看到支撑墙体的大型扶壁。",
+    "plan": "参观信息",
+    "body": "导航选 Paoay 镇中心的圣奥古斯丁堂。乘车前往的话，可与司机约在镇广场附近会合。",
+    "map": "地图和游客评价",
+    "nearby": "附近下一站",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Paoay 镇的石砌教堂",
+    "credit": "摄影：David Stanley",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎么到达？",
+        "导航选 Paoay 镇中心的圣奥古斯丁堂。乘车前往的话，可与司机约在镇广场附近会合。"
+      ],
+      [
+        "从哪里开始参观？",
+        "先从广场看完整正面，再绕到侧面观察扶壁的轮廓。"
+      ],
+      [
+        "出发前要确认什么？",
+        "遇到礼拜请先询问堂区工作人员；教堂关闭时，可把行程安排在外观与广场。"
+      ],
+      [
+        "这站有什么特色？",
+        "留意侧面宽大的扶壁和独立的钟楼。整座教堂建筑群按一站安排。"
+      ],
+      [
+        "到场后需要留意什么？",
+        "拍正面时退到公共广场，别挡住教堂门口。"
+      ],
+      [
+        "附近可以接着去哪一站？",
+        "湖边的 Malacañang 博物馆在 Suba 村，是另一站。请重新设定导航，安排从镇广场到湖边博物馆的车程。"
+      ]
+    ]
+  },
+  "fil": {
+    "title": "Simbahan ng Paoay",
+    "desc": "Hanapin ang St. Augustine Parish Church sa sentro ng Paoay. Kung may drayber, magtakda ng sunduan malapit sa liwasan.",
+    "intro": "Nasa liwasan ng Paoay ang simbahan, bahagi ng mga Baroque Church ng Pilipinas na nakatala sa UNESCO. Libutin ang labas upang makita ang malalaking tukod ng mga pader.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Hanapin ang St. Augustine Parish Church sa sentro ng Paoay. Kung may drayber, magtakda ng sunduan malapit sa liwasan.",
+    "map": "Mapa at mga review",
+    "nearby": "Kalapit na hinto",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Simbahan ng Paoay",
+    "credit": "Larawan ni David Stanley",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Paano makarating?",
+        "Hanapin ang St. Augustine Parish Church sa sentro ng Paoay. Kung may drayber, magtakda ng sunduan malapit sa liwasan."
+      ],
+      [
+        "Ano ang unang titingnan?",
+        "Magsimula sa liwasan para makita ang buong harapan, saka tumingin sa tagiliran para makita ang hugis ng mga tukod."
+      ],
+      [
+        "Ano ang titingnan bago umalis?",
+        "Magtanong sa parokya bago pumasok habang may misa. Kung sarado, ituon ang pagbisita sa labas at sa liwasan."
+      ],
+      [
+        "Ano ang natatangi sa lugar?",
+        "Hanapin ang malalapad na tukod at hiwalay na kampanaryo. Ituring na isang hinto ang buong kompleks."
+      ],
+      [
+        "Ano ang dapat itanong o bantayan?",
+        "Sa pagkuha ng litrato ng harapan, umatras sa pampublikong liwasan at huwag harangan ang pintuan."
+      ],
+      [
+        "Saan pa maaaring pumunta?",
+        "Hiwalay na hinto ang museo ng Malacañang sa Barangay Suba. Itakda muli ang destinasyon sa mapa bago pumunta sa lawa."
+      ]
+    ]
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/paoay-church/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["paoay-church"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Paoay Church",description:c.desc,url:base+path(lang),image:base+'/nearby/paoay-church.jpg',address:{'@type':'PostalAddress',addressLocality:"Paoay",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.title}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="paoay-church" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/paoay-church.jpg" alt={c.photo} width="1024" height="768" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/davidstanleytravel/48010634957">{c.credit}</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["paoay-church"]} />
+<NearbyVisit slug="paoay-church" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["paoay-church"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/malacanang-of-the-north/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="paoay-church" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://whc.unesco.org/en/list/677/">{c.title}</a> · <a class="underline" href="https://www.ilocosnorte.ph/tour/fees">Ilocos Norte Tourism</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["paoay-church"].approach[lang]}/></body></html>

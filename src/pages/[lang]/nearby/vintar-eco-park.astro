@@ -1,0 +1,147 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Umok ni Siwawer Eco-Park",
+    "desc": "Vintar municipality runs this adventure park beside the Bislak River in Barangay Parparuroc. The river valley is the setting for both land and water activities.",
+    "intro": "Vintar municipality runs this adventure park beside the Bislak River in Barangay Parparuroc. The river valley is the setting for both land and water activities.",
+    "plan": "Visit information",
+    "body": "Tell your driver the park name and Parparuroc. Arrange a pickup for the return to Vintar or Laoag.",
+    "map": "Map and visitor reviews",
+    "nearby": "Continue to a nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Umok ni Siwawer Eco-Park",
+    "credit": "Photo: Leilanie Adriano / PNA",
+    "source": "Official sources",
+    "qs": [
+      [
+        "Which barangay should I give my driver?",
+        "Tell your driver the park name and Parparuroc. Arrange a pickup for the return to Vintar or Laoag."
+      ],
+      [
+        "Where can I watch the bikeline?",
+        "Start at the park reception. Ask where spectators can watch the bike zipline without entering the launch area."
+      ],
+      [
+        "Are activities included in park admission?",
+        "The province lists park admission separately from ride charges. Check which activities are running that day."
+      ],
+      [
+        "What ride limits should I ask about?",
+        "Ask staff about size, age and equipment requirements before paying for a ride, especially when travelling with children."
+      ],
+      [
+        "What should I do before kayaking?",
+        "For kayaking, follow the staff’s instructions, wear the supplied flotation gear and obey any weather closures."
+      ],
+      [
+        "Can I visit the Laoag museum later?",
+        "Allow a separate drive to Museo Ilocos Norte. Confirm the museum hours if you plan to go after the park."
+      ]
+    ],
+    "seoTitle": "Umok ni Siwawer Eco-Park · Vintar | Visitor guide"
+  },
+  "zh": {
+    "title": "Umok ni Siwawer 生态公园",
+    "desc": "Vintar 市政府运营这座位于 Parparuroc 村 Bislak 河畔的生态公园。河谷内安排有水上和陆地项目。",
+    "intro": "Vintar 市政府运营这座位于 Parparuroc 村 Bislak 河畔的生态公园。河谷内安排有水上和陆地项目。",
+    "plan": "参观信息",
+    "body": "告诉司机公园名及所在的 Parparuroc 村，并提前约好返回 Vintar 镇区或 Laoag 的车辆。",
+    "map": "地图与游客评价",
+    "nearby": "继续前往附近景点",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Umok ni Siwawer 生态公园",
+    "credit": "摄影：Leilanie Adriano / PNA",
+    "source": "官方资料",
+    "qs": [
+      [
+        "给司机报哪个村名？",
+        "告诉司机公园名及所在的 Parparuroc 村，并提前约好返回 Vintar 镇区或 Laoag 的车辆。"
+      ],
+      [
+        "在哪里看高空自行车？",
+        "先到公园接待处，询问哪里可以在不进入出发区的情况下观看高空自行车。"
+      ],
+      [
+        "入园费包括游乐项目吗？",
+        "省旅游表将入园费与项目费分开列出，出发前确认当天有哪些项目运行。"
+      ],
+      [
+        "参加项目要问清哪些限制？",
+        "计划体验项目前，先向工作人员询问身高、年龄和装备要求，带孩子时尤其如此。"
+      ],
+      [
+        "划艇前要准备什么？",
+        "体验划艇时遵守工作人员指示、穿戴提供的浮具，并遵守因天气关闭的安排。"
+      ],
+      [
+        "之后能去 Laoag 的博物馆吗？",
+        "前往北伊罗戈博物馆需要另留车程，若安排在公园之后，请先查馆方开放时段。"
+      ]
+    ],
+    "seoTitle": "Umok ni Siwawer 生态公园 · Vintar | 游览指南"
+  },
+  "fil": {
+    "title": "Umok ni Siwawer Eco-Park",
+    "desc": "Pinamamahalaan ng munisipyo ng Vintar ang liwasang ito sa tabi ng Ilog Bislak sa Barangay Parparuroc. May mga gawain sa tubig at sa lupa.",
+    "intro": "Pinamamahalaan ng munisipyo ng Vintar ang liwasang ito sa tabi ng Ilog Bislak sa Barangay Parparuroc. May mga gawain sa tubig at sa lupa.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Sabihin sa drayber ang pangalan ng liwasan at Parparuroc. Magtakda ng sundo pabalik sa Vintar o Laoag.",
+    "map": "Mapa at mga review",
+    "nearby": "Tumuloy sa kalapit na pasyalan",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Umok ni Siwawer Eco-Park",
+    "credit": "Larawan: Leilanie Adriano / PNA",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Aling barangay ang sasabihin sa drayber?",
+        "Sabihin sa drayber ang pangalan ng liwasan at Parparuroc. Magtakda ng sundo pabalik sa Vintar o Laoag."
+      ],
+      [
+        "Saan manonood ng bikeline?",
+        "Mag-umpisa sa tanggapan. Itanong kung saan maaaring manood ng bikeline nang hindi pumapasok sa lugar ng paglulunsad."
+      ],
+      [
+        "Kasama ba sa pasok ang mga sakay?",
+        "Hiwalay ang pasok sa liwasan at bayad sa mga sakay. Itanong kung alin ang bukas sa araw ng pagbisita."
+      ],
+      [
+        "Anong limitasyon ang dapat itanong?",
+        "Bago magbayad para sa sakay, itanong ang limitasyon sa edad, laki at kagamitan, lalo na kung may kasamang bata."
+      ],
+      [
+        "Ano ang gagawin bago mag-kayak?",
+        "Sa paggamit ng kayak, sundin ang kawani, isuot ang ibinigay na salbabida at igalang ang pagsasara dahil sa panahon."
+      ],
+      [
+        "Puwede bang tumuloy sa museo sa Laoag?",
+        "Maglaan ng hiwalay na biyahe patungong Museo Ilocos Norte. Tingnan ang oras nito kung pupunta matapos ang liwasan."
+      ]
+    ],
+    "seoTitle": "Umok ni Siwawer Eco-Park · Vintar | Gabay sa pagbisita"
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/vintar-eco-park/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["vintar-eco-park"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Umok ni Siwawer Eco-Park",description:c.desc,url:base+path(lang),image:base+'/nearby/vintar-eco-park.jpg',address:{'@type':'PostalAddress',addressLocality:"Vintar",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.seoTitle}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="vintar-eco-park" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/vintar-eco-park.jpg" alt={c.photo} width="1920" height="1005" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://mnlmag.com/ilocos-norte-lgu-eyes-improvement-of-eco-park-to-lure-visitors/">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["vintar-eco-park"]} />
+<NearbyVisit slug="vintar-eco-park" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["vintar-eco-park"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/museo-ilocos-norte/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="vintar-eco-park" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.pna.gov.ph/articles/1192672">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["vintar-eco-park"].approach[lang]}/></body></html>

@@ -1,0 +1,144 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Laoag Cathedral and Bell Tower",
+    "desc": "Use St. William’s Cathedral in Laoag as your drop-off, then follow sidewalks and marked crossings to the freestanding tower. The photo on this page shows the tower.",
+    "intro": "St. William’s Cathedral is the seat of the Diocese of Laoag. The province presents the cathedral and its tall freestanding bell tower together. Allow a single stop for the pair, with a short walk between them.",
+    "plan": "Visit information",
+    "body": "Use St. William’s Cathedral in Laoag as your drop-off, then follow sidewalks and marked crossings to the freestanding tower. The photo on this page shows the tower.",
+    "map": "Map and visitor reviews",
+    "nearby": "Nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Freestanding bell tower of Laoag Cathedral",
+    "credit": "Photo by David Stanley",
+    "source": "Official sources",
+    "qs": [
+      [
+        "How do I get there?",
+        "Use St. William’s Cathedral in Laoag as your drop-off, then follow sidewalks and marked crossings to the freestanding tower. The photo on this page shows the tower."
+      ],
+      [
+        "What should I see first?",
+        "See the cathedral façade first, then walk to the tower to see how far it stands from the main building."
+      ],
+      [
+        "What should I check before arriving?",
+        "Ask parish staff about visiting around Mass. Allow worshippers to enter and leave freely, and take exterior photos if access inside is restricted."
+      ],
+      [
+        "What is distinctive about this stop?",
+        "The nickname Sinking Bell Tower identifies the separate structure on the map. Plan to view it from the street and follow any barriers or instructions."
+      ],
+      [
+        "What should I ask or watch for on site?",
+        "Take tower photos from a pavement where you can stop without blocking other pedestrians. Do not step into moving traffic for a wider angle."
+      ],
+      [
+        "What else can I visit nearby?",
+        "Museo Ilocos Norte is a separate museum in central Laoag. Check its visitor hours if you want to combine the two stops."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "Laoag 圣威廉主教座堂与钟楼",
+    "desc": "可在 Laoag 的圣威廉主教座堂下车，再沿人行道和标出的过街处前往独立钟楼。页面实景展示的是钟楼。",
+    "intro": "圣威廉主教座堂是 Laoag 教区的主教座堂。省旅游部门将教堂与独立钟楼一同介绍，两处可安排在同一站，中间步行。",
+    "plan": "参观信息",
+    "body": "可在 Laoag 的圣威廉主教座堂下车，再沿人行道和标出的过街处前往独立钟楼。页面实景展示的是钟楼。",
+    "map": "地图和游客评价",
+    "nearby": "附近下一站",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Laoag 主教座堂的独立钟楼",
+    "credit": "摄影：David Stanley",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎么到达？",
+        "可在 Laoag 的圣威廉主教座堂下车，再沿人行道和标出的过街处前往独立钟楼。页面实景展示的是钟楼。"
+      ],
+      [
+        "从哪里开始参观？",
+        "先看主教座堂正面，再步行前往钟楼，体会它与教堂主体之间的距离。"
+      ],
+      [
+        "出发前要确认什么？",
+        "可向堂区工作人员询问弥撒前后的参观安排，给进出的礼拜者让路。若室内有限制，可在外面拍照。"
+      ],
+      [
+        "这站有什么特色？",
+        "在地图上用 Sinking Bell Tower 可以找到独立钟楼。请从街边观察，并遵守现场围栏和指示。"
+      ],
+      [
+        "到场后需要留意什么？",
+        "拍钟楼时，在不妨碍行人的人行道位置停留，切勿为了取景走入车道。"
+      ],
+      [
+        "附近可以接着去哪一站？",
+        "北伊罗戈博物馆也是 Laoag 市中心的一处独立景点。若当天一起参观，先查馆方开放时段。"
+      ]
+    ]
+  },
+  "fil": {
+    "title": "Katedral at Kampanaryo ng Laoag",
+    "desc": "Bumaba sa Katedral ni San Guillermo sa Laoag, saka gumamit ng bangketa at tawiran papunta sa hiwalay na kampanaryo. Ang kampanaryo ang nasa larawan.",
+    "intro": "Ang Katedral ni San Guillermo ang luklukan ng Diyosesis ng Laoag. Magkasamang itinatampok ng lalawigan ang katedral at ang hiwalay na kampanaryo. Isang hinto ang ilaan sa dalawa at maglakad sa pagitan.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Bumaba sa Katedral ni San Guillermo sa Laoag, saka gumamit ng bangketa at tawiran papunta sa hiwalay na kampanaryo. Ang kampanaryo ang nasa larawan.",
+    "map": "Mapa at mga review",
+    "nearby": "Kalapit na hinto",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Hiwalay na kampanaryo ng Katedral ng Laoag",
+    "credit": "Larawan ni David Stanley",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Paano makarating?",
+        "Bumaba sa Katedral ni San Guillermo sa Laoag, saka gumamit ng bangketa at tawiran papunta sa hiwalay na kampanaryo. Ang kampanaryo ang nasa larawan."
+      ],
+      [
+        "Ano ang unang titingnan?",
+        "Tingnan muna ang harapan ng katedral, saka lumakad sa kampanaryo upang makita ang pagitan nito at ng pangunahing gusali."
+      ],
+      [
+        "Ano ang titingnan bago umalis?",
+        "Magtanong sa parokya tungkol sa oras ng pagbisita sa paligid ng misa. Bigyang-daan ang mga sumasamba at kumuha ng larawan sa labas kung limitado ang pagpasok."
+      ],
+      [
+        "Ano ang natatangi sa lugar?",
+        "Makikilala sa mapa ang hiwalay na gusali sa palayaw na Sinking Bell Tower. Tingnan ito mula sa kalsada at sundin ang mga harang at tagubilin."
+      ],
+      [
+        "Ano ang dapat itanong o bantayan?",
+        "Kumuha ng larawan ng kampanaryo mula sa bangketang hindi sagabal sa ibang naglalakad. Huwag lumusong sa trapiko para lumawak ang kuha."
+      ],
+      [
+        "Saan pa maaaring pumunta?",
+        "Hiwalay na museo sa sentro ng Laoag ang Museo Ilocos Norte. Tingnan ang oras ng pagbisita kung pagsasabayin ang dalawang hinto."
+      ]
+    ]
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/laoag-cathedral/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["laoag-cathedral"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"St. William’s Cathedral and Bell Tower",description:c.desc,url:base+path(lang),image:base+'/nearby/laoag-bell-tower.jpg',address:{'@type':'PostalAddress',addressLocality:"Laoag City",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.title}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="laoag-cathedral" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/laoag-bell-tower.jpg" alt={c.photo} width="1024" height="768" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/davidstanleytravel/48018599261">{c.credit}</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["laoag-cathedral"]} />
+<NearbyVisit slug="laoag-cathedral" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<figure class="mt-8"><img src="/nearby/laoag-cathedral.jpg" alt={{en: "St. William’s Cathedral in Laoag", zh: "Laoag 圣威廉主教座堂", fil: "Katedral ni San Guillermo sa Laoag"}[lang]} width="1024" height="683" loading="lazy" class="w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15308342953">{{en: "Photo: Ilocos Norte", zh: "照片：北伊罗戈旅游相册", fil: "Larawan: Ilocos Norte"}[lang]}</a></figcaption></figure><p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["laoag-cathedral"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/museo-ilocos-norte/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="laoag-cathedral" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.ilocosnorte.ph/tour">{c.title}</a> · <a class="underline" href="https://www.ilocosnorte.ph/tour/fees">Ilocos Norte Tourism</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["laoag-cathedral"].approach[lang]}/></body></html>
