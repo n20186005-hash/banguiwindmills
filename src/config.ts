@@ -3,13 +3,9 @@
  *
  * 域名解析优先级：
  *   1. 环境变量 CURRENT_SITE_DOMAIN（构建时注入）
- *   2. 回退空字符串（域名未确定时优雅降级，不阻断构建）
+ *   2. 回退至本站正式域名，确保 Cloudflare 构建生成 sitemap
  *
- *   site 为空时：
- *     - canonical / OG / JSON-LD 的绝对 URL 改用相对路径或省略
- *     - sitemap 集成仅在 site 有值时启用（见 astro.config.mjs）
- *
- * 正式部署时只需设置环境变量或填入域名，重新构建即可。
+ * 预览环境如需不同站点 URL，可显式指定 CURRENT_SITE_DOMAIN。
  */
 function resolveBaseUrl(): string {
   // Read from process.env (Node.js runtime) or import.meta.env (Vite/Astro)
@@ -17,7 +13,7 @@ function resolveBaseUrl(): string {
     typeof process !== 'undefined'
       ? process.env.CURRENT_SITE_DOMAIN
       : undefined;
-  if (!raw) return '';
+  if (!raw) return 'https://banguiwindmills.com';
   const host = String(raw).replace(/^https?:\/\//, '').replace(/\/+$/, '');
   return `https://${host}`;
 }
