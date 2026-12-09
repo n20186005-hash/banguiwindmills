@@ -1,0 +1,144 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Paoay Sand Dunes",
+    "desc": "Confirm the Paoay meeting point with your provider before leaving. Do not use a Laoag or La Paz dunes listing as a substitute for the entrance.",
+    "intro": "On the exposed coast of Paoay, wind shapes a landscape of ridges and sand slopes. The provincial tourism office lists organized four-wheel-drive rides and sandboarding at the dunes.",
+    "plan": "Visit information",
+    "body": "Confirm the Paoay meeting point with your provider before leaving. Do not use a Laoag or La Paz dunes listing as a substitute for the entrance.",
+    "map": "Map and visitor reviews",
+    "nearby": "Nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Paoay Sand Dunes",
+    "credit": "Photo: Ilocos Norte",
+    "source": "Official sources",
+    "qs": [
+      [
+        "How do I get there?",
+        "Confirm the Paoay meeting point with your provider before leaving. Do not use a Laoag or La Paz dunes listing as a substitute for the entrance."
+      ],
+      [
+        "What should I see first?",
+        "Start by asking staff which viewing spots are away from the vehicle tracks. Follow the designated routes around the dunes."
+      ],
+      [
+        "What should I check before arriving?",
+        "Check the province’s listing and confirm what the ride charge covers, where it starts and how many passengers the provider allows."
+      ],
+      [
+        "What is distinctive about this stop?",
+        "The open sand gives little shade. Bring water and sun protection and consider an early or late visit during hot weather."
+      ],
+      [
+        "What should I ask or watch for on site?",
+        "Ask about jolts and other ride restrictions before paying if anyone has mobility concerns. Secure loose phones or cameras before the vehicle leaves."
+      ],
+      [
+        "What else can I visit nearby?",
+        "Paoay Church is a separate town-centre stop. Agree on a return ride from the dunes if you are travelling without your own car."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "Paoay 沙丘",
+    "desc": "出发前向服务方确认 Paoay 的集合点。Laoag 的 La Paz 沙丘是不同的导航目的地。",
+    "intro": "Paoay 海岸开阔，风在这里塑造出沙脊和斜坡。省旅游部门列出当地的四驱车和滑沙项目。",
+    "plan": "参观信息",
+    "body": "出发前向服务方确认 Paoay 的集合点。Laoag 的 La Paz 沙丘是不同的导航目的地。",
+    "map": "地图和游客评价",
+    "nearby": "附近下一站",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Paoay 沙丘",
+    "credit": "照片：北伊罗戈旅游相册",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎么到达？",
+        "出发前向服务方确认 Paoay 的集合点。Laoag 的 La Paz 沙丘是不同的导航目的地。"
+      ],
+      [
+        "从哪里开始参观？",
+        "先问工作人员哪些观景位置远离车辙，在沙丘附近按指定路线活动。"
+      ],
+      [
+        "出发前要确认什么？",
+        "先查省旅游收费表，再确认费用包含哪些项目、在哪里出发以及每车可乘人数。"
+      ],
+      [
+        "这站有什么特色？",
+        "开阔沙地遮阴少。请带饮水和防晒用品，炎热天气可考虑较早或较晚到访。"
+      ],
+      [
+        "到场后需要留意什么？",
+        "同行者行动不便时，付款前先问清颠簸程度和乘车限制。车辆出发前收好手机和相机。"
+      ],
+      [
+        "附近可以接着去哪一站？",
+        "Paoay 教堂是镇中心的另一站。没有自用车辆的话，先约好离开沙丘时的返程车。"
+      ]
+    ]
+  },
+  "fil": {
+    "title": "Mga Buhanginan ng Paoay",
+    "desc": "Kumpirmahin ang tagpuan sa Paoay sa tagapagpatakbo bago umalis. Iba ang puntong pupuntahan sa mga buhanginan ng La Paz sa Laoag.",
+    "intro": "Sa bukas na baybayin ng Paoay, hinuhubog ng hangin ang mga gulod at dalisdis ng buhangin. Nakalista sa turismo ng lalawigan ang mga sakay na 4×4 at sandboarding.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Kumpirmahin ang tagpuan sa Paoay sa tagapagpatakbo bago umalis. Iba ang puntong pupuntahan sa mga buhanginan ng La Paz sa Laoag.",
+    "map": "Mapa at mga review",
+    "nearby": "Kalapit na hinto",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Mga Buhanginan ng Paoay",
+    "credit": "Larawan: Ilocos Norte",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Paano makarating?",
+        "Kumpirmahin ang tagpuan sa Paoay sa tagapagpatakbo bago umalis. Iba ang puntong pupuntahan sa mga buhanginan ng La Paz sa Laoag."
+      ],
+      [
+        "Ano ang unang titingnan?",
+        "Itanong muna sa kawani kung saan maaaring tumingin nang malayo sa dinaraanan ng sasakyan. Sundin ang itinakdang ruta."
+      ],
+      [
+        "Ano ang titingnan bago umalis?",
+        "Tingnan ang talaan ng lalawigan at kumpirmahin kung ano ang sakop ng bayad, saan magsisimula at ilan ang maaaring sumakay."
+      ],
+      [
+        "Ano ang natatangi sa lugar?",
+        "Kaunti ang lilim sa bukas na buhanginan. Magdala ng tubig at panangga sa araw, at isaalang-alang ang maaga o pahapong pagbisita kapag mainit."
+      ],
+      [
+        "Ano ang dapat itanong o bantayan?",
+        "Kung may alalahanin sa pagkilos, itanong muna ang pagtagtag at mga limitasyon sa pagsakay. Itabi nang maayos ang telepono o kamera bago umandar."
+      ],
+      [
+        "Saan pa maaaring pumunta?",
+        "Hiwalay na hinto sa sentro ng bayan ang Simbahan ng Paoay. Ayusin nang maaga ang sundo mula sa buhanginan kung wala kang sariling sasakyan."
+      ]
+    ]
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/paoay-sand-dunes/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["paoay-sand-dunes"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Paoay Sand Dunes",description:c.desc,url:base+path(lang),image:base+'/nearby/paoay-sand-dunes.jpg',address:{'@type':'PostalAddress',addressLocality:"Paoay",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.title}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="paoay-sand-dunes" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/paoay-sand-dunes.jpg" alt={c.photo} width="1023" height="680" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/9550853277">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["paoay-sand-dunes"]} />
+<NearbyVisit slug="paoay-sand-dunes" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["paoay-sand-dunes"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/paoay-church/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="paoay-sand-dunes" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.ilocosnorte.ph/tour/fees">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["paoay-sand-dunes"].approach[lang]}/></body></html>

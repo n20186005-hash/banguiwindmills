@@ -1,6 +1,12 @@
 ---
 import { attraction, mapsUrl } from '../config';
-const { t, lang } = Astro.props;
+const { t, lang, mapHref, visitAddress } = Astro.props;
+const description = lang === 'zh'
+  ? '北伊罗戈省 Bangui 湾沿岸的风车地标，把当地的风能发电与海岸景观带到游客眼前。'
+  : lang === 'fil'
+    ? 'Isang palatandaan ng enerhiya mula sa hangin sa baybayin ng Look ng Bangui, Ilocos Norte.'
+    : 'A landmark of sustainable energy and natural beauty on the shores of Bangui Bay, Ilocos Norte — where the wind powers both the land and the imagination.';
+const sectionHref = (anchor: string) => Astro.url.pathname.replace(/\/$/, '') === `/${lang}` ? anchor : `/${lang}/${anchor}`;
 ---
 
 <footer class="bg-navy text-white/70">
@@ -19,8 +25,7 @@ const { t, lang } = Astro.props;
           <span class="text-lg font-semibold text-white">{attraction.name}</span>
         </div>
         <p class="text-sm leading-relaxed">
-          A landmark of sustainable energy and natural beauty on the shores of Bangui Bay,
-          Ilocos Norte — where the wind powers both the land and the imagination.
+          {description}
         </p>
         <div class="pt-2 border-t border-white/10">
           <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-white/90">{t.footer.missionTitle}</h4>
@@ -34,12 +39,12 @@ const { t, lang } = Astro.props;
       <div>
         <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white/90">{t.footer.exploreTitle}</h3>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="#introduction" class="transition-colors hover:text-gold">{t.header.intro}</a></li>
-          <li><a href="#history" class="transition-colors hover:text-gold">{t.header.history}</a></li>
-          <li><a href="#entrance-fee" class="transition-colors hover:text-gold">{t.header.entranceFee}</a></li>
-          <li><a href="#transport" class="transition-colors hover:text-gold">{t.header.transport}</a></li>
-          <li><a href="#gallery" class="transition-colors hover:text-gold">{t.header.gallery}</a></li>
-          <li><a href="#faq" class="transition-colors hover:text-gold">{t.header.faq}</a></li>
+          <li><a href={sectionHref('#introduction')} class="transition-colors hover:text-gold">{t.header.intro}</a></li>
+          <li><a href={sectionHref('#history')} class="transition-colors hover:text-gold">{t.header.history}</a></li>
+          <li><a href={sectionHref('#entrance-fee')} class="transition-colors hover:text-gold">{t.header.entranceFee}</a></li>
+          <li><a href={sectionHref('#transport')} class="transition-colors hover:text-gold">{t.header.transport}</a></li>
+          <li><a href={sectionHref('#gallery')} class="transition-colors hover:text-gold">{t.header.gallery}</a></li>
+          <li><a href={sectionHref('#faq')} class="transition-colors hover:text-gold">{t.header.faq}</a></li>
         </ul>
       </div>
 
@@ -47,10 +52,10 @@ const { t, lang } = Astro.props;
       <div>
         <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white/90">{t.footer.visitTitle}</h3>
         <div class="space-y-3 text-sm">
-          <p>{t.footer.addressValue}</p>
-          <p class="font-mono text-white/50">{attraction.plusCode}</p>
+          <p>{visitAddress ?? t.footer.addressValue}</p>
+          {!visitAddress && <p class="font-mono text-white/50">{attraction.plusCode}</p>}
           <a
-            href={mapsUrl}
+            href={mapHref ?? mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 text-gold transition-colors hover:text-gold-light"
@@ -67,7 +72,7 @@ const { t, lang } = Astro.props;
       <div>
         <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white/90">{t.footer.resourcesTitle}</h3>
         <ul class="space-y-2.5 text-sm">
-          {t.footer.resources.map((res) => (
+          {t.footer.resources.map((res: { url: string; label: string }) => (
             <li>
               <a
                 href={res.url}

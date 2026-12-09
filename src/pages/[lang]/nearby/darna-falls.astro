@@ -1,0 +1,144 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Darna Falls, Dumalneg",
+    "desc": "From the Bangui side, arrange a ride to Dumalneg and ask the municipal tourism office where to meet a guide for the San Isidro trail. The waterfall pin marks the destination rather than a driving entrance.",
+    "intro": "Darna Falls drops down a steep rock face in San Isidro, Dumalneg. Plan a forest walk with stream crossings. The public works department identifies the Tarrag–Caramuangen road as an approach improvement, but ask locally which route is in use before following it.",
+    "plan": "Visit information",
+    "body": "From the Bangui side, arrange a ride to Dumalneg and ask the municipal tourism office where to meet a guide for the San Isidro trail. The waterfall pin marks the destination rather than a driving entrance.",
+    "map": "Map and visitor reviews",
+    "nearby": "Nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Darna Falls, Dumalneg",
+    "credit": "Photo source: Michael Gelacio",
+    "source": "Official sources",
+    "qs": [
+      [
+        "What should I tell the driver?",
+        "Say Darna Falls in San Isidro, Dumalneg and agree on the actual meeting point with your guide before departure."
+      ],
+      [
+        "Can I walk in after heavy rain?",
+        "Ask the tourism office or guide about stream levels. Turn back if a crossing is fast or unsafe."
+      ],
+      [
+        "What kind of footwear should I bring?",
+        "Wear shoes with grip that can get wet. Avoid smooth soles on sloping rock and pack a dry bag for electronics."
+      ],
+      [
+        "Can I stop close to the plunge pool?",
+        "Stay on firm ground and follow the guide’s directions. Spray can make the surrounding rocks slippery."
+      ],
+      [
+        "How much daylight should I leave?",
+        "Start early enough to complete the outward and return walks before dusk. Ask your guide for an estimate based on the current trail."
+      ],
+      [
+        "Can I combine it with the coast?",
+        "Keep the falls as the first stop of the day. If time and weather allow, continue by road to Bangui or Pagudpud."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "Darna 瀑布：Dumalneg 徒步指南",
+    "desc": "从 Bangui 一侧可安排车辆到 Dumalneg，向市旅游部门询问在 San Isidro 步道何处与向导会合。地图上的瀑布点用于定位景点，开车前请另确认上落客地点。",
+    "intro": "Darna 瀑布从 Dumalneg 的 San Isidro 一处陡峭岩面落下。山林步行途中需要过溪。菲律宾公共工程和公路部将 Tarrag–Caramuangen 公路列为改善通行的项目，出发前请在当地问清目前使用的路线。",
+    "plan": "参观信息",
+    "body": "从 Bangui 一侧可安排车辆到 Dumalneg，向市旅游部门询问在 San Isidro 步道何处与向导会合。地图上的瀑布点用于定位景点，开车前请另确认上落客地点。",
+    "map": "地图和游客评价",
+    "nearby": "附近下一站",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Darna 瀑布：Dumalneg 徒步指南",
+    "credit": "照片来源：Michael Gelacio",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎么和司机说明目的地？",
+        "告诉司机去 Dumalneg 的 San Isidro 村找 Darna 瀑布，出发前和向导确认会合点。"
+      ],
+      [
+        "大雨后可以走吗？",
+        "先向旅游部门或向导询问溪流水位。遇到急流或不安全的过溪点应折返。"
+      ],
+      [
+        "适合穿什么鞋？",
+        "穿可湿水的防滑鞋。斜坡岩面避免穿平滑鞋底，电子设备用防水袋装好。"
+      ],
+      [
+        "可以靠近瀑布水潭吗？",
+        "留在稳固的地面，遵循向导的现场指示。瀑布飞溅会让周围石块变滑。"
+      ],
+      [
+        "要留出多少白天时间？",
+        "早点出发，给去程与回程都留出日照时间。请向导按当天步道情况估算。"
+      ],
+      [
+        "可以同一天去海岸吗？",
+        "先安排瀑布徒步。天气和时间合适时，再乘车前往 Bangui 或 Pagudpud。"
+      ]
+    ]
+  },
+  "fil": {
+    "title": "Darna Falls sa Dumalneg",
+    "desc": "Mula Bangui, mag-ayos ng sasakyan patungong Dumalneg at itanong sa tanggapan ng turismo kung saan makikipagtagpo sa gabay para sa landas ng San Isidro. Lokasyon ng talon ang nasa mapa. Kumpirmahin nang hiwalay ang babaan.",
+    "intro": "Bumabagsak ang Darna Falls sa matarik na batuhan sa San Isidro, Dumalneg. Asahan ang lakad sa gubat na may tawid-sapa. Tinukoy ng DPWH ang daang Tarrag–Caramuangen bilang proyekto para mapabuti ang pagpunta, kaya itanong kung aling ruta ang ginagamit ngayon.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Mula Bangui, mag-ayos ng sasakyan patungong Dumalneg at itanong sa tanggapan ng turismo kung saan makikipagtagpo sa gabay para sa landas ng San Isidro. Lokasyon ng talon ang nasa mapa. Kumpirmahin nang hiwalay ang babaan.",
+    "map": "Mapa at mga review",
+    "nearby": "Kalapit na hinto",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Darna Falls sa Dumalneg",
+    "credit": "Pinagmulan ng larawan: Michael Gelacio",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Ano ang sasabihin sa drayber?",
+        "Sabihin ang Darna Falls sa San Isidro, Dumalneg at pagtibayin muna ang tagpuan kasama ang gabay."
+      ],
+      [
+        "Maaari bang tumuloy pagkatapos ng malakas na ulan?",
+        "Itanong sa tanggapan ng turismo o sa gabay ang taas at lakas ng tubig. Bumalik kapag mabilis ang agos o hindi ligtas ang tawiran."
+      ],
+      [
+        "Anong sapatos ang dadalhin?",
+        "Magsuot ng sapatos na may kapit kahit mabasa. Iwasan ang madulas na suwelas sa bato at gumamit ng tuyong supot para sa mga gadget."
+      ],
+      [
+        "Puwede bang lumapit sa ilalim ng talon?",
+        "Manatili sa matatag na lupa at sundin ang gabay. Maaaring dumulas ang mga bato dahil sa talsik."
+      ],
+      [
+        "Gaano karaming liwanag ang dapat ilaan?",
+        "Umalis nang maaga upang matapos ang lakad papunta at pabalik bago dumilim. Humingi ng tantiya sa gabay batay sa kasalukuyang landas."
+      ],
+      [
+        "Maaari bang isabay ang baybayin?",
+        "Unahin ang talon. Kung may oras at maayos ang panahon, tumuloy sa Bangui o Pagudpud sa sasakyan."
+      ]
+    ]
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/darna-falls/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["darna-falls"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Darna Falls",description:c.desc,url:base+path(lang),image:base+'/nearby/darna-falls.jpg',address:{'@type':'PostalAddress',addressLocality:"Dumalneg",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.title}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="darna-falls" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/darna-falls.jpg" alt={c.photo} width="2976" height="3968" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://mestrocomptech.wixsite.com/lifescapades/post/darna-and-botobot-falls-dumalneg-ilocos-norte">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["darna-falls"]} />
+<NearbyVisit slug="darna-falls" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["darna-falls"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/anuplig-falls/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="darna-falls" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.pna.gov.ph/articles/1246588">DPWH / Philippine News Agency</a> · <a class="underline" href="https://en.wikivoyage.org/wiki/Dumalneg">Wikivoyage</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["darna-falls"].approach[lang]}/></body></html>

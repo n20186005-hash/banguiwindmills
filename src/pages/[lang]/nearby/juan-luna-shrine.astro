@@ -1,0 +1,148 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Juan Luna Shrine and Museum",
+    "desc": "Bahay ni Luna in Badoc is a national shrine recorded by the NHCP. The museum introduces painter Juan Luna and his brother Antonio through a visit to the house and its exhibitions.",
+    "intro": "Bahay ni Luna in Badoc is a national shrine recorded by the NHCP. The museum introduces painter Juan Luna and his brother Antonio through a visit to the house and its exhibitions.",
+    "plan": "Visit information",
+    "body": "Search for Museo nina Juan at Antonio Luna in Badoc. Tell the driver you are going to the shrine and museum rather than the town basilica.",
+    "map": "Map and visitor reviews",
+    "nearby": "Continue to a nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Juan Luna Shrine and Museum",
+    "credit": "Photo: Ilocos Norte",
+    "source": "Official sources",
+    "qs": [
+      [
+        "What museum name should I search for?",
+        "Search for Museo nina Juan at Antonio Luna in Badoc. Tell the driver you are going to the shrine and museum rather than the town basilica."
+      ],
+      [
+        "How can I tell originals from reproductions?",
+        "Start with the biographical displays. Read the labels before assuming which works are originals or reproductions."
+      ],
+      [
+        "Where should a group check entry arrangements?",
+        "Check the museum information linked from the NHCP record and confirm the latest entry arrangements before a group visit."
+      ],
+      [
+        "Whose stories do the displays cover?",
+        "Compare how the exhibits describe Juan as an artist and Antonio in a different historical role. Leave time for both stories."
+      ],
+      [
+        "Can all rooms be visited and photographed?",
+        "Ask staff where cameras are allowed and whether all rooms are accessible on your visit."
+      ],
+      [
+        "Can I also visit the basilica?",
+        "Badoc Basilica is a separate stop in town. Check parish access if you plan to see the interior after the museum."
+      ]
+    ],
+    "seoTitle": "Juan Luna Shrine and Museum · Badoc | Visitor guide"
+  },
+  "zh": {
+    "title": "Juan Luna 故居博物馆",
+    "desc": "Badoc 的 Bahay ni Luna 是菲律宾国家历史委员会登记的国家纪念地。可通过房屋与展览了解画家 Juan Luna 和他的弟弟 Antonio。",
+    "intro": "Badoc 的 Bahay ni Luna 是菲律宾国家历史委员会登记的国家纪念地。可通过房屋与展览了解画家 Juan Luna 和他的弟弟 Antonio。",
+    "plan": "参观信息",
+    "body": "导航搜索 Badoc 的 Museo nina Juan at Antonio Luna，告诉司机目的地是故居博物馆。",
+    "map": "地图与游客评价",
+    "nearby": "继续前往附近景点",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Juan Luna 故居博物馆",
+    "credit": "摄影：Ilocos Norte",
+    "source": "官方资料",
+    "qs": [
+      [
+        "地图上要搜哪个馆名？",
+        "导航搜索 Badoc 的 Museo nina Juan at Antonio Luna，告诉司机目的地是故居博物馆。"
+      ],
+      [
+        "怎样分辨原件和复制品？",
+        "可先看两兄弟的生平展陈，依据展签区分原件和复制品。"
+      ],
+      [
+        "团体参访从哪里查入场信息？",
+        "从国家历史委员会登记页进入馆方信息，团体到访前确认当前参观安排。"
+      ],
+      [
+        "展览介绍哪两个人？",
+        "可比较展览如何介绍 Juan 的艺术生涯和 Antonio 的历史经历，给两部分都留出时间。"
+      ],
+      [
+        "所有房间都能进入和拍照吗？",
+        "向工作人员确认哪些区域可以拍照，当天有哪些房间开放。"
+      ],
+      [
+        "可以顺路参观圣殿吗？",
+        "Badoc 圣殿是同镇的另一站，从馆内出来后若要入堂参观，请查看堂区安排。"
+      ]
+    ],
+    "seoTitle": "Juan Luna 故居博物馆 · Badoc | 游览指南"
+  },
+  "fil": {
+    "title": "Dambana at Museo ni Juan Luna",
+    "desc": "Pambansang dambana sa talaan ng NHCP ang Bahay ni Luna sa Badoc. Ipinakikilala ng bahay at mga eksibit ang pintor na si Juan Luna at kapatid niyang si Antonio.",
+    "intro": "Pambansang dambana sa talaan ng NHCP ang Bahay ni Luna sa Badoc. Ipinakikilala ng bahay at mga eksibit ang pintor na si Juan Luna at kapatid niyang si Antonio.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Hanapin ang Museo nina Juan at Antonio Luna sa Badoc. Sabihin sa drayber na sa dambana at museo ka pupunta.",
+    "map": "Mapa at mga review",
+    "nearby": "Tumuloy sa kalapit na pasyalan",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Dambana at Museo ni Juan Luna",
+    "credit": "Larawan: Ilocos Norte",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Anong pangalan ng museo ang hahanapin?",
+        "Hanapin ang Museo nina Juan at Antonio Luna sa Badoc. Sabihin sa drayber na sa dambana at museo ka pupunta."
+      ],
+      [
+        "Paano makikilala ang orihinal at reproduksiyon?",
+        "Unahin ang mga eksibit tungkol sa buhay ng magkapatid. Basahin ang etiketa upang malaman kung orihinal o reproduksiyon ang nasa harap mo."
+      ],
+      [
+        "Saan aalamin ng grupo ang pagpasok?",
+        "Tingnan ang impormasyon ng museo sa talaan ng NHCP at kumpirmahin ang pinakabagong tuntunin bago bumisita bilang grupo."
+      ],
+      [
+        "Kaninong buhay ang nasa mga eksibit?",
+        "Ihambing kung paano inilalarawan si Juan bilang pintor at si Antonio sa ibang papel sa kasaysayan. Maglaan ng oras sa dalawang kuwento."
+      ],
+      [
+        "Maaari bang puntahan at kunan ang bawat silid?",
+        "Itanong sa kawani kung saan puwedeng kumuha ng larawan at kung aling silid ang bukas sa araw na iyon."
+      ],
+      [
+        "Puwede bang isabay ang basilika?",
+        "Hiwalay na hinto ang Basilika ng Badoc. Tingnan ang tuntunin ng parokya kung papasok ka pagkatapos ng museo."
+      ]
+    ],
+    "seoTitle": "Dambana at Museo ni Juan Luna · Badoc | Gabay sa pagbisita"
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/juan-luna-shrine/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["juan-luna-shrine"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Juan Luna Shrine and Museum",description:c.desc,url:base+path(lang),image:base+'/nearby/juan-luna-shrine.jpg',address:{'@type':'PostalAddress',addressLocality:"Badoc",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.seoTitle}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="juan-luna-shrine" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/juan-luna-shrine.jpg" alt={c.photo} width="1024" height="683" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15740637908">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["juan-luna-shrine"]} />
+<NearbyVisit slug="juan-luna-shrine" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<figure class="mt-8"><img src="/nearby/juan-luna-shrine-second.jpg" alt={({"en": "Luna house exterior with courtyard and monument", "zh": "Juan Luna 故居的外观、庭院及纪念像", "fil": "Labas ng bahay ng mga Luna, patyo at bantayog"})[lang]} width="1024" height="680" loading="lazy" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15742055489">{({en:"Photo: Ilocos Norte tourism album",zh:"照片：北伊罗戈旅游相册",fil:"Larawan: Album ng turismo ng Ilocos Norte"})[lang]}</a></figcaption></figure>
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["juan-luna-shrine"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/badoc-basilica/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="juan-luna-shrine" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://memory.nhcp.gov.ph/historical-sites/bahay-ni-luna-juan-luna-shrine/">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["juan-luna-shrine"].approach[lang]}/></body></html>

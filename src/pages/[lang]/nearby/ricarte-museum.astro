@@ -1,0 +1,147 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "General Artemio Ricarte Shrine and Museum",
+    "desc": "The Batac memorial and museum commemorate General Artemio Ricarte. Use the memorial and museum as one stop to learn how the city remembers him and places him in Philippine revolutionary history.",
+    "intro": "The Batac memorial and museum commemorate General Artemio Ricarte. Use the memorial and museum as one stop to learn how the city remembers him and places him in Philippine revolutionary history.",
+    "plan": "Visit information",
+    "body": "Set your destination to the Ricarte shrine or National Museum in Batac. Ask the driver for the Ricarte site by name.",
+    "map": "Map and visitor reviews",
+    "nearby": "Continue to a nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "General Artemio Ricarte Shrine and Museum",
+    "credit": "Photo: Marcos Detourist",
+    "source": "Official sources",
+    "qs": [
+      [
+        "What should I tell my driver in Batac?",
+        "Set your destination to the Ricarte shrine or National Museum in Batac. Ask the driver for the Ricarte site by name."
+      ],
+      [
+        "Should I start outdoors or in the gallery?",
+        "Start with the outdoor memorial and then check whether the gallery is admitting visitors."
+      ],
+      [
+        "What should I check for a weekend visit?",
+        "Consult the current provincial museum listing before planning a weekend visit. It lists this museum separately from the Marcos Presidential Center."
+      ],
+      [
+        "How should I read the historical displays?",
+        "Read the labels about Ricarte’s life in order. The chronology helps connect the commemorative objects to events instead of viewing them in isolation."
+      ],
+      [
+        "What should I ask at the desk?",
+        "Ask staff about indoor photography and available access if stairs are difficult for anyone in your group."
+      ],
+      [
+        "Can I pair this with Paoay Church?",
+        "Paoay Church is a separate heritage stop west of Batac. Allow time for the drive between the two towns."
+      ]
+    ],
+    "seoTitle": "General Artemio Ricarte Shrine and Museum · Batac City | Visitor guide"
+  },
+  "zh": {
+    "title": "Artemio Ricarte 纪念地与博物馆",
+    "desc": "Batac 的纪念地与博物馆纪念 Artemio Ricarte 将军。可将两部分作为一站，了解城市如何纪念他，以及他与菲律宾革命史的联系。",
+    "intro": "Batac 的纪念地与博物馆纪念 Artemio Ricarte 将军。可将两部分作为一站，了解城市如何纪念他，以及他与菲律宾革命史的联系。",
+    "plan": "参观信息",
+    "body": "导航选 Batac 的 Ricarte 纪念地或博物馆，约车时说清 Ricarte 的名字。",
+    "map": "地图与游客评价",
+    "nearby": "继续前往附近景点",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Artemio Ricarte 纪念地与博物馆",
+    "credit": "摄影：Marcos Detourist",
+    "source": "官方资料",
+    "qs": [
+      [
+        "在 Batac 怎样告诉司机目的地？",
+        "导航选 Batac 的 Ricarte 纪念地或博物馆，约车时说清 Ricarte 的名字。"
+      ],
+      [
+        "先参观户外纪念地还是展馆？",
+        "先看户外纪念地，再确认展馆是否接待参观。"
+      ],
+      [
+        "周末前往需要查什么？",
+        "计划周末到访前请查省旅游表。它把这间博物馆与 Marcos Presidential Center 分别列出。"
+      ],
+      [
+        "历史展陈从哪里看起？",
+        "可按时间顺序读 Ricarte 的生平说明，把纪念物与相应历史事件联系起来。"
+      ],
+      [
+        "在服务台应问清什么？",
+        "有同行者上下楼梯不便时，请向工作人员询问可通行的区域及馆内拍照规定。"
+      ],
+      [
+        "能与 Paoay 教堂安排在同一天吗？",
+        "Paoay 教堂在 Batac 以西，可作为独立的一站，两地之间记得预留车程。"
+      ]
+    ],
+    "seoTitle": "Artemio Ricarte 纪念地与博物馆 · Batac City | 游览指南"
+  },
+  "fil": {
+    "title": "Dambana at Museo ni Heneral Artemio Ricarte",
+    "desc": "Ginugunita sa dambana at museo sa Batac si Heneral Artemio Ricarte. Bisitahin ang mga ito bilang isang hinto upang malaman ang papel niya sa kasaysayan ng himagsikan.",
+    "intro": "Ginugunita sa dambana at museo sa Batac si Heneral Artemio Ricarte. Bisitahin ang mga ito bilang isang hinto upang malaman ang papel niya sa kasaysayan ng himagsikan.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Hanapin ang dambana o pambansang museo ni Ricarte sa Batac. Banggitin ang pangalang Ricarte sa drayber.",
+    "map": "Mapa at mga review",
+    "nearby": "Tumuloy sa kalapit na pasyalan",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Dambana at Museo ni Heneral Artemio Ricarte",
+    "credit": "Larawan: Marcos Detourist",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Ano ang sasabihin sa drayber sa Batac?",
+        "Hanapin ang dambana o pambansang museo ni Ricarte sa Batac. Banggitin ang pangalang Ricarte sa drayber."
+      ],
+      [
+        "Uunahin ba ang labas o ang galeriya?",
+        "Unahin ang panlabas na bantayog, saka tingnan kung nagpapapasok ang galeriya."
+      ],
+      [
+        "Ano ang dapat tingnan bago pumunta sa katapusan ng linggo?",
+        "Tingnan ang kasalukuyang tala ng museo ng lalawigan bago pumunta sa katapusan ng linggo. Hiwalay ito sa Marcos Presidential Center."
+      ],
+      [
+        "Paano basahin ang mga eksibit sa kasaysayan?",
+        "Basahin ayon sa panahon ang mga paliwanag tungkol sa buhay ni Ricarte upang maiugnay ang mga bagay sa mga pangyayari."
+      ],
+      [
+        "Ano ang dapat itanong sa kawani?",
+        "Itanong ang pagkuha ng larawan sa loob at kung aling bahagi ang maaabot kung may kasamang nahihirapang gumamit ng hagdan."
+      ],
+      [
+        "Puwede bang isabay ang Simbahan ng Paoay?",
+        "Hiwalay na pamanang pook sa kanluran ng Batac ang Simbahan ng Paoay. Maglaan ng oras sa biyahe sa pagitan ng mga bayan."
+      ]
+    ],
+    "seoTitle": "Dambana at Museo ni Heneral Artemio Ricarte · Batac City | Gabay sa pagbisita"
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/ricarte-museum/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["ricarte-museum"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"General Artemio Ricarte Shrine and Museum",description:c.desc,url:base+path(lang),image:base+'/nearby/ricarte-museum.jpg',address:{'@type':'PostalAddress',addressLocality:"Batac City",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.seoTitle}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="ricarte-museum" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/ricarte-museum.jpg" alt={c.photo} width="640" height="425" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/iloilocity/5288361951">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["ricarte-museum"]} />
+<NearbyVisit slug="ricarte-museum" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["ricarte-museum"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/paoay-church/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="ricarte-museum" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.ilocosnorte.ph/tour/fees">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["ricarte-museum"].approach[lang]}/></body></html>

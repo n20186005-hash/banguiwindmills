@@ -1,0 +1,145 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Museo Bacarra",
+    "desc": "Ask for Museo Bacarra at the St. Andrew Parish grounds. Look for the museum entrance on arrival, near the church and its bell tower.",
+    "intro": "Bacarra’s municipal heritage museum occupies the former convent by St. Andrew Parish Church. The museum’s collection includes household objects, archival records and examples of local transport.",
+    "plan": "Visit information",
+    "body": "Ask for Museo Bacarra at the St. Andrew Parish grounds. Look for the museum entrance on arrival, near the church and its bell tower.",
+    "map": "Map and visitor reviews",
+    "nearby": "Nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Museo Bacarra",
+    "credit": "Photo: Ilocos Norte",
+    "source": "Official sources",
+    "qs": [
+      [
+        "How do I get there?",
+        "Ask for Museo Bacarra at the St. Andrew Parish grounds. Look for the museum entrance on arrival, near the church and its bell tower."
+      ],
+      [
+        "What should I see first?",
+        "Look for the everyday objects first. The dining utensils and transport exhibits make it easier to picture how families lived in the town."
+      ],
+      [
+        "What should I check before arriving?",
+        "The province lists the museum with the Bacarra Heritage Trail. Ask at the desk what is included and whether groups should arrange the visit in advance."
+      ],
+      [
+        "What is distinctive about this stop?",
+        "The old building once served the parish. Spend time reading the labels about how collections were used outside the church as well as within it."
+      ],
+      [
+        "What should I ask or watch for on site?",
+        "Ask staff whether the displays you want to see are accessible without stairs. Follow museum rules around fragile objects and manuscripts."
+      ],
+      [
+        "What else can I visit nearby?",
+        "The parish church is next door. Keep the museum’s closing time in mind if you visit the church and bell tower on the same trip."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "Bacarra 博物馆",
+    "desc": "请司机送到圣安德烈堂旁的 Museo Bacarra，到达后在教堂和钟楼附近找博物馆入口。",
+    "intro": "Bacarra 的市立历史博物馆在圣安德烈堂旁的旧修道院里。可从馆藏家用器物、档案和交通工具了解当地日常生活。",
+    "plan": "参观信息",
+    "body": "请司机送到圣安德烈堂旁的 Museo Bacarra，到达后在教堂和钟楼附近找博物馆入口。",
+    "map": "地图和游客评价",
+    "nearby": "附近下一站",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Bacarra 博物馆",
+    "credit": "照片：北伊罗戈旅游相册",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎么到达？",
+        "请司机送到圣安德烈堂旁的 Museo Bacarra，到达后在教堂和钟楼附近找博物馆入口。"
+      ],
+      [
+        "从哪里开始参观？",
+        "可先参观日常用品。饮食器具和交通展品能帮助理解本地家庭过去的生活方式。"
+      ],
+      [
+        "出发前要确认什么？",
+        "省旅游部门将博物馆与 Bacarra 历史游览线一并列出。到服务台问清门票包含内容，以及团体是否需提前联系。"
+      ],
+      [
+        "这站有什么特色？",
+        "建筑过去为堂区所用。可留时间读展签，了解展品在教堂内外各自的用途。"
+      ],
+      [
+        "到场后需要留意什么？",
+        "若需要无台阶通行，请向工作人员问清想看的展区能否到达。参观易损器物和手稿时遵守馆规。"
+      ],
+      [
+        "附近可以接着去哪一站？",
+        "教堂就在旁边。若同一次行程也看教堂和钟楼，请留意博物馆的闭馆时间。"
+      ]
+    ]
+  },
+  "fil": {
+    "title": "Museo Bacarra",
+    "desc": "Hanapin ang Museo Bacarra sa bakuran ng Parokya ni San Andres. Pagdating, hanapin ang pasukan ng museo malapit sa simbahan at kampanaryo.",
+    "intro": "Nasa dating kumbento sa tabi ng Simbahan ni San Andres ang museo ng bayan ng Bacarra. Kasama sa koleksiyon ang gamit sa tahanan, mga lumang tala at halimbawa ng lokal na sasakyan.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Hanapin ang Museo Bacarra sa bakuran ng Parokya ni San Andres. Pagdating, hanapin ang pasukan ng museo malapit sa simbahan at kampanaryo.",
+    "map": "Mapa at mga review",
+    "nearby": "Kalapit na hinto",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Museo Bacarra",
+    "credit": "Larawan: Ilocos Norte",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Paano makarating?",
+        "Hanapin ang Museo Bacarra sa bakuran ng Parokya ni San Andres. Pagdating, hanapin ang pasukan ng museo malapit sa simbahan at kampanaryo."
+      ],
+      [
+        "Ano ang unang titingnan?",
+        "Unahin ang mga pang-araw-araw na gamit. Makakatulong ang mga kagamitan sa pagkain at mga eksibit ng sasakyan upang mailarawan ang dating buhay sa bayan."
+      ],
+      [
+        "Ano ang titingnan bago umalis?",
+        "Magkasamang nakalista ang museo at Bacarra Heritage Trail sa talaan ng lalawigan. Itanong sa tanggapan kung ano ang kasama at kung kailangang magpaalam nang maaga ang mga grupo."
+      ],
+      [
+        "Ano ang natatangi sa lugar?",
+        "Dating gamit ng parokya ang gusali. Basahin ang etiketa upang malaman kung paano ginamit ang mga bagay sa loob at labas ng simbahan."
+      ],
+      [
+        "Ano ang dapat itanong o bantayan?",
+        "Itanong sa kawani kung maaabot nang walang hagdan ang nais mong tingnan. Sundin ang patakaran sa paligid ng marurupok na bagay at manuskrito."
+      ],
+      [
+        "Saan pa maaaring pumunta?",
+        "Katabi ang simbahan ng parokya. Tandaan ang oras ng pagsasara ng museo kung titingnan din ang simbahan at kampanaryo."
+      ]
+    ]
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/museo-bacarra/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["museo-bacarra"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Museo Bacarra",description:c.desc,url:base+path(lang),image:base+'/nearby/museo-bacarra.jpg',address:{'@type':'PostalAddress',addressLocality:"Bacarra",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.title}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="museo-bacarra" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/museo-bacarra.jpg" alt={c.photo} width="1024" height="683" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15928096445">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["museo-bacarra"]} />
+<NearbyVisit slug="museo-bacarra" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<figure class="mt-8"><img src="/nearby/museo-bacarra-second.jpg" alt={({"en": "Displays inside Museo Bacarra", "zh": "Bacarra 博物馆内的展品", "fil": "Mga eksibit sa loob ng Museo Bacarra"})[lang]} width="1024" height="680" loading="lazy" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/ilocosnorte/15740805260">{({en:"Photo: Ilocos Norte tourism album",zh:"照片：北伊罗戈旅游相册",fil:"Larawan: Album ng turismo ng Ilocos Norte"})[lang]}</a></figcaption></figure>
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["museo-bacarra"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/bacarra-church/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="museo-bacarra" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.ilocosnorte.ph/tour/fees">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["museo-bacarra"].approach[lang]}/></body></html>

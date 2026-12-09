@@ -1,0 +1,990 @@
+{
+  "anuplig-falls": {
+    "city": "Adams",
+    "approach": {
+      "en": "Adams town proper",
+      "zh": "Adams 镇中心，出发前在镇上会合",
+      "fil": "Sentro ng Adams, tagpuan bago maglakad"
+    },
+    "kind": "trail",
+    "text": {
+      "en": {
+        "tagline": "Forest cascades and two rock basins",
+        "tip": "Bring water for the return walk and keep a dry pouch for the stream approach.",
+        "feature": "Look for the transition from forest shade to open water at the cascade. Follow the water from the upper drop to the two resting pools."
+      },
+      "zh": {
+        "tagline": "林间跌水与两处岩潭",
+        "tip": "带足往返饮水，涉溪路段把手机放入防水袋。",
+        "feature": "林荫尽头视线打开时，可顺着上段跌水观察水流如何进入两处水潭。"
+      },
+      "fil": {
+        "tagline": "Talon sa gubat at dalawang lunas",
+        "tip": "Magdala ng tubig para sa pagbalik at tuyong supot para sa telepono.",
+        "feature": "Pagmasdan ang paglipat mula sa lilim ng gubat patungo sa talon. Sundan sa tingin ang agos mula sa itaas hanggang sa dalawang lunas."
+      }
+    }
+  },
+  "bacarra-church": {
+    "city": "Bacarra",
+    "approach": {
+      "en": "St Andrew Parish grounds",
+      "zh": "Bacarra 圣安德烈堂区院落",
+      "fil": "Bakuran ng Parokya ni San Andres, Bacarra"
+    },
+    "kind": "parish",
+    "text": {
+      "en": {
+        "tagline": "A historic parish and a domeless bell tower",
+        "tip": "Use the church plaza for the exterior and leave the bell tower out of any climbing plan.",
+        "feature": "Look at the church and bell tower together from the plaza. The open top of the damaged tower gives it a different silhouette from intact town bell towers."
+      },
+      "zh": {
+        "tagline": "古老堂区与无顶钟楼",
+        "tip": "可从教堂广场看外观，钟楼只作地面观察。",
+        "feature": "从广场把教堂和钟楼放在一起看。钟楼受损后失去塔顶，轮廓与其他镇上完整的钟楼不同。"
+      },
+      "fil": {
+        "tagline": "Makasaysayang parokya at kampanaryong walang bubong",
+        "tip": "Tingnan ang labas mula sa liwasan at huwag akyatin ang kampanaryo.",
+        "feature": "Pagmasdan ang simbahan at tore mula sa liwasan. Iba ang hugis ng nasirang kampanaryo dahil bukas ang tuktok nito."
+      }
+    }
+  },
+  "badoc-basilica": {
+    "city": "Badoc",
+    "approach": {
+      "en": "San Juan Bautista parish, central Badoc",
+      "zh": "Badoc 镇中心圣若翰洗者堂区",
+      "fil": "Parokya ni San Juan Bautista, sentro ng Badoc"
+    },
+    "kind": "parish",
+    "text": {
+      "en": {
+        "tagline": "Badoc’s town basilica and its Marian shrine",
+        "tip": "Stand to the side of the doorway as worshippers arrive. Put phones on silent before entering.",
+        "feature": "Start with the material contrast between the main stone-and-brick church and its painted frontage. The town basilica is where the image of La Virgen Milagrosa is enshrined."
+      },
+      "zh": {
+        "tagline": "镇中心的圣殿与圣母圣龛",
+        "tip": "礼拜者到来时站在门侧。入堂前将手机调至静音。",
+        "feature": "先看砖石主体与上色正立面的对比，再了解为什么镇中心圣殿供奉 La Virgen Milagrosa 圣像。"
+      },
+      "fil": {
+        "tagline": "Basilika at dambana ng Birhen sa sentro ng Badoc",
+        "tip": "Tumabi sa pintuan habang dumarating ang mga mananamba. I-silent ang telepono bago pumasok.",
+        "feature": "Ihambing ang batong-ladrilyong gusali at pininturahang harapan. Dito nakaluklok ang imahen ng La Virgen Milagrosa."
+      }
+    }
+  },
+  "badoc-milagrosa-chapel": {
+    "city": "Badoc",
+    "approach": {
+      "en": "La Milagrosa coastal chapel, Badoc",
+      "zh": "Badoc 的 La Milagrosa 海岸小堂",
+      "fil": "Kapilya sa baybayin ng La Milagrosa, Badoc"
+    },
+    "kind": "parish",
+    "text": {
+      "en": {
+        "tagline": "A boat-shaped chapel beside the cove",
+        "tip": "Treat the cove visit and a boat trip as separate plans. Stay on land if the water is rough.",
+        "feature": "The roof reads most clearly as a boat hull from the shore side. The cove itself is part of the setting for the local account of the image’s arrival by sea."
+      },
+      "zh": {
+        "tagline": "海湾旁的船形小堂",
+        "tip": "海湾参观和乘船分别安排，风浪大时留在陆地。",
+        "feature": "从岸侧看，屋顶的船底形状最清楚。海湾也是当地圣像经海路抵达故事的背景。"
+      },
+      "fil": {
+        "tagline": "Kapilyang hugis-bangka sa tabi ng look",
+        "tip": "Ihiwalay ang pagbisita sa look at pagsakay sa bangka. Manatili sa lupa kapag malakas ang alon.",
+        "feature": "Mula sa pampang, higit na nakikita ang bubong na parang katawan ng bangka. Bahagi ng kuwento tungkol sa pagdating ng imahen ang look."
+      }
+    }
+  },
+  "bantay-abot": {
+    "city": "Pagudpud",
+    "approach": {
+      "en": "Sitio Gaoa, Barangay Balaoi",
+      "zh": "Balaoi 村 Sitio Gaoa 海岸",
+      "fil": "Baybayin ng Sitio Gaoa, Barangay Balaoi"
+    },
+    "kind": "coast",
+    "text": {
+      "en": {
+        "tagline": "A natural opening in Pagudpud’s rocky shore",
+        "tip": "Pack shoes that grip on rock and keep the return route in sight as the water moves.",
+        "feature": "The opening frames the sea like a window. A side-on view shows the amount of rock above it, while a front view shows the water through it."
+      },
+      "zh": {
+        "tagline": "Pagudpud 岩岸的天然洞口",
+        "tip": "穿防滑鞋，看好回程路线，留意水位变化。",
+        "feature": "洞口像窗框一样框住海面。侧看能看清洞口上方岩体的厚度，正看则能看到洞后的水面。"
+      },
+      "fil": {
+        "tagline": "Likas na butas sa mabatong baybayin ng Pagudpud",
+        "tip": "Magsuot ng sapatos na may kapit at bantayan ang daang pabalik habang gumagalaw ang tubig.",
+        "feature": "Parang bintana sa dagat ang butas. Mula sa gilid, makikita ang kapal ng bato sa taas. Mula sa harap, tanaw ang tubig sa kabila."
+      }
+    }
+  },
+  "blue-lagoon": {
+    "city": "Pagudpud",
+    "approach": {
+      "en": "Maira-ira Beach, Barangay Balaoi",
+      "zh": "Balaoi 村 Maira-ira 海滩",
+      "fil": "Dalampasigan ng Maira-ira, Barangay Balaoi"
+    },
+    "kind": "coast",
+    "text": {
+      "en": {
+        "tagline": "A curved beach beneath the Maira-ira headlands",
+        "tip": "Choose your access first. Keep your belongings above the wave line and use only permitted resort facilities.",
+        "feature": "The curve of Maira-ira is best seen by looking along the shore toward the headlands. From the appropriate end of the beach, look offshore for Dos Hermanos."
+      },
+      "zh": {
+        "tagline": "Maira-ira 岬角环抱的弧形海滩",
+        "tip": "先选定海滩入口，把随身物品放在浪线以上，只使用对游客开放的度假设施。",
+        "feature": "沿海岸望向两侧岬角，可看清 Maira-ira 海湾的弧线。从海滩合适的一端还能望向 Dos Hermanos 双岛。"
+      },
+      "fil": {
+        "tagline": "Hugis-arkong dalampasigan sa Maira-ira",
+        "tip": "Piliin muna ang pasukan. Ilagay ang gamit lampas sa abot ng alon at gamitin lamang ang pinahihintulutang pasilidad.",
+        "feature": "Makikita ang hugis ng Maira-ira kapag tumingin sa kahabaan ng pampang patungo sa mga dulo. Sa angkop na dulo, hanapin ang Dos Hermanos sa laot."
+      }
+    }
+  },
+  "burgos-wind-farm": {
+    "city": "Burgos",
+    "approach": {
+      "en": "EDC Burgos Wind Farm visitor approach",
+      "zh": "EDC Burgos 风场游客入口",
+      "fil": "Pasukan ng bisita sa EDC Burgos Wind Farm"
+    },
+    "kind": "controlled",
+    "text": {
+      "en": {
+        "tagline": "Turbines across the coastal ridges of Burgos",
+        "tip": "Arrange the visitor approach with staff and keep out of service roads and turbine compounds.",
+        "feature": "Follow the turbine rows over successive ridges with your eyes. The hilltop layout gives a different view of wind generation from the shoreline row in Bangui."
+      },
+      "zh": {
+        "tagline": "风机沿 Burgos 海岸山脊展开",
+        "tip": "提前和工作人员确认游客路线，避开检修道路和机组围区。",
+        "feature": "顺着视线看风机如何分布在相继展开的山脊上，与 Bangui 沿岸成排的风车对照，地形差异一目了然。"
+      },
+      "fil": {
+        "tagline": "Mga turbina sa mga gulod sa baybayin ng Burgos",
+        "tip": "Ayusin ang daan ng bisita sa kawani at umiwas sa kalsadang pangserbisyo at bakuran ng turbina.",
+        "feature": "Sundan sa tingin ang mga turbina sa magkakasunod na gulod. Iba ang tanawin nito sa hanay ng mga turbina sa pampang ng Bangui."
+      }
+    }
+  },
+  "cape-bojeador": {
+    "city": "Burgos",
+    "approach": {
+      "en": "Vigia de Nagparitan hill, Burgos",
+      "zh": "Burgos 的 Vigia de Nagparitan 山丘",
+      "fil": "Burol ng Vigia de Nagparitan, Burgos"
+    },
+    "kind": "museum",
+    "text": {
+      "en": {
+        "tagline": "An active brick lighthouse above the coast",
+        "tip": "Allow for a hill approach and stairs. Start with the pavilion if you want context before looking up at the tower.",
+        "feature": "Look up from the pavilion for the change from locally made brick to the glass and metal of the lantern. In the museum, compare the old lighting equipment with the working tower outside."
+      },
+      "zh": {
+        "tagline": "海岸山丘上仍在运转的砖砌灯塔",
+        "tip": "给上坡和阶梯留出时间。想先了解历史，可从附属展馆开始，再看塔楼。",
+        "feature": "从附属建筑仰望，可看出本地砖材如何衔接到顶部玻璃和金属灯室。展厅开放时，还可把旧照明设备与外面仍运行的塔楼对照。"
+      },
+      "fil": {
+        "tagline": "Aktibong parolang ladrilyo sa ibabaw ng baybayin",
+        "tip": "Maglaan ng oras sa pag-akyat at hagdan. Unahin ang pabilyon para sa konteksto bago tingnan ang tore.",
+        "feature": "Mula sa pabilyon, tingnan ang pagbabago mula sa lokal na ladrilyo patungo sa salamin at metal ng ilawan. Sa museo, ihambing ang lumang kagamitan at aktibong tore."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00",
+        "price": "₱50 adult, ₱40 senior or student, free for children and visitors with disabilities."
+      },
+      "zh": {
+        "hours": "08:00–17:00",
+        "price": "成人 ₱50，长者或学生 ₱40，儿童及残障游客免费。"
+      },
+      "fil": {
+        "hours": "08:00–17:00",
+        "price": "₱50 para sa nasa hustong gulang, ₱40 sa nakatatanda o estudyante, libre para sa bata at bisitang may kapansanan."
+      }
+    }
+  },
+  "darna-falls": {
+    "city": "Dumalneg",
+    "approach": {
+      "en": "Barangay San Isidro, Dumalneg",
+      "zh": "Dumalneg 的 San Isidro 村",
+      "fil": "Barangay San Isidro, Dumalneg"
+    },
+    "kind": "trail",
+    "text": {
+      "en": {
+        "tagline": "A cliff-side waterfall reached on foot from San Isidro",
+        "tip": "Agree on your turnaround time with the guide and turn back when stream crossings rise or rocks become unsafe.",
+        "feature": "The drop is set into a steep rock face. Take the wider view before moving any closer so you can see the falls against the forested ravine."
+      },
+      "zh": {
+        "tagline": "从 San Isidro 徒步去看崖壁瀑布",
+        "tip": "先与向导定好折返时间，溪水上涨或岩面湿滑难行就回头。",
+        "feature": "瀑流贴着陡岩落下。先从宽视角观察，把水流与两侧林木覆盖的沟谷一起看清。"
+      },
+      "fil": {
+        "tagline": "Talon sa bangin na nilalakad mula San Isidro",
+        "tip": "Magtakda ng oras ng pagbalik kasama ang gabay. Bumalik kapag tumaas ang sapa o delikado ang bato.",
+        "feature": "Nasa matarik na batuhan ang bagsak ng tubig. Unahin ang malawak na tanawin upang makita ang talon sa gitna ng masukal na bangin."
+      }
+    }
+  },
+  "dos-hermanos": {
+    "city": "Pagudpud",
+    "approach": {
+      "en": "Maira-ira Beach shore, Barangay Balaoi",
+      "zh": "Balaoi 村 Maira-ira 海滩岸边",
+      "fil": "Pampang ng Maira-ira, Barangay Balaoi"
+    },
+    "kind": "boat",
+    "text": {
+      "en": {
+        "tagline": "Two rocky islets off Maira-ira",
+        "tip": "Keep a shore-view plan in reserve. For a crossing, arrange departure, life jackets and return with the operator.",
+        "feature": "From shore, compare the two separate silhouettes. A wide view with the beach in the foreground makes their offshore position easier to understand."
+      },
+      "zh": {
+        "tagline": "Maira-ira 海滩外的两座岩岛",
+        "tip": "把岸上观岛作为备选。乘船前与船家约好出发点、救生衣和返程。",
+        "feature": "从岸上对照两座岛各自的轮廓。把沙滩带进全景，更容易看出双岛与海岸的相对位置。"
+      },
+      "fil": {
+        "tagline": "Dalawang mabatong pulo sa tapat ng Maira-ira",
+        "tip": "Maghanda ng planong manood mula sa pampang. Sa pagtawid, ayusin sa bangkero ang sakayan, salbabida at balik.",
+        "feature": "Mula sa pampang, ihambing ang magkahiwalay na hugis ng dalawang pulo. Isama ang dalampasigan para makita ang layo sa pampang."
+      }
+    }
+  },
+  "ilocos-norte-capitol": {
+    "city": "Laoag City",
+    "approach": {
+      "en": "J.P. Rizal Street, Barangay 10",
+      "zh": "Laoag 市第 10 村 J.P. Rizal 街",
+      "fil": "J.P. Rizal Street, Barangay 10, Laoag"
+    },
+    "kind": "office",
+    "text": {
+      "en": {
+        "tagline": "Columns and a historic marker in central Laoag",
+        "tip": "Ask security before entering any office area and use the pedestrian crossing to reach Museo Ilocos Norte.",
+        "feature": "Read the historical marker alongside the façade. The columned front and relief pediment illustrate the 1950s renovation described in the provincial account."
+      },
+      "zh": {
+        "tagline": "Laoag 市中心的柱廊与历史标牌",
+        "tip": "进入办公区先问保安。前往北伊罗戈博物馆请走过街通道。",
+        "feature": "看过正面后再读历史标牌。柱廊和山墙浮雕对应省政府资料中记载的 20 世纪 50 年代改建。"
+      },
+      "fil": {
+        "tagline": "Mga kolum at panandang pangkasaysayan sa sentro ng Laoag",
+        "tip": "Magtanong sa guwardiya bago pumasok sa tanggapan. Gumamit ng tawiran papunta sa Museo Ilocos Norte.",
+        "feature": "Basahin ang pananda habang tinitingnan ang harapan. Makikita sa mga kolum at relief ang pagsasaayos noong dekada 1950 na inilalarawan ng lalawigan."
+      }
+    }
+  },
+  "juan-luna-shrine": {
+    "city": "Badoc",
+    "approach": {
+      "en": "Bahay ni Luna, central Badoc",
+      "zh": "Badoc 镇中心 Bahay ni Luna",
+      "fil": "Bahay ni Luna, sentro ng Badoc"
+    },
+    "kind": "museum",
+    "text": {
+      "en": {
+        "tagline": "An old house that tells the stories of two brothers",
+        "tip": "Start with the chronology and read labels beside the artwork. Ask the front desk about second-floor access before the visit.",
+        "feature": "Begin with the house and courtyard before following the biographies. Compare the presentation of Juan’s painting career with Antonio’s life rather than treating the galleries as a single story."
+      },
+      "zh": {
+        "tagline": "讲述 Luna 兄弟故事的故居",
+        "tip": "先看生平时间线，再读画作旁展签。参观前可向前台询问楼上通行安排。",
+        "feature": "先看故居和庭院，再进入生平展区。分别看策展怎样呈现 Juan 的绘画生涯与 Antonio 的人生经历。"
+      },
+      "fil": {
+        "tagline": "Lumang bahay na nagkukuwento tungkol sa magkapatid na Luna",
+        "tip": "Unahin ang tala ng mga taon at basahin ang etiketa ng mga likhang-sining. Itanong sa tanggapan ang pagpunta sa itaas.",
+        "feature": "Unahin ang bahay at patyo bago sundan ang mga talambuhay. Ihambing ang paglalahad sa pagpipinta ni Juan at buhay ni Antonio."
+      }
+    }
+  },
+  "kaangrian-falls": {
+    "city": "Burgos",
+    "approach": {
+      "en": "Kaangrian Falls trail approach, Burgos",
+      "zh": "Burgos 的 Kaangrian 瀑布登山口",
+      "fil": "Simula ng landas sa Kaangrian Falls, Burgos"
+    },
+    "kind": "trail",
+    "text": {
+      "en": {
+        "tagline": "Limestone terraces and shallow pools in Burgos",
+        "tip": "Bring shoes with grip for the limestone and follow the marked return trail instead of following the water downstream.",
+        "feature": "The attraction is in the sequence of limestone shelves. A side view makes it easier to see water divide into several shallow pools instead of fixing on a single drop."
+      },
+      "zh": {
+        "tagline": "Burgos 的石灰岩台阶与浅潭",
+        "tip": "穿防滑鞋走石灰岩路，返程沿标示步道，不沿水流向下游走。",
+        "feature": "这里的看点是连续的石灰岩台阶。从侧面可看清水流分入几个浅潭，比只看一道落水更有层次。"
+      },
+      "fil": {
+        "tagline": "Mga baitang na batong-apog at mabababaw na lunas sa Burgos",
+        "tip": "Magsuot ng sapatos na may kapit at sundin ang minarkahang daang pabalik sa halip na sundan ang agos.",
+        "feature": "Ang sunod-sunod na batong-apog ang tampok dito. Mula sa gilid, makikita ang pagkalat ng tubig sa ilang mabababaw na lunas."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00",
+        "price": "₱20 per visitor."
+      },
+      "zh": {
+        "hours": "08:00–17:00",
+        "price": "每人 ₱20。"
+      },
+      "fil": {
+        "hours": "08:00–17:00",
+        "price": "₱20 bawat bisita."
+      }
+    }
+  },
+  "kabigan-falls": {
+    "city": "Pagudpud",
+    "approach": {
+      "en": "Kabigan Falls trailhead, Barangay Balaoi",
+      "zh": "Balaoi 村 Kabigan 瀑布步道口",
+      "fil": "Simula ng landas sa Kabigan Falls, Barangay Balaoi"
+    },
+    "kind": "trail",
+    "text": {
+      "en": {
+        "tagline": "A forest trail to a waterfall basin in Balaoi",
+        "tip": "Ask at the trailhead about stream crossings before setting off. Give uphill walkers room at narrow sections.",
+        "feature": "The approach changes from a walk under forest cover to a view opening onto the basin. At the end, look for the outline of the bowl formed behind the falling water."
+      },
+      "zh": {
+        "tagline": "Balaoi 的林间步道与瀑布潭",
+        "tip": "出发前在步道口问清过溪情况，狭窄处给上坡游客让路。",
+        "feature": "步道从林荫下转到开阔潭前。走到终点时留意水流背后凹入的岩壁轮廓。"
+      },
+      "fil": {
+        "tagline": "Landas sa gubat patungo sa lunas ng talon sa Balaoi",
+        "tip": "Itanong sa pasukan ang lagay ng mga tawiran. Magbigay-daan sa mga paakyat sa makitid na bahagi.",
+        "feature": "Mula sa lilim ng gubat, bumubukas ang tanawin patungo sa lunas. Sa dulo, tingnan ang kurba ng batuhan sa likod ng bagsak ng tubig."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00",
+        "price": "₱10 per visitor."
+      },
+      "zh": {
+        "hours": "08:00–17:00",
+        "price": "每人 ₱10。"
+      },
+      "fil": {
+        "hours": "08:00–17:00",
+        "price": "₱10 bawat bisita."
+      }
+    }
+  },
+  "kapurpurawan": {
+    "city": "Burgos",
+    "approach": {
+      "en": "Kapurpurawan visitor approach, Burgos",
+      "zh": "Burgos 的 Kapurpurawan 白岩游客入口",
+      "fil": "Pasukan ng bisita sa Kapurpurawan, Burgos"
+    },
+    "kind": "coast",
+    "text": {
+      "en": {
+        "tagline": "Pale limestone shaped by wind and sea",
+        "tip": "Bring a hat that will stay on in the wind and follow ropes or signs along the designated approach.",
+        "feature": "Look along the rock rather than straight at its front. The oblique view shows the thin layers and how the pale headland projects above the darker water."
+      },
+      "zh": {
+        "tagline": "风与海雕出的浅色石灰岩",
+        "tip": "戴牢靠的防晒帽，沿指定路线走，遵守绳栏和标识。",
+        "feature": "不要只正对岩壁看，沿岩层斜看更容易辨出薄层纹理，以及浅色岬角怎样伸向深色海面。"
+      },
+      "fil": {
+        "tagline": "Maputing batong-apog na hinubog ng hangin at dagat",
+        "tip": "Magdala ng sombrerong hindi matatangay ng hangin at sundin ang tali at karatula sa daan.",
+        "feature": "Tumingin nang pahilis sa gilid ng bato. Mas malinaw ang maninipis na patong at ang pag-abot ng maputing batuhan sa maitim na dagat."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00",
+        "price": "₱30 adult, ₱20 senior or student, free for children and visitors with disabilities."
+      },
+      "zh": {
+        "hours": "08:00–17:00",
+        "price": "成人 ₱30，长者或学生 ₱20，儿童及残障游客免费。"
+      },
+      "fil": {
+        "hours": "08:00–17:00",
+        "price": "₱30 para sa nasa hustong gulang, ₱20 sa nakatatanda o estudyante, libre para sa bata at bisitang may kapansanan."
+      }
+    }
+  },
+  "laoag-cathedral": {
+    "city": "Laoag City",
+    "approach": {
+      "en": "St William’s Cathedral, central Laoag",
+      "zh": "Laoag 市中心圣威廉主教座堂",
+      "fil": "Katedral ni San Guillermo, sentro ng Laoag"
+    },
+    "kind": "parish",
+    "text": {
+      "en": {
+        "tagline": "A city cathedral and a freestanding bell tower",
+        "tip": "Plan two short exterior viewpoints with one road crossing. Enter the cathedral around parish services.",
+        "feature": "From the cathedral to the tower, the short public-street walk makes the separation of the two structures clear. Compare their scale from ground level."
+      },
+      "zh": {
+        "tagline": "市中心的主教座堂与独立钟楼",
+        "tip": "把两处外观安排成两段短走并从过街设施通行，入堂参观避开礼拜时段。",
+        "feature": "从主教座堂沿公共道路走到钟楼，能体会两座建筑为何各有独立的空间。可从地面比较两者的尺度感。"
+      },
+      "fil": {
+        "tagline": "Katedral sa lungsod at hiwalay na kampanaryo",
+        "tip": "Magplano ng dalawang maikling tanawan at gumamit ng tawiran. Iayon ang pagpasok sa oras ng misa.",
+        "feature": "Sa maikling lakad sa pampublikong kalsada, makikita kung gaano magkahiwalay ang katedral at kampanaryo. Ihambing ang laki mula sa lupa."
+      }
+    }
+  },
+  "malacanang-of-the-north": {
+    "city": "Paoay",
+    "approach": {
+      "en": "Barangay Suba, Paoay",
+      "zh": "Paoay 的 Suba 村",
+      "fil": "Barangay Suba, Paoay"
+    },
+    "kind": "museum",
+    "text": {
+      "en": {
+        "tagline": "A former residence with rooms facing Paoay Lake",
+        "tip": "Buy admission for the museum complex at its own gate. Keep the Nagbacalan lake view deck as a separate road stop.",
+        "feature": "Look at the line of openings facing Paoay Lake. Inside, notice how the rooms and their interpretation connect the former residence to the landscape outside."
+      },
+      "zh": {
+        "tagline": "面向 Paoay 湖的旧宅博物馆",
+        "tip": "在博物馆园区入口购票。Nagbacalan 湖景台另作一处车行停靠点。",
+        "feature": "先看面向 Paoay 湖的一排开口。进入馆内后，观察房间和展陈如何把旧宅生活与窗外湖景连起来。"
+      },
+      "fil": {
+        "tagline": "Dating tirahan na nakaharap sa Lawa ng Paoay",
+        "tip": "Kumuha ng tiket sa pasukan ng museo. Hiwalay na hinto sa sasakyan ang tanawan sa Nagbacalan.",
+        "feature": "Tingnan ang hanay ng mga bukasan na nakaharap sa Lawa ng Paoay. Sa loob, pansinin ang ugnayan ng mga silid at tanawin sa labas."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00",
+        "price": "Museum and Chinese Garden: ₱70 adult, ₱50 senior or student, free for children and visitors with disabilities."
+      },
+      "zh": {
+        "hours": "08:00–17:00",
+        "price": "博物馆和中式园林：成人 ₱70，长者或学生 ₱50，儿童及残障游客免费。"
+      },
+      "fil": {
+        "hours": "08:00–17:00",
+        "price": "Museo at Chinese Garden: ₱70 sa nasa hustong gulang, ₱50 sa nakatatanda o estudyante, libre sa bata at bisitang may kapansanan."
+      }
+    }
+  },
+  "museo-bacarra": {
+    "city": "Bacarra",
+    "approach": {
+      "en": "Former convent, St Andrew Parish grounds",
+      "zh": "圣安德烈堂区院落内的旧修道院",
+      "fil": "Lumang kumbento, bakuran ng Parokya ni San Andres"
+    },
+    "kind": "museum",
+    "text": {
+      "en": {
+        "tagline": "Local heritage exhibits in the old parish convent",
+        "tip": "Follow the museum signs within the parish grounds. Ask at the desk whether the heritage trail is included before planning the next stop.",
+        "feature": "Compare the architecture of the former convent with the everyday objects inside. The museum gives the parish complex a second perspective through tools and domestic life."
+      },
+      "zh": {
+        "tagline": "旧修道院内的地方历史展陈",
+        "tip": "在堂区内按博物馆标识走。安排下一站前先向前台问清是否包含历史线。",
+        "feature": "对照旧修道院建筑与里面的日常器物。工具和家居展品提供了理解这座堂区建筑群的另一种角度。"
+      },
+      "fil": {
+        "tagline": "Mga eksibit ng bayan sa lumang kumbento",
+        "tip": "Sundin ang karatula ng museo sa bakuran ng parokya. Itanong kung kasama ang rutang pangpamana.",
+        "feature": "Ihambing ang arkitektura ng dating kumbento at mga gamit sa loob. Ibang pananaw sa kompleks ng parokya ang mga kasangkapan at gamit sa bahay."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00",
+        "price": "Museum and heritage trail: ₱20 adult, ₱15 senior or student, ₱10 child or visitor with a disability."
+      },
+      "zh": {
+        "hours": "08:00–17:00",
+        "price": "博物馆和历史线：成人 ₱20，长者或学生 ₱15，儿童或残障游客 ₱10。"
+      },
+      "fil": {
+        "hours": "08:00–17:00",
+        "price": "Museo at rutang pangpamana: ₱20 sa nasa hustong gulang, ₱15 sa nakatatanda o estudyante at ₱10 sa bata o bisitang may kapansanan."
+      }
+    }
+  },
+  "museo-ilocos-norte": {
+    "city": "Laoag City",
+    "approach": {
+      "en": "Gen. Luna corner Llanes Streets",
+      "zh": "Laoag 市 Gen. Luna 街与 Llanes 街交界",
+      "fil": "Kanto ng Gen. Luna at Llanes, Laoag"
+    },
+    "kind": "museum",
+    "text": {
+      "en": {
+        "tagline": "Textiles, baskets and everyday objects in the Tabacalera",
+        "tip": "Set aside time for labels in the textile and basket galleries. Reach the Capitol opposite via a pedestrian crossing.",
+        "feature": "Look for contrasts between the Tabacalera’s former administrative role and the present exhibits. Textile and basket labels help connect techniques to the places that used them."
+      },
+      "zh": {
+        "tagline": "旧烟草大楼里的织物、篮具和日用器物",
+        "tip": "给纺织与篮具展区的展签留时间。参观对面的省政府大楼时走人行横道。",
+        "feature": "留意旧 Tabacalera 的行政用途与现在的展陈有什么不同。织物与篮具展签把制作技法与使用这些物件的地方联系起来。"
+      },
+      "fil": {
+        "tagline": "Tela, basket at gamit sa araw-araw sa Tabacalera",
+        "tip": "Maglaan ng oras sa mga etiketa ng tela at basket. Gumamit ng tawiran papunta sa kapitolyo.",
+        "feature": "Ihambing ang dating gamit ng Tabacalera sa kasalukuyang mga eksibit. Iniuugnay ng etiketa ng tela at basket ang paraan ng paggawa at lugar na gumamit nito."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00 · Closed Sundays",
+        "price": "₱50 adult, senior or student, ₱30 child. Visitors with disabilities receive a 10% discount."
+      },
+      "zh": {
+        "hours": "08:00–17:00，周日闭馆",
+        "price": "成人、长者或学生 ₱50，儿童 ₱30。残障游客享九折。"
+      },
+      "fil": {
+        "hours": "08:00–17:00 · Sarado tuwing Linggo",
+        "price": "₱50 para sa nasa hustong gulang, nakatatanda o estudyante, ₱30 sa bata. May 10% diskuwento ang bisitang may kapansanan."
+      }
+    }
+  },
+  "paoay-church": {
+    "city": "Paoay",
+    "approach": {
+      "en": "St Augustine Parish Church, town plaza",
+      "zh": "Paoay 镇广场圣奥古斯丁堂",
+      "fil": "Parokya ni San Agustin, liwasan ng Paoay"
+    },
+    "kind": "parish",
+    "text": {
+      "en": {
+        "tagline": "Baroque stonework and massive buttresses",
+        "tip": "Walk around permitted areas to see the buttresses in profile. Leave the building entrance clear during Mass.",
+        "feature": "From the side, the strong buttresses show how the church was braced. The freestanding tower reads as a distinct vertical element in contrast with the long nave."
+      },
+      "zh": {
+        "tagline": "巴洛克石构与大型扶壁",
+        "tip": "沿开放区域绕行，从侧面看扶壁轮廓。弥撒期间给教堂入口留出通道。",
+        "feature": "从侧面看，厚重扶壁说明了教堂如何加固。独立钟楼形成醒目的竖向轮廓，与长条中殿对照。"
+      },
+      "fil": {
+        "tagline": "Batong Baroque at malalaking tukod",
+        "tip": "Lakarin ang bukas na bahagi upang makita ang tagiliran ng mga tukod. Huwag harangan ang pasukan sa oras ng misa.",
+        "feature": "Mula sa gilid makikita kung paano sinusuportahan ng malalaking tukod ang simbahan. Patayo ang hiwalay na tore kumpara sa mahabang nave."
+      }
+    }
+  },
+  "paoay-lake": {
+    "city": "Paoay",
+    "approach": {
+      "en": "Paoay Lake View Deck, Barangay Nagbacalan",
+      "zh": "Nagbacalan 村 Paoay 湖景台",
+      "fil": "Tanawan ng Lawa ng Paoay, Barangay Nagbacalan"
+    },
+    "kind": "coast",
+    "text": {
+      "en": {
+        "tagline": "A freshwater lake and a shore viewpoint for birds",
+        "tip": "Bring binoculars and view waterbirds from the deck. Use a longer lens instead of moving closer to birds on the shore.",
+        "feature": "From Nagbacalan, scan across open water and then along the vegetated edge. The two views help separate birds on the water from birds resting near the shore."
+      },
+      "zh": {
+        "tagline": "淡水湖与岸边观鸟台",
+        "tip": "带望远镜在观景台看水鸟。想拍近景时用长焦，别接近岸边鸟群。",
+        "feature": "从 Nagbacalan 先扫视开阔水面，再沿植被边缘观察，可分别看到在水面活动和靠岸休息的水鸟。"
+      },
+      "fil": {
+        "tagline": "Lawang-tabang at tanawan ng mga ibon",
+        "tip": "Magdala ng largabista at magmasid mula sa tanawan. Gumamit ng mahabang lente sa halip na lumapit sa mga ibon.",
+        "feature": "Mula Nagbacalan, tingnan muna ang bukas na tubig at saka ang gilid na may halaman. Makikilala ang mga nasa tubig at nagpapahinga sa pampang."
+      }
+    }
+  },
+  "paoay-sand-dunes": {
+    "city": "Paoay",
+    "approach": {
+      "en": "Paoay Sand Dunes, operator meeting point",
+      "zh": "Paoay 沙丘，经营者指定集合点",
+      "fil": "Buhanginan ng Paoay, tagpuan ng operator"
+    },
+    "kind": "controlled",
+    "text": {
+      "en": {
+        "tagline": "Wind-shaped ridges and wide coastal light",
+        "tip": "Keep close to your operator on vehicle routes. Bring sun protection and ask about the jolts before booking a 4×4 ride.",
+        "feature": "Look at the shaded side of a ridge to see how deeply the sand slopes. Wind shapes the ridges, while the activity lanes show where vehicles travel under operator control."
+      },
+      "zh": {
+        "tagline": "海岸风塑成的沙脊与开阔光线",
+        "tip": "车辆在场时按经营者指引走。做好防晒，预订四驱车前问清颠簸程度。",
+        "feature": "从沙脊背光一侧看，可以看出坡度。风塑造沙丘轮廓，运营方划定的车行路线则用于游玩。"
+      },
+      "fil": {
+        "tagline": "Mga gulod na hinubog ng hangin sa baybayin",
+        "tip": "Sumunod sa operator sa mga daanan ng sasakyan. Magdala ng panangga sa araw at itanong ang pagtagtag bago magpareserba.",
+        "feature": "Tingnan ang bahagi ng gulod na nasa lilim upang makita ang tarik. Hangin ang humuhubog sa gulod, habang nakalaan ang ibang daan para sa mga sasakyan."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–18:00",
+        "price": "The provincial listing gives ₱2,500 per five-person 4×4 ride with sandboarding."
+      },
+      "zh": {
+        "hours": "08:00–18:00",
+        "price": "省旅游部门列出的四驱车与滑沙组合为 ₱2,500，每车五人。"
+      },
+      "fil": {
+        "hours": "08:00–18:00",
+        "price": "Nakalista ang ₱2,500 para sa limang tao sa 4×4 na may sandboarding."
+      }
+    }
+  },
+  "patapat-viaduct": {
+    "city": "Pagudpud",
+    "approach": {
+      "en": "Manila North Road, Balaoi–Pancian coast",
+      "zh": "Manila North Road，Balaoi 至 Pancian 海岸段",
+      "fil": "Manila North Road, baybayin mula Balaoi hanggang Pancian"
+    },
+    "kind": "road",
+    "text": {
+      "en": {
+        "tagline": "An active highway bridge between cliff and sea",
+        "tip": "Treat Patapat as a drive-through view wherever stopping is prohibited. Keep people and cameras off the carriageway.",
+        "feature": "From a permitted vantage, follow the road line where the cliffs meet the coast. The bridge’s curve and concrete supports show how the highway fits the terrain."
+      },
+      "zh": {
+        "tagline": "山崖与海之间仍在通行的公路桥",
+        "tip": "禁止停车处把 Patapat 当作车窗景观。人和拍摄设备都留在车道之外。",
+        "feature": "从允许停留的位置看公路在山崖和海岸交界处延伸。桥身弧线和混凝土桥墩体现了公路如何顺应地形。"
+      },
+      "fil": {
+        "tagline": "Aktibong tulay sa pagitan ng bangin at dagat",
+        "tip": "Tanawin mula sa sasakyan kung bawal huminto. Ilayo ang tao at kamera sa daanan ng sasakyan.",
+        "feature": "Mula sa pinapayagang tanawan, sundan ang kurba sa salubong ng bangin at baybayin. Ipinakikita ng mga haligi kung paano umaayon ang tulay sa dalisdis."
+      }
+    }
+  },
+  "ricarte-museum": {
+    "city": "Batac City",
+    "approach": {
+      "en": "General Artemio Ricarte Shrine and Museum, Batac",
+      "zh": "Batac 市 Artemio Ricarte 纪念地与博物馆",
+      "fil": "Dambana at Museo ni Heneral Artemio Ricarte, Batac"
+    },
+    "kind": "museum",
+    "text": {
+      "en": {
+        "tagline": "An outdoor memorial and a gallery on Ricarte’s life",
+        "tip": "Start at the outdoor memorial and read the gallery chronologically. Schedule the gallery on a weekday.",
+        "feature": "Compare the outdoor monument with the indoor chronology. The statue gives a public point of remembrance, while the gallery puts Ricarte in a wider historical sequence."
+      },
+      "zh": {
+        "tagline": "纪念 Ricarte 的户外设施与生平展馆",
+        "tip": "先看户外纪念设施，再按时间顺序参观展馆。把展馆安排在工作日。",
+        "feature": "可对照户外纪念像和馆内时间线。户外供公众纪念，馆内则把 Ricarte 放入更完整的历史脉络。"
+      },
+      "fil": {
+        "tagline": "Bantayog at galeriya tungkol sa buhay ni Ricarte",
+        "tip": "Unahin ang bantayog at basahin ang galeriya ayon sa panahon. Itapat ang galeriya sa araw ng trabaho.",
+        "feature": "Ihambing ang bantayog sa labas at tala ng mga taon sa loob. Ang isa ay pampublikong paggunita, habang inilalagay ng galeriya si Ricarte sa mas malawak na kasaysayan."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00 · Closed weekends",
+        "price": "Museum entry is free."
+      },
+      "zh": {
+        "hours": "08:00–17:00，周末闭馆",
+        "price": "博物馆免费入场。"
+      },
+      "fil": {
+        "hours": "08:00–17:00 · Sarado tuwing Sabado at Linggo",
+        "price": "Libre ang pagpasok sa museo."
+      }
+    }
+  },
+  "sarrat-birthplace": {
+    "city": "Sarrat",
+    "approach": {
+      "en": "Sarrat Birthplace Museum, Sarrat",
+      "zh": "Sarrat 镇出生地博物馆",
+      "fil": "Museo ng Lugar na Sinilangan sa Sarrat"
+    },
+    "kind": "museum",
+    "text": {
+      "en": {
+        "tagline": "A timber-and-masonry house with historical exhibits",
+        "tip": "Visit the house and Santa Monica Church as separate stops. Give the museum time before its earlier afternoon closing.",
+        "feature": "The stone ground floor and timber upper level are easiest to compare from across the open frontage. Inside, use the biographical labels to read the house as a museum."
+      },
+      "zh": {
+        "tagline": "木构与石砌相结合的故居展馆",
+        "tip": "把故居和圣莫尼卡教堂分作两站，博物馆下午闭馆较早，请留足时间。",
+        "feature": "从正面开阔处可清楚比较石砌底层与木构上层。入内后按生平展签理解这座故居的陈列。"
+      },
+      "fil": {
+        "tagline": "Bahay na kahoy at bato na may eksibit sa kasaysayan",
+        "tip": "Ihiwalay ang bahay at Simbahan ng Santa Monica bilang dalawang hinto. Maglaan ng oras bago ang mas maagang pagsasara ng museo.",
+        "feature": "Sa tapat ng bahay, madaling ihambing ang batong ibaba at kahoy na itaas. Sa loob, gamitin ang mga etiketa ng buhay upang maunawaan ang museo."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "09:00–16:00",
+        "price": "₱20 adult. Children, seniors, students and visitors with disabilities enter free."
+      },
+      "zh": {
+        "hours": "09:00–16:00",
+        "price": "成人 ₱20，儿童、长者、学生及残障游客免费。"
+      },
+      "fil": {
+        "hours": "09:00–16:00",
+        "price": "₱20 para sa nasa hustong gulang. Libre para sa bata, nakatatanda, estudyante at bisitang may kapansanan."
+      }
+    }
+  },
+  "sarrat-church": {
+    "city": "Sarrat",
+    "approach": {
+      "en": "Santa Monica Parish, Sarrat",
+      "zh": "Sarrat 镇圣莫尼卡堂区",
+      "fil": "Parokya ng Santa Monica, Sarrat"
+    },
+    "kind": "parish",
+    "text": {
+      "en": {
+        "tagline": "A brick church, bell tower and convent complex",
+        "tip": "Use open visitor ground for frontage views and leave room around barriers and construction access.",
+        "feature": "The brick nave, tower and convent make the most sense as one ensemble. Read the NHCP history alongside the visible repairs and rebuilding phases."
+      },
+      "zh": {
+        "tagline": "砖砌教堂、钟楼与修道院建筑群",
+        "tip": "从开放区域看正面，避开围挡及施工出入口。",
+        "feature": "砖砌中殿、钟楼和修道院适合整体观察。结合国家历史委员会的记录，可从现存构件看出不同时期的修复和重建。"
+      },
+      "fil": {
+        "tagline": "Kompleks ng simbahang ladrilyo, kampanaryo at kumbento",
+        "tip": "Tingnan ang harapan mula sa bukas na lugar at umiwas sa mga harang at daanan ng gumagawa.",
+        "feature": "Mas madaling maunawaan ang ladrilyong nave, tore at kumbento bilang iisang grupo. Ihambing ang tala ng NHCP sa nakikitang mga bahagi at pag-aayos."
+      }
+    }
+  },
+  "saud-beach": {
+    "city": "Pagudpud",
+    "approach": {
+      "en": "Saud Beach Park, Barangay Saud",
+      "zh": "Saud 村 Saud 海滩公园",
+      "fil": "Saud Beach Park, Barangay Saud"
+    },
+    "kind": "coast",
+    "text": {
+      "en": {
+        "tagline": "Palms and a long beach facing Bangui Bay",
+        "tip": "Enter through Beach Park or your booked property. Plan the beach walk on firm sand above the reach of breaking waves.",
+        "feature": "Follow the palms and the long strip of open sand. On a clear day, look for wind turbines across Bangui Bay without using the waterline as your only viewpoint."
+      },
+      "zh": {
+        "tagline": "面对 Bangui 湾的长滩与棕榈",
+        "tip": "从海滩公园或预订住宿的入口进入。散步走浪线以上结实的沙面。",
+        "feature": "沿棕榈和开阔沙滩散步。晴天可从沙面远望 Bangui 湾对岸的风机，不必走到水边取景。"
+      },
+      "fil": {
+        "tagline": "Mga palma at mahabang dalampasigan sa Look ng Bangui",
+        "tip": "Pumasok sa Beach Park o sa tinutuluyan. Lakaran ang matibay na buhangin na hindi inaabot ng alon.",
+        "feature": "Sundan ang mga palma at mahabang hanay ng buhangin. Sa maaliwalas na araw, hanapin ang mga turbina sa kabila ng Look ng Bangui mula sa tuyong lugar."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00",
+        "price": "Saud Beach Park charges ₱20 per visitor. Resort fees are separate."
+      },
+      "zh": {
+        "hours": "08:00–17:00",
+        "price": "Saud Beach Park 每人 ₱20，度假村另行收费。"
+      },
+      "fil": {
+        "hours": "08:00–17:00",
+        "price": "₱20 bawat bisita sa Saud Beach Park. Hiwalay ang singil ng mga resort."
+      }
+    }
+  },
+  "sitio-remedios": {
+    "city": "Currimao",
+    "approach": {
+      "en": "Barangay Victoria, Currimao",
+      "zh": "Currimao 的 Victoria 村",
+      "fil": "Barangay Victoria, Currimao"
+    },
+    "kind": "private",
+    "text": {
+      "en": {
+        "tagline": "Reconstructed Ilocos houses beside the sea",
+        "tip": "Arrange day access before you drive. Photograph shared paths and house fronts where staff permit.",
+        "feature": "Look at the relationship between the houses and shared paths, including the raised floors and wood windows. This is a reconstruction that brings traditional elements together in a coastal setting."
+      },
+      "zh": {
+        "tagline": "海岸旁重建的伊罗戈传统民居",
+        "tip": "自驾出发前先约参观。按工作人员指示拍共用小径和房屋外观。",
+        "feature": "留意民居与共用小径如何相连，包括抬高的楼层和木窗。这里以重建的方式把传统建筑元素放进海岸场景。"
+      },
+      "fil": {
+        "tagline": "Muling itinayong mga bahay ng Ilocos sa baybayin",
+        "tip": "Ayusin ang pagpasok sa araw bago bumiyahe. Kunan ang mga landas at harapan kung pinapayagan ng kawani.",
+        "feature": "Tingnan ang ayos ng mga bahay at landas, kabilang ang nakataas na sahig at bintanang kahoy. Pinagsama rito ang tradisyonal na bahagi sa tabing-dagat."
+      }
+    }
+  },
+  "tanap-avis-falls": {
+    "city": "Burgos",
+    "approach": {
+      "en": "Barangay Tanap, Burgos",
+      "zh": "Burgos 的 Tanap 村",
+      "fil": "Barangay Tanap, Burgos"
+    },
+    "kind": "trail",
+    "text": {
+      "en": {
+        "tagline": "A succession of rock pools carved by the current",
+        "tip": "Wear footwear with grip and keep to the dry side of the channel. Leave rock edges clear for people returning along the trail.",
+        "feature": "Instead of looking for one high waterfall, follow the line of the river through the rock slots. The changing shape of each pool is the main feature."
+      },
+      "zh": {
+        "tagline": "水流顺岩槽形成的一连串岩潭",
+        "tip": "穿防滑鞋，从干燥一侧观察岩槽。给沿步道返回的游客留出通行空间。",
+        "feature": "重点不是找一处高瀑，而是沿岩槽观察河道连续下落。各处水潭的形状变化是这里最值得看的地方。"
+      },
+      "fil": {
+        "tagline": "Sunod-sunod na lunas na hinubog ng agos",
+        "tip": "Magsuot ng sapatos na may kapit at manatili sa tuyong gilid. Magbigay-daan sa mga pabalik sa landas.",
+        "feature": "Sundan sa tingin ang ilog sa mga hiwa ng bato. Tampok ang pagbabago ng hugis ng bawat lunas sa halip na isang mataas na talon."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00",
+        "price": "₱20 per visitor."
+      },
+      "zh": {
+        "hours": "08:00–17:00",
+        "price": "每人 ₱20。"
+      },
+      "fil": {
+        "hours": "08:00–17:00",
+        "price": "₱20 bawat bisita."
+      }
+    }
+  },
+  "uss-stingray": {
+    "city": "Pagudpud",
+    "approach": {
+      "en": "Sitio Bimmanaaw, Barangay Caunayan",
+      "zh": "Caunayan 村 Sitio Bimmanaaw",
+      "fil": "Sitio Bimmanaaw, Barangay Caunayan"
+    },
+    "kind": "coast",
+    "text": {
+      "en": {
+        "tagline": "A wartime landing marker on Caunayan Bay",
+        "tip": "Read and photograph the inscription from the memorial grounds. Plan the shore view as a second step from a permitted area.",
+        "feature": "Start with the dates and names on the inscription. The anchor and the visible bay connect the memorial to the wartime landing it records."
+      },
+      "zh": {
+        "tagline": "Caunayan 湾的战时登陆纪念地",
+        "tip": "从纪念地范围内读碑文、拍细节，再到允许进入的位置远眺海岸。",
+        "feature": "先读碑文中的日期和人名。再看铁锚和眼前海湾，把纪念设施与记录的战时登陆联系起来。"
+      },
+      "fil": {
+        "tagline": "Pananda ng pagdaong noong digmaan sa Look ng Caunayan",
+        "tip": "Basahin at kunan ang inskripsiyon sa bakuran. Pagkatapos ay tingnan ang pampang mula sa pinapayagang lugar.",
+        "feature": "Unahin ang petsa at mga pangalan sa inskripsiyon. Iniuugnay ng angkla at tanawin ng look ang bantayog sa pagdaong noong digmaan."
+      }
+    }
+  },
+  "vintar-eco-park": {
+    "city": "Vintar",
+    "approach": {
+      "en": "Barangay Parparuroc, Vintar",
+      "zh": "Vintar 的 Parparuroc 村",
+      "fil": "Barangay Parparuroc, Vintar"
+    },
+    "kind": "controlled",
+    "text": {
+      "en": {
+        "tagline": "A river park with lookout points and supervised rides",
+        "tip": "Buy park admission first. Check at reception which activities are running and ask about the separate charges and equipment.",
+        "feature": "Look along the Bislak from the spectator area to see how the dam, river and crossings fit together. The bikeline is part of the park’s supervised activity area."
+      },
+      "zh": {
+        "tagline": "有观景点和工作人员引导项目的河谷公园",
+        "tip": "先买入园票，在接待处问清当天开放项目、单独收费和装备要求。",
+        "feature": "在观众区沿 Bislak 河看水坝、河道和跨河设施的相对位置。高空自行车属于工作人员引导的项目区域。"
+      },
+      "fil": {
+        "tagline": "Liwasan sa ilog na may tanawan at mga sakay na ginagabayan",
+        "tip": "Unahin ang tiket sa liwasan. Itanong sa tanggapan kung aling gawain ang bukas, hiwalay na bayad at kinakailangang kagamitan.",
+        "feature": "Mula sa lugar ng manonood, tingnan ang ayos ng dam, ilog at mga tawiran sa Bislak. Bahagi ng ginagabayang gawain ang bikeline."
+      }
+    },
+    "schedule": {
+      "en": {
+        "hours": "08:00–17:00 daily",
+        "price": "Entry ₱10. Zipline or bikeline ₱250. Single kayak ₱100, double ₱150."
+      },
+      "zh": {
+        "hours": "每日 08:00–17:00",
+        "price": "入园 ₱10；滑索或高空自行车 ₱250；单人皮划艇 ₱100、双人 ₱150。"
+      },
+      "fil": {
+        "hours": "08:00–17:00 araw-araw",
+        "price": "Pasok ₱10. Zipline o bikeline ₱250. Kayak para sa isa ₱100, para sa dalawa ₱150."
+      }
+    }
+  }
+}

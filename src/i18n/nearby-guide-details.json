@@ -1,0 +1,538 @@
+{
+  "anuplig-falls": {
+    "query": "Anuplig Falls Adams Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Adams municipal tourism is the local contact for the trail. PNA documented town-led treks to the forest cascade.",
+        "walk": "From Adams town proper, follow the locally confirmed trail. At the falls, frame the two basins from stable ground and allow daylight for the walk back."
+      },
+      "zh": {
+        "about": "Adams 镇旅游部门负责提供步道资讯。菲律宾通讯社曾报道镇政府组织前往林间瀑布的徒步活动。",
+        "walk": "从 Adams 镇中心走当地确认的步道。到达后可从稳固地面取景，把两层水潭同框，并为返程留足日照时间。"
+      },
+      "fil": {
+        "about": "Sa turismo ng Adams magtanong tungkol sa landas. Naitala ng PNA ang mga lakad na inorganisa ng munisipyo.",
+        "walk": "Mula sa sentro ng Adams, sundan ang landas na itinuro sa bayan. Kunan ang dalawang lunas mula sa matatag na lupa at maglaan ng liwanag sa pagbalik."
+      }
+    }
+  },
+  "bacarra-church": {
+    "query": "Bacarra Church Bacarra Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "St Andrew Parish is the worship venue. The NHCP records the church as a National Cultural Treasure.",
+        "walk": "Start in the plaza with the church frontage, then shift sideways to show the detached damaged tower in the same frame. Ask the parish about visiting around Mass."
+      },
+      "zh": {
+        "about": "圣安德烈堂是当地礼拜场所。菲律宾国家历史委员会将教堂列为国家文化瑰宝。",
+        "walk": "先从广场看教堂正面，再往侧面走，把独立的受损钟楼一并拍入。入堂前可向堂区询问弥撒时段。"
+      },
+      "fil": {
+        "about": "Lugar ng pagsamba ang Parokya ni San Andres. Nakatala sa NHCP ang simbahan bilang Pambansang Yamang Pangkultura.",
+        "walk": "Magsimula sa liwasan sa harap ng simbahan at lumipat sa gilid upang maisama ang hiwalay at nasirang kampanaryo. Itanong sa parokya ang oras ng misa."
+      }
+    }
+  },
+  "badoc-basilica": {
+    "query": "Saint John the Baptist Minor Basilica Badoc Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The Badoc parish is the point of contact for worship and building access. The historic town-centre basilica houses the Marian image associated with Badoc.",
+        "walk": "Begin opposite the front from a safe public spot. Compare brickwork with the painted façade, then follow parish directions to the shrine inside if open."
+      },
+      "zh": {
+        "about": "Badoc 堂区可提供礼拜与入堂安排。镇中心这座历史圣殿供奉当地的圣母像。",
+        "walk": "从对面安全公共区域观察正面，对照砖墙和上色立面。若开放，再按堂区指示前往内部的圣龛。"
+      },
+      "fil": {
+        "about": "Sa parokya ng Badoc magtanong tungkol sa misa at pagpasok. Nasa makasaysayang basilika sa sentro ang imahen ng Birhen ng Badoc.",
+        "walk": "Magsimula sa ligtas na bahaging tapat ng harapan. Ihambing ang ladrilyo at pininturahang harapan bago pumasok ayon sa tagubilin ng parokya."
+      }
+    }
+  },
+  "badoc-milagrosa-chapel": {
+    "query": "La Virgen Milagrosa Chapel La Milagrosa Badoc Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Provincial tourism lists this coastal chapel on its Badoc itinerary. Local church personnel can advise on services and access to the boat-shaped building.",
+        "walk": "Approach from the landward side. Step back on dry ground to frame the roof against the sea, and keep the cove boat departure separate from chapel access."
+      },
+      "zh": {
+        "about": "省旅游部门把这座海岸小堂列入 Badoc 行程；可向当地堂区人员询问礼拜和船形建筑的入内安排。",
+        "walk": "从陆侧接近，在干燥地面后退取景，让船形屋顶和海面同框。若另有乘船计划，单独确认海湾登船点。"
+      },
+      "fil": {
+        "about": "Kasama sa ruta ng lalawigan ang kapilyang ito sa baybayin ng Badoc. Sa lokal na parokya magtanong tungkol sa pagpasok sa gusaling hugis bangka.",
+        "walk": "Lumapit mula sa lupa. Umatras sa tuyong bahagi para maisama ang bubong at dagat. Alamin nang hiwalay ang sakayan ng bangka."
+      }
+    }
+  },
+  "bantay-abot": {
+    "query": "Bantay Abot Cave Sitio Gaoa Barangay Balaoi Pagudpud Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The Municipality of Pagudpud identifies this coastal arch in Sitio Gaoa, Balaoi. Ask the municipal tourism office about current shore access.",
+        "walk": "Start from the permitted shore approach and look for daylight through the arch. Shoot from dry ground and turn back where the waves reach the path."
+      },
+      "zh": {
+        "about": "Pagudpud 市政府将这处海蚀洞岩列在 Balaoi 村 Sitio Gaoa。岸边若有通行限制，可向镇旅游部门查询。",
+        "walk": "从允许通行的陆侧接近，观察洞口两侧的光线。在干燥地面取景，海水打上通道就折返。"
+      },
+      "fil": {
+        "about": "Tinutukoy ng munisipyo ng Pagudpud ang batong may butas sa Sitio Gaoa, Balaoi. Itanong sa turismo ng bayan ang pagdaan sa baybayin.",
+        "walk": "Mula sa pinapayagang daan, hanapin ang liwanag sa butas ng bato. Kumuha ng larawan sa tuyong lupa at bumalik kung inaabot ng alon ang landas."
+      }
+    },
+    "source": "https://pagudpudiln.gov.ph/about-us/"
+  },
+  "blue-lagoon": {
+    "query": "Blue Lagoon Maira-ira Beach Barangay Balaoi Pagudpud Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Pagudpud municipal tourism identifies this shoreline as Maira-ira. Individual resorts set their own facility and access terms.",
+        "walk": "Start from your confirmed Balaoi shore access. Walk the dry curve of the cove and frame its two headlands without entering resort grounds or the breakers."
+      },
+      "zh": {
+        "about": "Pagudpud 市旅游资料把这片海岸称为 Maira-ira。沿岸住宿经营者各自管理其设施和出入。",
+        "walk": "从已确认的 Balaoi 海滩入口出发，沿干燥沙面看海湾弧线。拍两侧岬角时避开度假村范围和碎浪区。"
+      },
+      "fil": {
+        "about": "Maira-ira ang tawag ng turismo ng Pagudpud sa baybaying ito. Bawat resort ang nagtatakda ng tuntunin sa sarili nitong pasilidad.",
+        "walk": "Mula sa napagkasunduang pasukan sa Balaoi, lakaran ang tuyong bahagi ng look. Isama ang dalawang dulo sa kuha at umiwas sa pribadong lote at alon."
+      }
+    },
+    "source": "https://pagudpudiln.gov.ph/about-us/"
+  },
+  "burgos-wind-farm": {
+    "query": "Burgos Wind Farm Burgos Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "EDC Burgos Wind Power Corporation operates this working wind farm. The turbines stand across the hills of Burgos, so visitor access and plant operations are distinct.",
+        "walk": "Agree on the permitted visitor point before driving into the hills. From there, frame several ridgelines with a longer lens rather than approaching a turbine."
+      },
+      "zh": {
+        "about": "EDC Burgos Wind Power Corporation 运营这座仍在发电的风场。风机分布在 Burgos 山丘上，游览须与生产区分开。",
+        "walk": "开车上山前确认允许到达的观景点。可用长焦把几道山脊和风机纳入画面，无需靠近机组。"
+      },
+      "fil": {
+        "about": "Ang EDC Burgos Wind Power Corporation ang nagpapatakbo sa mga turbina sa burol ng Burgos. Magkahiwalay ang lugar ng bisita at operasyon.",
+        "walk": "Kumpirmahin ang pinapayagang tanawan bago umakyat. Gumamit ng mahabang lente mula roon upang maisama ang mga gulod at turbina."
+      }
+    }
+  },
+  "cape-bojeador": {
+    "query": "Cape Bojeador Lighthouse Vigia de Nagparitan Burgos Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The Philippine Coast Guard operates and maintains the active lighthouse. It worked with Burgos municipality on the pavilion museum, where visitors can look for equipment from the original light.",
+        "walk": "At the hilltop, start at the pavilion and look up at the octagonal brick tower and its cupola. Shoot from an open part of the courtyard and leave the tower stairs clear."
+      },
+      "zh": {
+        "about": "菲律宾海岸警卫队运营并维护仍在使用的灯塔，并与 Burgos 市政府合作设立附属博物馆，展示旧航标设备。",
+        "walk": "抵达山顶后先看附属建筑，再抬头观察八角砖塔和顶部灯室。从开放院落取景，别挡住塔楼阶梯。"
+      },
+      "fil": {
+        "about": "Pinatatakbo at inaalagaan ng Philippine Coast Guard ang parola. Nakipagtulungan ito sa munisipyo ng Burgos para sa museo ng lumang kagamitan.",
+        "walk": "Sa tuktok ng burol, unahin ang pabilyon at tingnan ang walong-sulok na toreng ladrilyo at kupola. Kumuha sa bukas na patyo at huwag harangan ang hagdan."
+      }
+    },
+    "source": "https://heritage.iala.int/lighthouses/cape-bojeador-lighthouse/"
+  },
+  "darna-falls": {
+    "query": "Darna Falls San Isidro Dumalneg Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Dumalneg municipal tourism is the contact for the approach in San Isidro. DPWH reports on road works to the area, while trail and river conditions need a local check.",
+        "walk": "Confirm the guide meeting point before driving. Where the trail reaches the falls, use the steep rock face as the backdrop from firm ground above the spray zone."
+      },
+      "zh": {
+        "about": "San Isidro 的徒步安排可向 Dumalneg 镇旅游部门查询。公路部门公布道路工程情况，步道和过溪状况则要到当地确认。",
+        "walk": "开车前确认与向导会合的地点。走到瀑布时，从飞溅范围外的稳固地面把陡岩与水流一起拍入。"
+      },
+      "fil": {
+        "about": "Sa turismo ng Dumalneg magtanong tungkol sa daan sa San Isidro. May ulat ang DPWH tungkol sa kalsada, habang sa bayan kailangang alamin ang kondisyon ng landas at ilog.",
+        "walk": "Kumpirmahin ang tagpuan ng gabay bago magmaneho. Sa talon, kunan ang tubig at matarik na batuhan mula sa matatag na lupang hindi naaabot ng talsik."
+      }
+    }
+  },
+  "dos-hermanos": {
+    "query": "Dos Hermanos Islands Pagudpud Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Pagudpud municipal tourism describes the pair offshore from Maira-ira. Local boat operators can confirm current crossing and landing arrangements.",
+        "walk": "For a shore visit, look out from the Maira-ira beachfront and use a longer lens to frame both islets. Agree on the exact departure point only if operating boats can take you out."
+      },
+      "zh": {
+        "about": "Pagudpud 市旅游资料介绍了 Maira-ira 外海的这对小岛。当天能否出船及登岛安排，可向当地船家确认。",
+        "walk": "在岸上游览时，可从 Maira-ira 海滩用长焦拍下两座岛。若当天有船运营，再约定具体出发点。"
+      },
+      "fil": {
+        "about": "Inilalarawan ng turismo ng Pagudpud ang dalawang pulo sa tapat ng Maira-ira. Sa bangkero alamin ang kasalukuyang biyahe at pagdaong.",
+        "walk": "Mula sa dalampasigan ng Maira-ira, gumamit ng mahabang lente upang maisama ang dalawang pulo. Kung may biyaheng bangka, saka itakda ang sakayan."
+      }
+    }
+  },
+  "ilocos-norte-capitol": {
+    "query": "Ilocos Norte Provincial Capitol Laoag City Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The Provincial Government of Ilocos Norte uses the Capitol as its seat. The NHCP marker records the 1925 building and its later remodelling.",
+        "walk": "Start in front of the building for a straight-on view of the columns and pediment. Use public crossings to continue to Museo Ilocos Norte across the road."
+      },
+      "zh": {
+        "about": "北伊罗戈省政府在这里办公。国家历史委员会的标牌记录了大楼 1925 年完工及后续改建的历史。",
+        "walk": "先从大楼正面拍柱廊和山墙，再走公用过街通道去马路对面的北伊罗戈博物馆。"
+      },
+      "fil": {
+        "about": "Dito nagsisilbi ang pamahalaang panlalawigan ng Ilocos Norte. Nakatala sa pananda ng NHCP ang gusali noong 1925 at ang pagsasaayos nito.",
+        "walk": "Magsimula sa harap upang makita ang hanay ng mga kolum at pediment. Gumamit ng tawiran patungo sa Museo Ilocos Norte."
+      }
+    }
+  },
+  "juan-luna-shrine": {
+    "query": "Museo nina Juan at Antonio Luna Badoc Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The NHCP records Bahay ni Luna as a national shrine and provides museum information. The exhibits tell the separate stories of Juan and Antonio Luna.",
+        "walk": "View the house exterior before going through the introductory galleries. In rooms where photography is allowed, capture an exhibit and its label together."
+      },
+      "zh": {
+        "about": "菲律宾国家历史委员会将 Bahay ni Luna 登记为国家纪念地，并提供馆方信息。展陈分别介绍 Juan 和 Antonio Luna 的经历。",
+        "walk": "先看房屋外观，再从生平展区开始参观。在允许拍照的房间内，可将展品和展签一同拍入。"
+      },
+      "fil": {
+        "about": "Nakatala sa NHCP ang Bahay ni Luna bilang pambansang dambana at may impormasyon ito para sa bisita. Magkahiwalay na inilalahad ang buhay nina Juan at Antonio.",
+        "walk": "Tingnan muna ang labas bago basahin ang mga panimulang eksibit. Kung puwede ang litrato, isama sa kuha ang bagay at ang etiketa."
+      }
+    }
+  },
+  "kaangrian-falls": {
+    "query": "Kaangrian Falls Burgos Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Burgos visitor charges are listed by the provincial tourism office. The limestone steps and shallow pools distinguish this cascade from Tanap Avis.",
+        "walk": "Ask staff at the approach which trail is in use. Frame the cascade across several terraces from the dry side of the channel and avoid the wet limestone."
+      },
+      "zh": {
+        "about": "省旅游部门公布了 Burgos 这处景点的访客收费。层叠石灰岩和浅潭是它区别于 Tanap Avis 的观察重点。",
+        "walk": "在步道入口问清当天走哪条路。从水道干燥一侧拍多层跌水，避开湿滑石灰岩。"
+      },
+      "fil": {
+        "about": "Nasa talaan ng lalawigan ang bayad sa pasyalan sa Burgos. Kakaiba rito ang mga baitang na batong-apog at mabababaw na lunas.",
+        "walk": "Itanong sa pasukan kung aling landas ang ginagamit. Kunan ang sunod-sunod na baitang mula sa tuyong gilid at umiwas sa madulas na bato."
+      }
+    }
+  },
+  "kabigan-falls": {
+    "query": "Kabigan Falls Barangay Balaoi Pagudpud Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Provincial tourism lists the Kabigan trail in Pagudpud. Ask at the trail entry about guides, access and stream conditions.",
+        "walk": "Start at the locally marked Balaoi trail entry. Pause where the forest opens toward the basin and shoot from a dry resting spot clear of the walking line."
+      },
+      "zh": {
+        "about": "省旅游部门列有 Pagudpud 的 Kabigan 步道。到入口后可问向导、开放安排及溪流水况。",
+        "walk": "从 Balaoi 本地标出的入口出发，到林间视线打开、可见水潭的位置时，在干燥且不妨碍通行的地方取景。"
+      },
+      "fil": {
+        "about": "Nakalista sa turismo ng lalawigan ang landas ng Kabigan sa Pagudpud. Itanong sa pasukan ang gabay at kondisyon ng mga sapa.",
+        "walk": "Magsimula sa minarkahang pasukan sa Balaoi. Kapag bumukas ang tanawin patungo sa lunas, kumuha mula sa tuyong lugar na hindi sagabal sa daan."
+      }
+    },
+    "source": "https://www.ilocosnorte.ph/tour/fees"
+  },
+  "kapurpurawan": {
+    "query": "Kapurpurawan Rock Formation Burgos Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Provincial tourism publishes visitor information for Kapurpurawan in Burgos. Staff and barriers at the coast mark where people may walk around the pale rock.",
+        "walk": "Follow the designated path from the Burgos access. Turn the camera sideways along the coast to show the layered rock profile and leave the protected formation untouched."
+      },
+      "zh": {
+        "about": "省旅游部门公布 Burgos 白岩景点的访客资料。到岸边后以工作人员和围栏为准，确认岩层周围可走的范围。",
+        "walk": "从 Burgos 入口沿指定步道走。沿海岸横向取景，能看清白岩的层次与轮廓，请在允许区域内观看。"
+      },
+      "fil": {
+        "about": "Naglalathala ang turismo ng lalawigan ng impormasyon para sa Kapurpurawan sa Burgos. Sundin ang kawani at mga harang sa baybayin.",
+        "walk": "Sundan ang itinakdang landas mula sa pasukan sa Burgos. Kunan nang pahilis sa baybayin upang makita ang mga patong ng bato, at huwag hawakan ang pormasyon."
+      }
+    }
+  },
+  "laoag-cathedral": {
+    "query": "Saint William the Hermit Cathedral Laoag City Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The Diocese of Laoag has its seat at St William’s Cathedral. The separate bell tower and the active cathedral are visited as one city-centre stop.",
+        "walk": "Start at the cathedral frontage, then use pedestrian crossings to reach the bell tower. Frame the vertical tower from the pavement without stepping into traffic."
+      },
+      "zh": {
+        "about": "Laoag 教区以圣威廉主教座堂为主教座堂。独立钟楼与仍在使用的教堂可安排同一站参观。",
+        "walk": "先看主教座堂正面，再沿过街通道到钟楼。从人行道竖幅拍摄，勿为取景走进车道。"
+      },
+      "fil": {
+        "about": "Nasa Katedral ni San Guillermo ang luklukan ng Diyosesis ng Laoag. Isang hinto sa sentro ang katedral at hiwalay na kampanaryo.",
+        "walk": "Mula sa harap ng katedral, gamitin ang tawiran papunta sa kampanaryo. Kunan nang patayo mula sa bangketa, malayo sa trapiko."
+      }
+    }
+  },
+  "malacanang-of-the-north": {
+    "query": "Malacañang of the North Barangay Suba Paoay Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The Provincial Government of Ilocos Norte manages the former residence in Suba. The two-storey house now contains museum displays and looks out over Paoay Lake.",
+        "walk": "Start at the museum entrance, then look for the lake-facing rooms if staff permit. Include a doorway or balustrade in your lake photo to show the house’s orientation."
+      },
+      "zh": {
+        "about": "北伊罗戈省政府管理 Suba 的这座旧宅。两层楼如今设有博物馆展陈，面向 Paoay 湖。",
+        "walk": "先走博物馆入口，馆方允许时再看面湖房间。拍湖景时带上门框或栏杆，能看出住宅与湖面的关系。"
+      },
+      "fil": {
+        "about": "Pinamamahalaan ng lalawigan ang dating tirahan sa Suba. May mga eksibit sa dalawang palapag na gusali na nakatanaw sa Lawa ng Paoay.",
+        "walk": "Magsimula sa pasukan ng museo at tingnan ang mga silid na nakaharap sa lawa kung pinapayagan. Isama ang pintuan o balustre sa larawan ng lawa."
+      }
+    }
+  },
+  "museo-bacarra": {
+    "query": "Museo Bacarra Bacarra Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Bacarra municipality established its heritage museum in the former parish convent. The province publishes admission for the museum and heritage trail.",
+        "walk": "Look for the museum entrance in the St Andrew complex. In the galleries look at local tools and records, then step out to see the church as a separate visit."
+      },
+      "zh": {
+        "about": "Bacarra 市政府在旧堂区修道院设立历史博物馆，省旅游部门公布博物馆及历史游览线的入场资料。",
+        "walk": "在圣安德烈堂区建筑群内找博物馆入口。馆内先看本地器物与档案，再出馆参观教堂。"
+      },
+      "fil": {
+        "about": "Itinatag ng munisipyo ng Bacarra ang museo sa lumang kumbento. Naglalathala ang lalawigan ng impormasyon sa pagpasok sa museo at rutang pangpamana.",
+        "walk": "Hanapin ang pasukan ng museo sa kompleks ni San Andres. Tingnan muna ang mga kagamitan at tala, saka bumalik sa labas para sa hiwalay na pagbisita sa simbahan."
+      }
+    },
+    "source": "https://blauearth.wordpress.com/tag/leaning-tower-of-the-north/"
+  },
+  "museo-ilocos-norte": {
+    "query": "Museo Ilocos Norte General Luna corner Llanes Laoag City Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Contact the museum’s own visitor desk for access. The province restored the former tobacco monopoly building to house a collection on life in Ilocos Norte.",
+        "walk": "At General Luna and Llanes, start with the Tabacalera exterior. Inside compare woven textiles and baskets, reading their labels for the towns where the objects were made or used."
+      },
+      "zh": {
+        "about": "参观安排可向馆方访客服务台查询。省政府修复了旧烟草专卖大楼，用于陈列北伊罗戈生活史馆藏。",
+        "walk": "从 General Luna 与 Llanes 街口看旧 Tabacalera 外观。入内对比织物和篮具，留意展签所写的制作地或使用地。"
+      },
+      "fil": {
+        "about": "Sa tanggapan ng museo alamin ang pagpasok. Ibinalik ng lalawigan ang dating gusaling gamit sa monopolyo ng tabako bilang museo ng buhay sa Ilocos Norte.",
+        "walk": "Sa kanto ng General Luna at Llanes, tingnan ang labas ng Tabacalera. Sa loob, ihambing ang mga tela at basket at basahin kung saang bayan ito ginawa o ginamit."
+      }
+    },
+    "source": "https://museoilocosnorte.com/uncategorized/dedication-of-the-museo-ilocos-norte/"
+  },
+  "paoay-church": {
+    "query": "Paoay Church Paoay Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "St Augustine Parish is the active worship venue. The church forms part of the UNESCO Baroque Churches of the Philippines property.",
+        "walk": "Start opposite the façade in Paoay plaza. Walk along an open side of the grounds for a lower angle on the massive buttresses and compare them with the freestanding tower."
+      },
+      "zh": {
+        "about": "圣奥古斯丁堂仍是堂区礼拜场所，教堂属于联合国教科文组织列名的菲律宾巴洛克教堂群。",
+        "walk": "从 Paoay 广场正对立面开始。沿开放的院边走，从较低角度看大型扶壁，再与独立钟楼对照。"
+      },
+      "fil": {
+        "about": "Aktibong lugar ng pagsamba ang Parokya ni San Agustin. Bahagi ang simbahan ng Baroque Churches of the Philippines na nakatala sa UNESCO.",
+        "walk": "Magsimula sa liwasan sa tapat ng harapan. Lakaran ang bukas na gilid para makita mula sa mababang anggulo ang malalaking tukod at ihambing ang hiwalay na tore."
+      }
+    }
+  },
+  "paoay-lake": {
+    "query": "Paoay Lake View Deck Nagbacalan Paoay Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The Paoay Lake Protected Landscape Act provides for a Protected Area Management Board. The Nagbacalan view deck is a shore observation point for the freshwater lake.",
+        "walk": "Set your destination to the Nagbacalan view deck. Watch from the deck with binoculars and use the shoreline vegetation to frame the lake without approaching resting birds."
+      },
+      "zh": {
+        "about": "《Paoay 湖保护景观法》规定设保护区管理委员会。Nagbacalan 观景台是观察这片淡水湖的岸边位置。",
+        "walk": "导航前往 Nagbacalan 观景台，在台上用望远镜观察，也可把岸边植物作为前景拍湖面，别靠近休息的水鸟。"
+      },
+      "fil": {
+        "about": "Itinatadhana ng batas ang Protected Area Management Board para sa lawa. Ang tanawan sa Nagbacalan ay puntong mapagmamasdan ang lawang-tabang.",
+        "walk": "Itakda ang destinasyon sa tanawan sa Nagbacalan. Gumamit ng largabista at isama ang mga halaman sa pampang nang hindi nilalapitan ang mga ibon."
+      }
+    }
+  },
+  "paoay-sand-dunes": {
+    "query": "Paoay Sand Dunes Paoay Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Provincial tourism lists dune activities in Paoay. The operator you book should confirm the meeting point and explain its own vehicle and sandboarding arrangements.",
+        "walk": "Begin at your operator’s meeting point. Ask for a viewing strip away from tire tracks and use low side light to bring out dune ridges on a calm morning or late afternoon."
+      },
+      "zh": {
+        "about": "省旅游部门列有 Paoay 沙丘游玩项目。请向预订的经营者确认集合点及车辆、滑沙安排。",
+        "walk": "从经营者指定的地点集合，先问远离车辙的观景范围。风小时可用早晨或傍晚的侧光拍出沙脊。"
+      },
+      "fil": {
+        "about": "May tala ang turismo ng lalawigan para sa buhanginan ng Paoay. Sa napiling operator kumpirmahin ang tagpuan at tuntunin sa sasakyan at sandboarding.",
+        "walk": "Magsimula sa tagpuan ng operator. Magtanong ng tanawan na malayo sa gulong at gamitin ang pahilis na liwanag ng umaga o hapon upang makita ang gulod."
+      }
+    }
+  },
+  "patapat-viaduct": {
+    "query": "Patapat Viaduct Pagudpud Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "DPWH is involved in the national highway corridor. The viaduct is an active bridge along the cliff, so road rules govern where a visit can safely take place.",
+        "walk": "Look for an authorized stopping area from the vehicle. Only from a protected position, frame the curve, cliff and water together. If stopping is prohibited, continue driving."
+      },
+      "zh": {
+        "about": "菲律宾公共工程和公路部参与国道走廊工作。高架桥仍承担通行，现场能否停靠须遵守道路标识。",
+        "walk": "从车内留意允许停靠的位置。只有在受保护的位置才拍桥弯、山崖与海面同框；禁止停车路段请继续通行。"
+      },
+      "fil": {
+        "about": "Kabilang ang DPWH sa pangangasiwa sa koridor ng pambansang kalsada. Aktibong tulay ito sa tabi ng bangin kaya sundin ang tuntunin sa kalsada.",
+        "walk": "Mula sa sasakyan, hanapin ang pinapayagang hintuan. Kunan ang kurba, bangin at dagat mula sa ligtas na lugar. Kung bawal huminto, magpatuloy."
+      }
+    }
+  },
+  "ricarte-museum": {
+    "query": "General Artemio Ricarte National Museum Batac Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The province lists the General Artemio Ricarte National Museum in Batac. The outdoor memorial and the museum galleries commemorate the same figure but may have different access arrangements.",
+        "walk": "Start in the outdoor memorial area, then see whether the museum is admitting visitors. Photograph the memorial setting first and read the indoor timeline when open."
+      },
+      "zh": {
+        "about": "省旅游部门列有 Batac 的 Artemio Ricarte 国家博物馆。户外纪念地和馆内展廊纪念同一人物，开放方式可能不同。",
+        "walk": "先到户外纪念区，再看博物馆是否接待游客。可先拍纪念设施的环境，馆内开放时再沿时间线阅读。"
+      },
+      "fil": {
+        "about": "Nakalista sa lalawigan ang Pambansang Museo ni Heneral Artemio Ricarte sa Batac. Maaaring magkaiba ang tuntunin sa bantayog at sa galeriya.",
+        "walk": "Magsimula sa panlabas na bantayog bago alamin kung bukas ang museo. Kunan muna ang paligid ng bantayog at basahin ang talaan sa loob kung bukas."
+      }
+    }
+  },
+  "sarrat-birthplace": {
+    "query": "Ferdinand Marcos Birthplace Sarrat Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Provincial tourism provides admission details for the Sarrat Birthplace. The house is interpreted around the early life of Ferdinand Marcos Sr.",
+        "walk": "Start outside to compare the masonry lower floor and timber upper level, then read the entry timeline before viewing the rooms when open."
+      },
+      "zh": {
+        "about": "省旅游部门公布 Sarrat 出生地的参观资料。馆方以这座房屋为线索介绍费迪南德·马科斯早年经历。",
+        "walk": "从外面比较砌石底层与木构上层；若开放，在进各房间前先读入口处的生平时间线。"
+      },
+      "fil": {
+        "about": "Nagbibigay ang turismo ng lalawigan ng impormasyon sa pagpasok. Nakatuon ang bahay at eksibit sa kabataan ni Ferdinand Marcos Sr.",
+        "walk": "Sa labas, ihambing ang batong ibaba at kahoy na itaas. Kapag bukas, basahin ang panimulang talaan bago tingnan ang mga silid."
+      }
+    }
+  },
+  "sarrat-church": {
+    "query": "Santa Monica Parish Church Sarrat Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Santa Monica Parish is the active church. The NHCP records its 1779 church and tower and has reported restoration work at the complex.",
+        "walk": "Look at the long brick exterior first. From public ground, frame the tower with the nave and the convent beyond where visible. Observe restoration barriers."
+      },
+      "zh": {
+        "about": "圣莫尼卡堂仍是堂区礼拜场所。国家历史委员会记录教堂和钟楼建于 1779 年，并公布了建筑群的修复工作。",
+        "walk": "先看长条砖墙外观。从公共区域把钟楼、教堂中殿外墙和可见的修道院一并取景，避开修缮围挡。"
+      },
+      "fil": {
+        "about": "Aktibo ang Parokya ng Santa Monica. Nakatala sa NHCP ang simbahan at kampanaryo noong 1779 at ang pagsasaayos ng kompleks.",
+        "walk": "Unahin ang mahabang panlabas na ladrilyo. Mula sa pampublikong lugar, isama ang tore, simbahan at kumbento kung tanaw. Sundin ang mga harang."
+      }
+    }
+  },
+  "saud-beach": {
+    "query": "Saud Beach Park Barangay Saud Pagudpud Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Pagudpud identifies Saud as a separate beach and the province lists Saud Beach Park admission. Resorts on the same shore manage their own grounds and services.",
+        "walk": "Begin at the beach park or your confirmed shore access. Walk the firm dry sand and frame the palms against Bangui Bay. Watch for surf when returning."
+      },
+      "zh": {
+        "about": "Pagudpud 市政府将 Saud 单列为海滩，省旅游部门公布 Saud Beach Park 入场资料。沿岸度假村各自管理其场地和服务。",
+        "walk": "从海滩公园或已确认的入口出发，沿结实干燥的沙面走，把棕榈和 Bangui 湾一起拍入。折返时留意浪线。"
+      },
+      "fil": {
+        "about": "Hiwalay na dalampasigan ang Saud sa tala ng Pagudpud at may tala ng pasok sa Saud Beach Park. Sariling tuntunin ang sinusunod sa bawat resort.",
+        "walk": "Magsimula sa beach park o sa nakumpirmang daan. Lakaran ang tuyong buhangin at isama ang mga palma at Look ng Bangui sa kuha. Bantayan ang alon sa pagbalik."
+      }
+    },
+    "source": "https://www.ilocosnorte.ph/tour/fees"
+  },
+  "sitio-remedios": {
+    "query": "Sitio Remedios Heritage Village Barangay Victoria Currimao Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Sitio Remedios is a privately operated heritage village and lodging property. Its reconstructed Ilocos houses face shared paths and spaces on the Currimao coast.",
+        "walk": "Confirm a day visit with the property before arrival. On permitted paths, photograph the raised floors and wood details obliquely without looking into guest rooms."
+      },
+      "zh": {
+        "about": "Sitio Remedios 是私营民居村及住宿场地。重建的伊罗戈民居面向 Currimao 海岸旁的公共小径与共用空间。",
+        "walk": "出发前向经营方确认日间参观。在允许走的小径侧拍抬高的楼层和木构细节，避开客房内景。"
+      },
+      "fil": {
+        "about": "Pribadong pamanang baryo at tuluyan ang Sitio Remedios. Nakaharap ang mga muling itinayong bahay sa mga landas at pinagsasaluhang lugar sa baybayin ng Currimao.",
+        "walk": "Kumpirmahin muna ang pagbisita sa araw. Sa pinapayagang landas, kunan nang pahilis ang nakataas na sahig at mga detalyeng kahoy, malayo sa mga kuwarto."
+      }
+    },
+    "source": "https://www.pna.gov.ph/articles/1198813"
+  },
+  "tanap-avis-falls": {
+    "query": "Tanap Avis Falls Barangay Tanap Burgos Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "Provincial tourism publishes visitor information for Tanap Avis in Barangay Tanap, Burgos. Its channel flows through a succession of rock pools rather than a single drop.",
+        "walk": "Confirm the Tanap access before setting out. From the dry trail edge, frame successive pools along the direction of flow, skipping any wet rock crossings."
+      },
+      "zh": {
+        "about": "省旅游部门公布 Burgos 的 Tanap 村瀑布参观资料。河流沿岩槽形成一系列池潭与跌水。",
+        "walk": "出发前确认 Tanap 步道入口。在干燥的步道路缘沿水流方向拍层层水潭，避开湿岩涉水处。"
+      },
+      "fil": {
+        "about": "Naglalathala ang lalawigan ng impormasyon para sa Tanap Avis sa Barangay Tanap, Burgos. Sunod-sunod ang mga lunas na dinaraanan ng tubig.",
+        "walk": "Kumpirmahin ang pasukan sa Tanap. Mula sa tuyong gilid, kunan ang sunod-sunod na lunas ayon sa direksiyon ng agos at umiwas sa madulas na tawiran."
+      }
+    }
+  },
+  "uss-stingray": {
+    "query": "USS Stingray Memorial Sitio Bimmanaaw Barangay Caunayan Pagudpud Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The memorial identifies the wartime USS Stingray landing at Caunayan Bay in Pagudpud. Check access with the town tourism office. The monument and shoreline tell one wartime story.",
+        "walk": "Read the marker first, then look toward the bay from permitted land. Photograph the inscription for context and use a separate wide frame for the shore."
+      },
+      "zh": {
+        "about": "纪念地标示 USS Stingray 在战时于 Pagudpud 的 Caunayan 湾登陆的事件。可向镇旅游部门询问当前路线，纪念碑和海岸共同呈现这段历史。",
+        "walk": "先读纪念碑文字，再从可通行的陆地看向海湾。分别拍碑文与海岸全景，便于对照事件和地点。"
+      },
+      "fil": {
+        "about": "Ginugunita sa bantayog ang pagdaong ng USS Stingray sa Look ng Caunayan sa Pagudpud. Sa turismo ng bayan itanong ang daan patungo rito.",
+        "walk": "Basahin muna ang pananda, saka tumingin sa look mula sa pinapayagang lupa. Kunan nang hiwalay ang inskripsiyon at malawak na baybayin."
+      }
+    },
+    "source": "https://www.pna.gov.ph/articles/1177739"
+  },
+  "vintar-eco-park": {
+    "query": "Umok ni Siwawer Eco-Tourism Nature Park Barangay Parparuroc Vintar Ilocos Norte",
+    "byLanguage": {
+      "en": {
+        "about": "The municipality of Vintar operates the visitor park at Parparuroc. The Bislak River and dam provide the setting for the marked recreation areas.",
+        "walk": "Check in with staff for the day’s activity areas. From a designated spectator spot, use a wide frame to show the bikeline above the river rather than walking into its landing zone."
+      },
+      "zh": {
+        "about": "Vintar 市政府运营 Parparuroc 的游客公园。划定的活动区依托 Bislak 河和水坝的河谷环境。",
+        "walk": "到接待处确认当天开放区域。从指定观众位置用广角把空中自行车与下方河面拍在一起，不要进入降落区。"
+      },
+      "fil": {
+        "about": "Pinatatakbo ng munisipyo ng Vintar ang liwasan sa Parparuroc. Nasa paligid ng Ilog Bislak at dam ang mga itinakdang lugar ng libangan.",
+        "walk": "Magtanong sa kawani kung saan bukas ang mga gawain. Kunan nang malawak ang bikeline at ilog mula sa lugar ng manonood at umiwas sa babaan."
+      }
+    }
+  }
+}

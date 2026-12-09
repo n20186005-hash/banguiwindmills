@@ -61,10 +61,46 @@ import Footer from '../../components/Footer.astro';
     <NearbyFood t={t} />
     <Amenities t={t} />
     <NearbyAttractions t={t} />
+    <section class="mx-auto max-w-7xl px-5 pb-8" aria-labelledby="nearby-guides">
+      <h2 id="nearby-guides" class="mb-5 text-2xl font-bold text-navy">{currentLang === "zh" ? "周边游览" : currentLang === "fil" ? "Mga kalapit na pasyalan" : "Explore nearby"}</h2>
+      <ul class="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/cape-bojeador/`}>{currentLang === "zh" ? "Cape Bojeador 灯塔游览指南" : currentLang === "fil" ? "Gabay sa Cape Bojeador Lighthouse" : "Cape Bojeador Lighthouse visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/kapurpurawan/`}>{currentLang === "zh" ? "Kapurpurawan 岩层游览指南" : currentLang === "fil" ? "Gabay sa Kapurpurawan Rock Formation" : "Kapurpurawan Rock Formation visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/kabigan-falls/`}>{currentLang === "zh" ? "Kabigan 瀑布游览指南" : currentLang === "fil" ? "Gabay sa Kabigan Falls" : "Kabigan Falls visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/saud-beach/`}>{currentLang === "zh" ? "Saud 海滩游览指南" : currentLang === "fil" ? "Gabay sa Saud Beach" : "Saud Beach visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/kaangrian-falls/`}>{currentLang === "zh" ? "Kaangrian 瀑布游览指南" : currentLang === "fil" ? "Gabay sa Kaangrian Falls" : "Kaangrian Falls visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/tanap-avis-falls/`}>{currentLang === "zh" ? "Tanap Avis 瀑布游览指南" : currentLang === "fil" ? "Gabay sa Tanap Avis Falls" : "Tanap Avis Falls visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/blue-lagoon/`}>{currentLang === "zh" ? "Blue Lagoon 海滩指南" : currentLang === "fil" ? "Gabay sa Blue Lagoon" : "Blue Lagoon visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/burgos-wind-farm/`}>{currentLang === "zh" ? "Burgos 风场指南" : currentLang === "fil" ? "Gabay sa Burgos Wind Farm" : "Burgos Wind Farm visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/uss-stingray/`}>{currentLang === "zh" ? "USS Stingray 登陆纪念地指南" : currentLang === "fil" ? "Gabay sa pinagdaungan ng USS Stingray" : "USS Stingray landing site guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/bacarra-church/`}>{currentLang === "zh" ? "Bacarra 教堂指南" : currentLang === "fil" ? "Gabay sa Simbahan ng Bacarra" : "Bacarra Church visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/bantay-abot/`}>{currentLang === "zh" ? "Bantay Abot 洞岩指南" : currentLang === "fil" ? "Gabay sa Bantay Abot Cave" : "Bantay Abot Cave visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/patapat-viaduct/`}>{currentLang === "zh" ? "Patapat 高架桥指南" : currentLang === "fil" ? "Gabay sa Patapat Viaduct" : "Patapat Viaduct visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/dos-hermanos/`}>{currentLang === "zh" ? "Dos Hermanos 双岛指南" : currentLang === "fil" ? "Gabay sa Dos Hermanos Islands" : "Dos Hermanos Islands visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/anuplig-falls/`}>{currentLang === "zh" ? "Anuplig 瀑布指南" : currentLang === "fil" ? "Gabay sa Anuplig Falls" : "Anuplig Falls visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/darna-falls/`}>{currentLang === "zh" ? "Darna 瀑布指南" : currentLang === "fil" ? "Gabay sa Darna Falls" : "Darna Falls visitor guide"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/paoay-church/`}>{currentLang === "zh" ? "Paoay 镇的石砌教堂" : currentLang === "fil" ? "Simbahan ng Paoay" : "Paoay Church"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/malacanang-of-the-north/`}>{currentLang === "zh" ? "北方马拉卡南宫" : currentLang === "fil" ? "Malacañang of the North" : "Malacañang of the North"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/museo-ilocos-norte/`}>{currentLang === "zh" ? "北伊罗戈博物馆" : currentLang === "fil" ? "Museo Ilocos Norte" : "Museo Ilocos Norte"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/laoag-cathedral/`}>{currentLang === "zh" ? "Laoag 圣威廉主教座堂与钟楼" : currentLang === "fil" ? "Katedral at Kampanaryo ng Laoag" : "Laoag Cathedral and Bell Tower"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/sarrat-church/`}>{currentLang === "zh" ? "Sarrat 圣莫尼卡教堂" : currentLang === "fil" ? "Simbahan ng Santa Monica sa Sarrat" : "Santa Monica Parish Church, Sarrat"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/paoay-sand-dunes/`}>{currentLang === "zh" ? "Paoay 沙丘" : currentLang === "fil" ? "Mga Buhanginan ng Paoay" : "Paoay Sand Dunes"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/paoay-lake/`}>{currentLang === "zh" ? "Paoay 湖" : currentLang === "fil" ? "Lawa ng Paoay" : "Paoay Lake"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/museo-bacarra/`}>{currentLang === "zh" ? "Bacarra 博物馆" : currentLang === "fil" ? "Museo Bacarra" : "Museo Bacarra"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/vintar-eco-park/`}>{currentLang === "zh" ? "Umok ni Siwawer 生态公园" : currentLang === "fil" ? "Umok ni Siwawer Eco-Park" : "Umok ni Siwawer Eco-Park"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/sarrat-birthplace/`}>{currentLang === "zh" ? "Sarrat 出生地博物馆" : currentLang === "fil" ? "Museo ng Lugar na Sinilangan sa Sarrat" : "Sarrat Birthplace Museum"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/ilocos-norte-capitol/`}>{currentLang === "zh" ? "北伊罗戈省政府大楼" : currentLang === "fil" ? "Kapitolyo ng Ilocos Norte" : "Ilocos Norte Provincial Capitol"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/sitio-remedios/`}>{currentLang === "zh" ? "Sitio Remedios 民居村" : currentLang === "fil" ? "Sitio Remedios Heritage Village" : "Sitio Remedios Heritage Village"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/badoc-basilica/`}>{currentLang === "zh" ? "Badoc 圣若翰洗者圣殿" : currentLang === "fil" ? "Basilika ni San Juan Bautista sa Badoc" : "Saint John the Baptist Basilica, Badoc"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/juan-luna-shrine/`}>{currentLang === "zh" ? "Juan Luna 故居博物馆" : currentLang === "fil" ? "Dambana at Museo ni Juan Luna" : "Juan Luna Shrine and Museum"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/badoc-milagrosa-chapel/`}>{currentLang === "zh" ? "Badoc 海边 La Virgen Milagrosa 小堂" : currentLang === "fil" ? "Kapilya ng La Virgen Milagrosa sa Baybayin" : "La Virgen Milagrosa Coastal Chapel"}</a></li>
+        <li><a class="text-ocean underline" href={`/${currentLang}/nearby/ricarte-museum/`}>{currentLang === "zh" ? "Artemio Ricarte 纪念地与博物馆" : currentLang === "fil" ? "Dambana at Museo ni Heneral Artemio Ricarte" : "General Artemio Ricarte Shrine and Museum"}</a></li>
+      </ul>
+    </section>
     <SeasonalStrategy t={t} />
     <Itineraries t={t} />
     <Responsibility t={t} />
-    <Gallery t={t} />
+    <Gallery t={t} lang={currentLang} />
     <FAQ t={t} />
     <Sources t={t} />
     <MapSection t={t} />

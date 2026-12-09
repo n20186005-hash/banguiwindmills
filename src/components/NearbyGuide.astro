@@ -1,0 +1,27 @@
+---
+type Language = "en" | "zh" | "fil";
+
+interface Props {
+  lang: Language;
+  name: string;
+  detail: {
+    byLanguage: Record<Language, { about: string; walk: string }>;
+    source?: string;
+  };
+}
+
+const { lang, name, detail } = Astro.props;
+const text = detail.byLanguage[lang];
+const labels = {
+  en: { about: `About ${name}`, source: "Source and visitor information" },
+  zh: { about: `关于 ${name}`, source: "资料与参观信息" },
+  fil: { about: `Tungkol sa ${name}`, source: "Sanggunian at impormasyon sa pagbisita" },
+}[lang];
+---
+<section class="mt-10 rounded-lg bg-slate-50 p-5 sm:p-6" aria-labelledby="about-attraction">
+  <h2 id="about-attraction" class="text-2xl font-bold">{labels.about}</h2>
+  <p class="mt-3">{text.about}</p>
+  {detail.source && (
+    <a class="mt-3 inline-block text-ocean underline" href={detail.source}>{labels.source}</a>
+  )}
+</section>

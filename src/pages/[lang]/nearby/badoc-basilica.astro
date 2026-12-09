@@ -1,0 +1,147 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Saint John the Baptist Basilica, Badoc",
+    "desc": "The town-centre basilica of Badoc houses the venerated image of La Virgen Milagrosa de Badoc. It is a working parish, and the national historical register identifies the church separately from the coastal chapel.",
+    "intro": "The town-centre basilica of Badoc houses the venerated image of La Virgen Milagrosa de Badoc. It is a working parish, and the national historical register identifies the church separately from the coastal chapel.",
+    "plan": "Visit information",
+    "body": "Ask for San Juan Bautista in Badoc town proper. The coastal La Virgen Milagrosa Chapel requires a separate road trip.",
+    "map": "Map and visitor reviews",
+    "nearby": "Continue to a nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Saint John the Baptist Basilica, Badoc",
+    "credit": "Photo: Lenareh",
+    "source": "Official sources",
+    "qs": [
+      [
+        "How do I distinguish the basilica from the coastal chapel?",
+        "Ask for San Juan Bautista in Badoc town proper. The coastal La Virgen Milagrosa Chapel requires a separate road trip."
+      ],
+      [
+        "What should I see before going inside?",
+        "Look at the brick and stone exterior first. If the church is open and quiet, follow the parish’s directions for visitors."
+      ],
+      [
+        "Can we visit during Mass?",
+        "Ask about Mass and visitor access before taking interior photographs or joining a group visit."
+      ],
+      [
+        "Where is the Marian image kept?",
+        "The Marian image is enshrined in the basilica. Ask parish staff where visitors may stand during a service."
+      ],
+      [
+        "What etiquette applies at the entrance?",
+        "Dress respectfully and keep the main doorway clear while people are leaving the church."
+      ],
+      [
+        "Can I continue to the Luna museum?",
+        "Continue to the Luna museum in Badoc to learn about the brothers. Ask for its entrance independently of the basilica."
+      ]
+    ],
+    "seoTitle": "Saint John the Baptist Basilica, Badoc · Badoc | Visitor guide"
+  },
+  "zh": {
+    "title": "Badoc 圣若翰洗者圣殿",
+    "desc": "Badoc 镇中心的圣殿供奉当地敬礼的 La Virgen Milagrosa 圣像。这里仍是礼拜场所，国家历史登记亦将这座教堂单独列出。",
+    "intro": "Badoc 镇中心的圣殿供奉当地敬礼的 La Virgen Milagrosa 圣像。这里仍是礼拜场所，国家历史登记亦将这座教堂单独列出。",
+    "plan": "参观信息",
+    "body": "导航选 Badoc 镇中心的圣若翰洗者圣殿。前往海边的 La Virgen Milagrosa 小堂需另走一段路。",
+    "map": "地图与游客评价",
+    "nearby": "继续前往附近景点",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "Badoc 圣若翰洗者圣殿",
+    "credit": "摄影：Lenareh",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎样区分圣殿和海边小堂？",
+        "导航选 Badoc 镇中心的圣若翰洗者圣殿。前往海边的 La Virgen Milagrosa 小堂需另走一段路。"
+      ],
+      [
+        "进堂前可以先看什么？",
+        "先观察砖石外观。若教堂开放且没有礼拜活动，请按堂区指引入内参观。"
+      ],
+      [
+        "弥撒期间可以参观吗？",
+        "拍摄室内或组织团体到访前，先问清弥撒时间和参观安排。"
+      ],
+      [
+        "圣母像供奉在哪里？",
+        "圣像供奉于圣殿内。礼拜期间请向工作人员询问游客可停留的位置。"
+      ],
+      [
+        "教堂门口有什么礼仪要求？",
+        "衣着尽量得体，礼拜者离场时让出主要通道。"
+      ],
+      [
+        "可以接着去 Luna 博物馆吗？",
+        "可接着到 Badoc 的 Luna 博物馆了解两兄弟。请另外查找博物馆入口。"
+      ]
+    ],
+    "seoTitle": "Badoc 圣若翰洗者圣殿 · Badoc | 游览指南"
+  },
+  "fil": {
+    "title": "Basilika ni San Juan Bautista sa Badoc",
+    "desc": "Nasa basilika sa sentro ng Badoc ang imahen ng La Virgen Milagrosa de Badoc. Aktibong parokya ito at hiwalay ang pagkakatala ng simbahan sa kapilya sa baybayin.",
+    "intro": "Nasa basilika sa sentro ng Badoc ang imahen ng La Virgen Milagrosa de Badoc. Aktibong parokya ito at hiwalay ang pagkakatala ng simbahan sa kapilya sa baybayin.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Hanapin ang San Juan Bautista sa sentro ng Badoc. Hiwalay na biyahe sa kalsada ang kapilya ng La Virgen Milagrosa sa baybayin.",
+    "map": "Mapa at mga review",
+    "nearby": "Tumuloy sa kalapit na pasyalan",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Basilika ni San Juan Bautista sa Badoc",
+    "credit": "Larawan: Lenareh",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Paano naiiba ang basilika sa kapilya sa baybayin?",
+        "Hanapin ang San Juan Bautista sa sentro ng Badoc. Hiwalay na biyahe sa kalsada ang kapilya ng La Virgen Milagrosa sa baybayin."
+      ],
+      [
+        "Ano ang titingnan bago pumasok?",
+        "Tingnan muna ang labas na yari sa ladrilyo at bato. Kung bukas at tahimik, sundin ang tagubilin ng parokya para sa bisita."
+      ],
+      [
+        "Maaari bang bumisita habang may misa?",
+        "Itanong ang oras ng misa at pagpasok bago kumuha ng larawan sa loob o bumisita bilang grupo."
+      ],
+      [
+        "Saan nakaluklok ang imahen ng Birhen?",
+        "Nasa basilika ang imahen ng Birhen. Itanong sa kawani ng parokya kung saan maaaring tumayo ang mga bisita habang may misa."
+      ],
+      [
+        "Ano ang dapat igalang sa pasukan?",
+        "Magsuot nang angkop at huwag harangan ang pangunahing pintuan habang lumalabas ang mga tao."
+      ],
+      [
+        "Maaari bang tumuloy sa museo ng mga Luna?",
+        "Tumuloy sa museo ng magkapatid na Luna sa Badoc. Hanapin ang sarili nitong pasukan na hiwalay sa basilika."
+      ]
+    ],
+    "seoTitle": "Basilika ni San Juan Bautista sa Badoc · Badoc | Gabay sa pagbisita"
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/badoc-basilica/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["badoc-basilica"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Saint John the Baptist Basilica, Badoc",description:c.desc,url:base+path(lang),image:base+'/nearby/badoc-basilica.jpg',address:{'@type':'PostalAddress',addressLocality:"Badoc",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.seoTitle}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="badoc-basilica" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/badoc-basilica.jpg" alt={c.photo} width="1024" height="682" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/lenareh/5770903219">{c.credit}</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["badoc-basilica"]} />
+<NearbyVisit slug="badoc-basilica" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["badoc-basilica"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/juan-luna-shrine/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="badoc-basilica" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://philhistoricsites.nhcp.gov.ph/registry_database/simbahan-ng-badoc/">{c.title}</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["badoc-basilica"].approach[lang]}/></body></html>

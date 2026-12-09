@@ -1,0 +1,144 @@
+---
+import visitInfo from "../../../i18n/nearby-visit-info.json";
+import NearbyVisit from "../../../components/NearbyVisit.astro";
+import NearbyGuide from "../../../components/NearbyGuide.astro";
+import guideDetails from "../../../i18n/nearby-guide-details.json";
+import en from '../../../i18n/en.json'; import zh from '../../../i18n/zh.json'; import fil from '../../../i18n/fil.json';
+import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import '../../../global.css';
+export function getStaticPaths(){return ['en','zh','fil'].map(lang=>({params:{lang}}));}
+const lang=Astro.params.lang as 'en'|'zh'|'fil'; const t={en,zh,fil}[lang];
+const c = ({
+  "en": {
+    "title": "Malacañang of the North",
+    "desc": "Ask your driver for the museum in Barangay Suba, Paoay, rather than using the lake itself as the destination. Confirm the return pickup when you arrive.",
+    "intro": "This former Marcos family residence is now a museum overlooking Paoay Lake in Barangay Suba. The Ilocos Norte provincial government took over management of the house in 2010.",
+    "plan": "Visit information",
+    "body": "Ask your driver for the museum in Barangay Suba, Paoay, rather than using the lake itself as the destination. Confirm the return pickup when you arrive.",
+    "map": "Map and visitor reviews",
+    "nearby": "Nearby stop",
+    "back": "Return to Bangui Windmills",
+    "faq": "Before visiting",
+    "photo": "Malacañang of the North",
+    "credit": "Photo by David Stanley",
+    "source": "Official sources",
+    "qs": [
+      [
+        "How do I get there?",
+        "Ask your driver for the museum in Barangay Suba, Paoay, rather than using the lake itself as the destination. Confirm the return pickup when you arrive."
+      ],
+      [
+        "What should I see first?",
+        "Look first at how the two-storey house faces the lake. Inside, read the room labels as well as the displays about the former presidency."
+      ],
+      [
+        "What should I check before arriving?",
+        "Check the provincial tourism fee listing shortly before departure. The listed admission groups the museum with the Chinese Garden, so ask what your ticket covers."
+      ],
+      [
+        "What is distinctive about this stop?",
+        "Ask staff which rooms and levels you can reach before buying a ticket if anyone in your group needs a step-free route."
+      ],
+      [
+        "What should I ask or watch for on site?",
+        "Check the house rules for photography, especially inside exhibition rooms. Leave room for people moving through the doorways."
+      ],
+      [
+        "What else can I visit nearby?",
+        "Paoay Church is in the town centre. Allow travel time between the plaza and the museum on the lakeshore."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "北方马拉卡南宫",
+    "desc": "请司机送到 Paoay 的 Suba 村博物馆。用博物馆名称导航，到达时约好回程上车点。",
+    "intro": "这座位于 Suba 村的前马科斯家族住宅如今是博物馆，面向 Paoay 湖。北伊罗戈省政府于 2010 年接管这座建筑。",
+    "plan": "参观信息",
+    "body": "请司机送到 Paoay 的 Suba 村博物馆。用博物馆名称导航，到达时约好回程上车点。",
+    "map": "地图和游客评价",
+    "nearby": "附近下一站",
+    "back": "返回 Bangui 风车指南",
+    "faq": "出发前常见问题",
+    "photo": "北方马拉卡南宫",
+    "credit": "摄影：David Stanley",
+    "source": "官方资料",
+    "qs": [
+      [
+        "怎么到达？",
+        "请司机送到 Paoay 的 Suba 村博物馆。用博物馆名称导航，到达时约好回程上车点。"
+      ],
+      [
+        "从哪里开始参观？",
+        "先看两层住宅如何朝向湖面。入内后，除了参观总统任期相关展陈，也可留意各房间的用途说明。"
+      ],
+      [
+        "出发前要确认什么？",
+        "出发前查省旅游部门的收费表。省方将博物馆和中式园林一并列出，购票时可询问包含哪些区域。"
+      ],
+      [
+        "这站有什么特色？",
+        "同行者需要无台阶通行时，购票前先向工作人员问清哪些房间和楼层可以到达。"
+      ],
+      [
+        "到场后需要留意什么？",
+        "查看馆内拍照规定，特别是展厅内的要求，并给进出房门的游客留路。"
+      ],
+      [
+        "附近可以接着去哪一站？",
+        "Paoay 教堂在镇中心，镇广场与湖边博物馆之间要留出车程。"
+      ]
+    ]
+  },
+  "fil": {
+    "title": "Malacañang of the North",
+    "desc": "Sabihin sa drayber na ang museo sa Barangay Suba, Paoay ang pupuntahan. Pagdating, ayusin ang lugar ng sunduan.",
+    "intro": "Museo na ngayon ang dating tirahan ng pamilyang Marcos sa Barangay Suba, na nakaharap sa Lawa ng Paoay. Pinamahalaan ito ng pamahalaang panlalawigan mula 2010.",
+    "plan": "Impormasyon sa pagbisita",
+    "body": "Sabihin sa drayber na ang museo sa Barangay Suba, Paoay ang pupuntahan. Pagdating, ayusin ang lugar ng sunduan.",
+    "map": "Mapa at mga review",
+    "nearby": "Kalapit na hinto",
+    "back": "Bumalik sa Bangui Windmills",
+    "faq": "Bago bumiyahe",
+    "photo": "Malacañang of the North",
+    "credit": "Larawan ni David Stanley",
+    "source": "Opisyal na sanggunian",
+    "qs": [
+      [
+        "Paano makarating?",
+        "Sabihin sa drayber na ang museo sa Barangay Suba, Paoay ang pupuntahan. Pagdating, ayusin ang lugar ng sunduan."
+      ],
+      [
+        "Ano ang unang titingnan?",
+        "Tingnan muna kung paano nakaharap sa lawa ang dalawang palapag na bahay. Sa loob, basahin ang mga paliwanag tungkol sa mga silid at mga eksibit hinggil sa dating pangulo."
+      ],
+      [
+        "Ano ang titingnan bago umalis?",
+        "Tingnan ang tala ng bayad ng turismo ng lalawigan bago umalis. Magkasamang nakalista ang museo at Chinese Garden, kaya itanong kung ano ang sakop ng tiket."
+      ],
+      [
+        "Ano ang natatangi sa lugar?",
+        "Kung may kasamang nangangailangan ng daang walang hagdan, itanong sa kawani kung aling silid at palapag ang maaaring marating bago bumili ng tiket."
+      ],
+      [
+        "Ano ang dapat itanong o bantayan?",
+        "Tingnan ang tuntunin sa pagkuha ng larawan sa loob, lalo na sa mga silid ng eksibit. Huwag harangan ang mga pintuan."
+      ],
+      [
+        "Saan pa maaaring pumunta?",
+        "Nasa sentro ng bayan ang Simbahan ng Paoay. Maglaan ng oras sa biyahe mula sa liwasan hanggang sa museong nasa tabi ng lawa."
+      ]
+    ]
+  }
+})[lang];
+const base='https://banguiwindmills.com'; const path=(l:string)=>`/${l}/nearby/malacanang-of-the-north/`;
+const nearbyMapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["malacanang-of-the-north"].query);
+const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:"Malacañang of the North",description:c.desc,url:base+path(lang),image:base+'/nearby/malacanang-of-the-north.jpg',address:{'@type':'PostalAddress',addressLocality:"Paoay",addressRegion:'Ilocos Norte',addressCountry:'PH'}};
+---
+<!doctype html><html lang={lang==='fil'?'tl':lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{c.title}</title><meta name="description" content={c.desc}/><link rel="canonical" href={base+path(lang)}/>{['en','zh','fil'].map(l=><link rel="alternate" hreflang={l==='fil'?'tl':l} href={base+path(l)}/>)}<link rel="alternate" hreflang="x-default" href={base+path('fil')}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head><body class="bg-white text-navy"><Header t={t} lang={lang} mapHref={nearbyMapHref}/><main class="mx-auto max-w-4xl px-5 pt-28 pb-20"><h1 class="text-4xl font-bold">{c.title}</h1>
+<NearbyVisit slug="malacanang-of-the-north" lang={lang} part="hero" />
+<p class="mt-6 text-lg">{c.intro}</p><figure class="mt-8"><img src="/nearby/malacanang-of-the-north.jpg" alt={c.photo} width="1024" height="768" class="max-h-[650px] w-full object-contain"/><figcaption class="mt-2 text-sm"><a href="https://www.flickr.com/photos/davidstanleytravel/48014915377">{c.credit}</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+<NearbyGuide lang={lang} name={schema.name} detail={guideDetails["malacanang-of-the-north"]} />
+<NearbyVisit slug="malacanang-of-the-north" lang={lang} part="details" transportHeading={c.plan} transportBody={c.body} />
+
+<p class="mt-4"><a class="text-ocean underline" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guideDetails["malacanang-of-the-north"].query)}>{c.map}</a></p><h2 class="mt-10 text-2xl font-bold">{c.faq}</h2>{c.qs.map(([q,a])=><section class="mt-5"><h3 class="font-semibold">{q}</h3><p class="mt-2">{a}</p></section>)}<p class="mt-10"><a class="text-ocean underline" href={`/${lang}/nearby/paoay-church/`}>{c.nearby}</a></p><p class="mt-4"><a class="text-ocean underline" href={`/${lang}/`}>{c.back}</a></p>
+<NearbyVisit slug="malacanang-of-the-north" lang={lang} part="end" />
+<h2 class="mt-8 text-xl font-bold">{c.source}</h2><a class="underline" href="https://www.pna.gov.ph/articles/1174724">{c.title}</a> · <a class="underline" href="https://www.ilocosnorte.ph/tour/fees">Ilocos Norte Tourism</a></main><Footer t={t} lang={lang} mapHref={nearbyMapHref} visitAddress={visitInfo["malacanang-of-the-north"].approach[lang]}/></body></html>
