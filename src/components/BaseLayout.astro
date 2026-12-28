@@ -132,23 +132,13 @@ const structuredData = {
     <meta name="theme-color" content="#0f2942" />
 
     <!-- Performance: 提前建立第三方连接、预载首屏主图（LCP） -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} />}
-
-    <!-- GA4 -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
-    </script>
 
     <!-- JSON-LD Structured Data: TouristAttraction -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
 
-  <body class="min-h-screen bg-white text-navy antialiased">
+  <body class="min-h-screen bg-white text-navy antialiased" data-analytics-page>
     <slot />
 
     <!-- Scroll reveal inline script -->

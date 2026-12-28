@@ -27,6 +27,7 @@ const text = place.text[lang];
 const approach = place.approach[lang];
 const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(guide.query);
 const feeGuide = "https://www.ilocosnorte.ph/tour/fees";
+const saudHotelHref = "https://www.trip.com/hotels/pagudpud-hotel-detail-6055958/palm-grove-saud-holiday-complex-hotel/?Allianceid=7974128&SID=300882170&trip_sub1=banguiwindmills&trip_sub3=D22802355";
 
 const translate = (en: string, zh: string, fil: string) => ({ en, zh, fil })[lang];
 const labels = {
@@ -210,6 +211,28 @@ const routeSteps = [arrival, lead, rules.exit];
     <section aria-labelledby="visit-lodging">
       <h2 id="visit-lodging" class="text-2xl font-bold">{labels.lodging}</h2>
       <p class="mt-3">{stayByCity[place.city]}</p>
+      {slug === "saud-beach" && (
+        <div class="mt-4 rounded-lg bg-slate-50 p-4 sm:p-5">
+          <p class="font-semibold">Palm Grove Saud Holiday Complex</p>
+          <p class="mt-2">{translate(
+            "A hotel option in Saud, Pagudpud. Check your dates and the hotel’s booking terms on Trip.com.",
+            "这家酒店位于 Pagudpud 的 Saud。请到 Trip.com 按入住日期查看房况与预订条款。",
+            "Isang opsiyon sa Saud, Pagudpud. Tingnan sa Trip.com ang mga petsa at tuntunin sa pagpapareserba."
+          )}</p>
+          <a
+            href={saudHotelHref}
+            data-saud-hotel-cta
+            rel="sponsored noopener noreferrer"
+            aria-describedby="saud-hotel-disclosure"
+            class="mt-4 inline-flex min-h-[64px] w-full items-center justify-center rounded-lg bg-[#0b2545] px-5 py-3 text-center text-[18px] font-bold text-white hover:bg-[#153958] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b2545] sm:w-auto sm:min-w-[280px]"
+          >{translate("Check dates on Trip.com", "在 Trip.com 查看住宿日期", "Tingnan ang mga petsa sa Trip.com")}</a>
+          <p id="saud-hotel-disclosure" class="mt-2 text-sm text-slate-700">{translate(
+            "Affiliate link. We may earn a commission if you book through this link.",
+            "这是联盟推广链接。通过此链接预订时，本站可能获得佣金。",
+            "Affiliate link ito. Maaari kaming makatanggap ng komisyon kapag nagpareserba ka sa link na ito."
+          )}</p>
+        </div>
+      )}
     </section>
   </div>
 )}
@@ -240,3 +263,63 @@ const routeSteps = [arrival, lead, rules.exit];
     </section>
   </div>
 )}
+
+<script>
+  const lodgingLink = document.querySelector<HTMLAnchorElement>('[data-saud-hotel-cta]');
+  const lodgingHeading = document.getElementById('visit-lodging');
+  const header = document.getElementById('header');
+
+  if (lodgingLink && lodgingHeading && header) {
+    lodgingLink.addEventListener('focus', () => {
+      if (!lodgingLink.matches(':focus-visible')) return;
+
+      const pending = new AbortController();
+      const { signal } = pending;
+      const hasScrollEnd = 'onscrollend' in document;
+      let scrolled = false;
+      let quietTimer = 0;
+      const deadline = window.setTimeout(cancel, 1600);
+
+      function cancel() {
+        pending.abort();
+        window.clearTimeout(quietTimer);
+        window.clearTimeout(deadline);
+      }
+
+      const alignAfterScroll = () => {
+        if (signal.aborted || !scrolled) return;
+        cancel();
+        if (document.activeElement !== lodgingLink || !lodgingLink.matches(':focus-visible')) return;
+
+        const headerBox = header.getBoundingClientRect();
+        // Scrolling upward reveals the translated header. Reserve its rendered height.
+        const safeTop = Math.max(0, headerBox.bottom, headerBox.height) + 8;
+        const headingTop = lodgingHeading.getBoundingClientRect().top;
+        const link = lodgingLink.getBoundingClientRect();
+        const top = link.bottom - headingTop <= window.innerHeight - safeTop - 8
+          ? headingTop
+          : link.top;
+
+        if (top < safeTop) {
+          window.scrollBy({ top: top - safeTop, behavior: 'instant' });
+        }
+      };
+
+      document.addEventListener('scroll', () => {
+        scrolled = true;
+        if (!hasScrollEnd) {
+          // Only use a quiet period after an actual scroll on older browsers.
+          window.clearTimeout(quietTimer);
+          quietTimer = window.setTimeout(alignAfterScroll, 120);
+        }
+      }, { passive: true, signal });
+      if (hasScrollEnd) {
+        document.addEventListener('scrollend', alignAfterScroll, { signal });
+      }
+      lodgingLink.addEventListener('blur', cancel, { signal });
+      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide']) {
+        window.addEventListener(event, cancel, { capture: true, passive: true, signal });
+      }
+    });
+  }
+</script>

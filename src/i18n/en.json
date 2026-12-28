@@ -55,7 +55,7 @@
     "reviewsSuffix": "reviews",
     "ctaMaps": "Open in Google Maps",
     "ctaExplore": "Explore",
-    "independentNote": "Free to visit — the public viewing area has no entrance fee. This is an independent, non-profit visitor guide.",
+    "independentNote": "Free to visit — the public viewing area has no entrance fee. This is an independent visitor guide.",
     "facts": [
       { "k": "Type", "v": "Wind Farm / Scenic Viewpoint" },
       { "k": "Location", "v": "Ilocos Norte, Philippines" },
@@ -401,10 +401,10 @@
   },
   "footer": {
     "siteName": "Bangui Windmills",
-    "tagline": "Independent non-profit visitor information",
-    "rights": "An independent non-profit visitor information project. Not affiliated with any government agency or official organisation. Contains no commercial recommendations.",
+    "tagline": "Independent visitor information",
+    "rights": "An independent visitor information project. Some lodging pages contain clearly marked affiliate links.",
     "missionTitle": "About this site",
-    "missionText": "This is an independent, non-profit visitor information project with no affiliation to any government body, wind farm operator, or tourism organisation. Attraction information is cross-checked against public sources from Ilocos Norte tourism offices and the Department of Tourism (DOT). It contains no commercial recommendations, paid rankings or promotions.",
+    "missionText": "This is an independent visitor information project with no affiliation to any government body, wind farm operator, or tourism organisation. Attraction information is cross-checked against public sources from Ilocos Norte tourism offices and the Department of Tourism (DOT). We may earn a commission on bookings made through clearly marked affiliate links.",
     "exploreTitle": "Explore",
     "resourcesTitle": "Public resources",
     "resources": [
@@ -443,7 +443,7 @@
   "amenities": {
     "eyebrow": "Visitor Services",
     "title": "Facilities & Nearby Services",
-    "subtitle": "As a non-profit guide, we list the types of services around the site — not specific businesses — so you can plan independently and neutrally.",
+    "subtitle": "This section lists types of services around the site so you can plan your visit independently.",
     "categories": [
       { "icon": "restroom", "title": "Public Restrooms", "body": "Basic public toilets are available near the central viewing area and along the municipal baywalk. Facilities are simple; bring your own tissue and hand sanitizer." },
       { "icon": "dining", "title": "Food & Drinks", "body": "Local snacks and drinks are sold by roadside stalls near the main cluster of turbines — including the well-known Ilocos empanada. See the Food section for details." },
@@ -578,7 +578,7 @@
         },
         {
           "h": "Third-party services",
-          "p": "Our website may use third-party services such as Google Maps (for embedded maps and location data), Google Analytics (for traffic analysis), and public image galleries. These services each have their own privacy policies."
+          "p": "If you allow analytics in Cookie Settings, Google Analytics measures eligible page visits and may set analytics cookies. The site sends the page address without the query string or fragment. Google Maps, PAGASA forecasts, public photo sources and Trip.com bookings are governed by their own policies when you visit their services. Trip.com may use referral parameters on marked affiliate links."
         },
         {
           "h": "Your rights",
@@ -602,7 +602,7 @@
         },
         {
           "h": "Content use",
-          "p": "All content on this site is provided for reference only. We are an independent third-party travel information website and are not affiliated with any tourist attraction, government agency, wind farm operator, or commercial entity."
+          "p": "All content on this site is provided for reference only. We are an independent travel information website with no affiliation to the attraction, government agencies or the wind farm operator. Bookings made through marked affiliate links are handled by the third-party booking service and may earn us a commission."
         },
         {
           "h": "Accuracy of information",
@@ -623,7 +623,7 @@
       "lastUpdated": "Last updated: October 2026",
       "sections": [
         {
-          "h": "We use cookies to improve your browsing experience. You can manage your preferences below.",
+          "h": "Optional analytics starts only after you allow it below. You can turn it off at any time.",
           "p": ""
         },
         {
@@ -635,9 +635,9 @@
         },
         {
           "h": "Analytics cookies",
-          "p": "They help us understand how visitors interact with our website by collecting anonymous usage data.",
+          "p": "Optional Google Analytics measures site usage after you give permission. Turning it off stops tracking on this site and clears its analytics cookies.",
           "cookies": [
-            { "name": "Google Analytics", "desc": "Collects anonymous information about how visitors use our site.", "active": true, "onLabel": "Active", "offLabel": "Inactive" }
+            { "name": "Google Analytics", "desc": "Optional Google Analytics measures site usage after you give permission. Turning it off stops tracking on this site and clears its analytics cookies.", "active": false, "onLabel": "Active", "offLabel": "Inactive" }
           ]
         },
         {
@@ -656,7 +656,7 @@
         },
         {
           "h": "Consent management",
-          "p": "You can change your cookie settings at any time. Please note that disabling certain cookies may affect the functionality of the site.",
+          "p": "Choose whether to allow optional analytics on this site. You can return here to change your choice at any time.",
           "actions": [
             { "label": "Save preferences", "primary": true },
             { "label": "Reject all", "primary": false }

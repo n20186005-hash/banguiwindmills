@@ -25,7 +25,7 @@ export default defineConfig({
           // 排除重定向页（根路径 301 到 /fil/、/km/ 旧路径），避免收录非内容页
           filter: (page) => {
             const { pathname } = new URL(page);
-            return pathname !== '/' && !pathname.startsWith('/km/');
+            return pathname !== '/' && !pathname.startsWith('/km/') && !pathname.startsWith('/analytics-frame/');
           },
         }),
         {

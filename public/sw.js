@@ -13,6 +13,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.pathname === '/analytics-frame/' || url.pathname === '/analytics-consent.js' ||
+      ['googletagmanager.com', 'google-analytics.com', 'analytics.google.com']
+        .some(host => url.hostname === host || url.hostname.endsWith('.' + host))) return;
 
   event.respondWith(
     fetch(request)

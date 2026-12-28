@@ -17,6 +17,24 @@ const LANG_MAP = { en, zh, fil };
 const t = LANG_MAP[lang as 'en' | 'zh' | 'fil'];
 const currentLang = lang as 'en' | 'zh' | 'fil';
 
+const consent = {
+  en: {
+    title: 'Analytics preferences', on: 'Analytics is allowed.', off: 'Analytics is off.',
+    error: 'Analytics is off or your browser could not save the preference.',
+    allow: 'Allow analytics', deny: 'Turn off analytics',
+  },
+  zh: {
+    title: '访问统计设置', on: '已允许访问统计。', off: '访问统计已关闭。',
+    error: '访问统计已关闭，或浏览器无法保存设置。',
+    allow: '允许访问统计', deny: '关闭访问统计',
+  },
+  fil: {
+    title: 'Mga setting sa analytics', on: 'Pinahihintulutan ang analytics.', off: 'Naka-off ang analytics.',
+    error: 'Naka-off ang analytics o hindi na-save ng browser ang setting.',
+    allow: 'Payagan ang analytics', deny: 'I-off ang analytics',
+  },
+}[currentLang];
+
 import BaseLayout from '../../components/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -51,29 +69,30 @@ import Footer from '../../components/Footer.astro';
                     <h3 class="font-semibold text-navy m-0">{cookie.name}</h3>
                     <p class="text-sm text-stone mb-0 mt-1">{cookie.desc}</p>
                   </div>
-                  <span class={`badge ${cookie.active ? '' : 'bg-stone/10 text-stone'}`}>
+                  {cookie.name !== 'Google Analytics' && <span class={`badge ${cookie.active ? '' : 'bg-stone/10 text-stone'}`}>
                     {cookie.active ? cookie.onLabel : cookie.offLabel}
-                  </span>
+                  </span>}
                 </div>
-              ))}
-            </div>
-          )}
-          {section.actions && section.actions.length > 0 && (
-            <div class="flex flex-wrap gap-3 mt-4">
-              {section.actions.map((action: any) => (
-                <button
-                  class={`px-5 py-2.5 rounded-lg font-medium transition-all ${action.primary
-                    ? 'bg-sky text-white hover:bg-sky/90 shadow-sm'
-                    : 'border border-stone/20 text-navy hover:bg-turbine'
-                  }`}
-                >
-                  {action.label}
-                </button>
               ))}
             </div>
           )}
         </section>
       ))}
+      <section
+        id="analytics-settings"
+        class="not-prose mb-10"
+        data-analytics-settings
+        data-on={consent.on}
+        data-off={consent.off}
+        data-error={consent.error}
+      >
+        <h2 class="mb-3 text-xl font-semibold text-navy">{consent.title}</h2>
+        <p role="status" class="mb-4 text-stone">{consent.off}</p>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" disabled data-analytics-allow class="rounded-lg bg-navy px-5 py-3 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-50">{consent.allow}</button>
+          <button type="button" disabled data-analytics-deny class="rounded-lg border border-navy px-5 py-3 font-semibold text-navy focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-50">{consent.deny}</button>
+        </div>
+      </section>
     </article>
   </main>
   <Footer t={t} lang={currentLang} />

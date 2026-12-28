@@ -55,7 +55,7 @@
     "reviewsSuffix": "na pagsusuri",
     "ctaMaps": "Buksan sa Google Maps",
     "ctaExplore": "Tuklasin",
-    "independentNote": "Libre bisitahin — ang pampublikong lugar ng pagtingin ay walang bayad sa pagpasok. Isang independiyente at hindi-kumikita na gabay para sa mga bisita.",
+    "independentNote": "Libre bisitahin — ang pampublikong lugar ng pagtingin ay walang bayad sa pagpasok. Isa itong independiyenteng gabay para sa mga bisita.",
     "facts": [
       { "k": "Uri", "v": "Parke ng Hangin / Tanawin" },
       { "k": "Lokasyon", "v": "Ilocos Norte, Pilipinas" },
@@ -403,10 +403,10 @@
   },
   "footer": {
     "siteName": "Bangui Windmills",
-    "tagline": "Independiyenteng impormasyon para sa mga bisita na hindi-kumikita",
-    "rights": "Isang independiyente at hindi-kumikita na proyekto ng impormasyon para sa mga bisita. Hindi kaanib sa anumang ahensya ng gobyerno o opisyal na organisasyon. Walang anumang komersyal na rekomendasyon.",
+    "tagline": "Independiyenteng impormasyon para sa mga bisita",
+    "rights": "Isa itong independiyenteng gabay para sa mga bisita. May malinaw na markang affiliate link ang ilang pahina tungkol sa matutuluyan.",
     "missionTitle": "Tungkol sa site na ito",
-    "missionText": "Ito ay isang independyente, hindi-kumikita na proyekto ng impormasyon para sa mga bisita na walang kaugnayan sa anumang ahensya ng gobyerno, operator ng pasilidad, o organisasyon ng turismo. Ang impormasyon tungkol sa atraksyon ay pinagsama-sama at sinuri mula sa mga pampublikong sanggunian mula sa mga opisina ng turismo ng Ilocos Norte at sa Kagawaran ng Turismo (DOT). Naglalaman ito ng walang anumang komersyal na rekomendasyon, bayad na ranggo, o promosyon.",
+    "missionText": "Independiyente ang gabay na ito at walang kaugnayan sa ahensya ng gobyerno, operator ng wind farm, o organisasyon ng turismo. Sinuri ang impormasyon gamit ang pampublikong sanggunian ng mga tanggapan ng turismo ng Ilocos Norte at ng Kagawaran ng Turismo (DOT). Maaari kaming makatanggap ng komisyon mula sa mga reserbasyong ginawa sa mga link na may markang affiliate.",
     "exploreTitle": "Tuklasin",
     "resourcesTitle": "Mga pampublikong sanggunian",
     "resources": [
@@ -445,7 +445,7 @@
   "amenities": {
     "eyebrow": "Mga Serbisyo para sa Bisita",
     "title": "Mga Pasilidad at Serbisyo sa Paligid",
-    "subtitle": "Bilang isang gabay na hindi-kumikita, nililista namin ang mga uri ng serbisyo sa paligid ng site — hindi ang mga partikular na negosyo — upang makapagplano ka nang malaya at neutral.",
+    "subtitle": "Inililista sa bahaging ito ang mga uri ng serbisyong malapit sa pasyalan para makapagplano ka nang sarili.",
     "categories": [
       { "icon": "restroom", "title": "Mga Pampublikong Banyo", "body": "May simpleng pampublikong banyo malapit sa pangunahing viewing area at sa baywalk ng bayan. Magdala ng sariling tissue at alcohol." },
       { "icon": "dining", "title": "Pagkain at Inumin", "body": "Ang lokal na meryenda at inumin ay ibinebenta ng mga stall sa tabi ng kalsada malapit sa pangunahing grupo ng turbine — kabilang ang sikat na Ilocos empanada. Tingnan ang seksyong Pagkain." },
@@ -580,7 +580,7 @@
         },
         {
           "h": "Mga serbisyo ng third-party",
-          "p": "Ang aming website ay maaaring gumamit ng mga serbisyo ng third-party tulad ng Google Maps (para sa mga naka-embed na mapa at datos ng lokasyon), Google Analytics (para sa pagsusuri ng trapiko), at mga pampublikong galeriya ng larawan. Ang mga serbisyong ito ay may kani-kanilang mga patakaran sa privacy.",
+          "p": "Kapag pinayagan mo ang analytics sa Mga Setting ng Cookie, sinusukat ng Google Analytics ang pagbisita sa mga naaangkop na pahina at maaari itong maglagay ng analytics cookie. Ipinapadala ang address ng pahina nang walang query o fragment. Kapag binuksan mo ang Google Maps, opisyal na taya ng PAGASA, mga pampublikong pinagmulan ng larawan o pagpapareserba sa Trip.com, umiiral ang kani-kanilang patakaran. Maaaring gamitin ng Trip.com ang mga referral parameter sa mga link na may markang affiliate.",
           "li": []
         },
         {
@@ -606,7 +606,7 @@
         },
         {
           "h": "Paggamit ng nilalaman",
-          "p": "Ang lahat ng nilalaman sa site na ito ay para sa sanggunian lamang. Kami ay isang independyenteng third-party na website ng impormasyon sa paglalakbay at hindi kaanib sa anumang atraksyong panturista, ahensya ng gobyerno, operator ng pasilidad, o komersyal na entidad.",
+          "p": "Ang nilalaman ng site ay para sa sanggunian. Isa itong independiyenteng gabay sa paglalakbay at walang kaugnayan sa pasyalan, ahensya ng gobyerno, o operator ng wind farm. Ang mga reserbasyon mula sa mga link na may markang affiliate ay pinoproseso ng panlabas na serbisyo sa pagpapareserba at maaari kaming makatanggap ng komisyon.",
           "li": []
         },
         {
@@ -631,7 +631,7 @@
       "lastUpdated": "Huling na-update: Oktubre 2026",
       "sections": [
         {
-          "h": "Gumagamit kami ng cookie para pagbutihin ang inyong karanasan sa pagba-browse. Maaari mong pamahalaan ang inyong mga kagustuhan sa ibaba.",
+          "h": "Magsisimula lamang ang opsiyonal na analytics kapag pinayagan mo ito sa ibaba. Maaari mo itong i-off anumang oras.",
           "p": "",
           "li": []
         },
@@ -644,9 +644,9 @@
         },
         {
           "h": "Cookie para sa pagsusuri",
-          "p": "Tinutulungan kaming maunawaan kung paano nakikipag-ugnayan ang mga bisita sa aming website sa pamamagitan ng pagkolekta ng hindi kilalang datos ng paggamit.",
+          "p": "Sinusukat ng Google Analytics ang paggamit ng site kapag pinayagan mo ito. Kapag in-off mo ito, hihinto ang analytics sa site at aalisin ang mga analytics cookie nito.",
           "cookies": [
-            { "name": "Google Analytics", "desc": "Kinokolekta ang hindi kilalang impormasyon tungkol sa kung paano ginagamit ng mga bisita ang aming site.", "active": true, "onLabel": "Aktibo", "offLabel": "Hindi Aktibo" }
+            { "name": "Google Analytics", "desc": "Sinusukat ng Google Analytics ang paggamit ng site kapag pinayagan mo ito. Kapag in-off mo ito, hihinto ang analytics sa site at aalisin ang mga analytics cookie nito.", "active": false, "onLabel": "Aktibo", "offLabel": "Hindi Aktibo" }
           ]
         },
         {
@@ -665,7 +665,7 @@
         },
         {
           "h": "Pamamahala ng pahintulot",
-          "p": "Maaari mong baguhin ang inyong mga setting ng cookie anumang oras. Tandaan na ang pag-disable ng ilang cookie ay maaaring makaapekto sa paggana ng website.",
+          "p": "Piliin kung papayagan ang opsiyonal na analytics. Maaari kang bumalik dito anumang oras upang baguhin ang iyong pasya.",
           "actions": [
             { "label": "I-save ang mga kagustuhan", "primary": true },
             { "label": "Tanggihan ang lahat", "primary": false }
