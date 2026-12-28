@@ -54,14 +54,14 @@ const mapId = `route-map-title-${route}`;
   {map.river && <path d={map.river} fill="none" stroke="#8fbdbf" stroke-width="6" stroke-linecap="round" />}
   <path d={map.path} fill="none" stroke="#fffbf3" stroke-width="11" stroke-linecap="round" />
   <path d={map.path} fill="none" stroke={map.color} stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round" />
-  <g fill="#405764" transform="translate(563 42)" text-anchor="middle">
+  <g class="route-map-compass" fill="#405764" transform="translate(563 42)" text-anchor="middle">
     <text y="-14" font-family="system-ui, sans-serif" font-size="18" font-weight="700">N</text>
     <path d="M0 -8L8 17 0 12 -8 17Z" />
   </g>
   {map.points.map(([x, y], index) => (
     <g transform={`translate(${x} ${y})`} text-anchor="middle">
       <circle r="20" fill={map.color} stroke="#fffdf6" stroke-width="3" />
-      <text fill="white" y="7" font-family="system-ui, sans-serif" font-size="22" font-weight="750">{index + 1}</text>
+      <text class="route-map-stop" fill="white" y="7" font-family="system-ui, sans-serif" font-size="22" font-weight="750">{index + 1}</text>
     </g>
   ))}
 </svg>
@@ -73,5 +73,19 @@ const mapId = `route-map-title-${route}`;
     height: auto;
     border: 1px solid #d8dfdc;
     border-radius: 0.75rem;
+  }
+  @media (max-width: 639px) {
+    .route-map-compass {
+      translate: 0 6px;
+    }
+
+    .route-map-compass text {
+      font-size: 30px;
+    }
+
+    .route-map-stop {
+      font-size: 34px;
+      translate: 0 5px;
+    }
   }
 </style>
