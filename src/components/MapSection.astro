@@ -1,6 +1,11 @@
 ---
 import { attraction, mapsUrl } from '../config';
-const { t } = Astro.props;
+const { t, lang } = Astro.props;
+const loadLabel = {
+  en: 'Load Google Maps',
+  zh: '加载 Google 地图',
+  fil: 'I-load ang Google Maps',
+}[lang as 'en' | 'zh' | 'fil'];
 ---
 
 <section id="map-section" class="section">
@@ -16,13 +21,24 @@ const { t } = Astro.props;
     </div>
 
     <div class="reveal map-container mx-auto max-w-4xl shadow-lg">
-      <iframe
-        src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3803.926588422!2d120.7155353!3d18.5285706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3389254c5574a46d%3A0xf1e2525a3b963752!2sBangui%20Windmills!5e0!3m2!1sen!2sph!4v1690000000000!5m2!1sen!2sph`}
-        title="Bangui Windmills — Google Maps"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-      ></iframe>
+      <div class="absolute inset-0 grid place-items-center bg-turbine/50 px-4" data-map-placeholder>
+        <button
+          type="button"
+          hidden
+          data-map-load
+          class="rounded-full bg-ocean px-5 py-2.5 text-sm font-semibold text-white hover:bg-ocean-dark focus-visible:outline-2 focus-visible:outline-offset-4"
+        >{loadLabel}</button>
+        <noscript><a href={mapsUrl} rel="noreferrer" class="text-ocean underline">{t.map.openLabel}</a></noscript>
+      </div>
+      <template data-map-frame>
+        <iframe
+          src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3803.926588422!2d120.7155353!3d18.5285706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3389254c5574a46d%3A0xf1e2525a3b963752!2sBangui%20Windmills!5e0!3m2!1sen!2sph!4v1690000000000!5m2!1sen!2sph`}
+          title="Bangui Windmills — Google Maps"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </template>
     </div>
 
     <div class="reveal mt-8 text-center">
@@ -50,3 +66,19 @@ const { t } = Astro.props;
     </div>
   </div>
 </section>
+
+<script>
+  const placeholder = document.querySelector('[data-map-placeholder]');
+  const button = placeholder?.querySelector('[data-map-load]');
+  const template = document.querySelector('[data-map-frame]');
+
+  if (placeholder && button instanceof HTMLButtonElement && template instanceof HTMLTemplateElement) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const frame = template.content.querySelector('iframe')?.cloneNode(true);
+      if (!(frame instanceof HTMLIFrameElement)) return;
+      placeholder.replaceWith(frame);
+      frame.focus();
+    }, { once: true });
+  }
+</script>

@@ -102,6 +102,8 @@ const structuredData = {
     {altLinks.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
 
+    <slot name="head" />
+
     <!-- Open Graph -->
     <meta property="og:title" content={title ?? t.meta.ogTitle} />
     <meta property="og:description" content={description ?? t.meta.ogDescription} />
