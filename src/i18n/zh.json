@@ -566,7 +566,7 @@
         },
         {
           "h": "第三方服务",
-          "p": "在 Cookie 设置中允许访问统计后，Google Analytics 会统计适用页面的访问，并可能设置分析 Cookie。本站发送的页址不含查询参数或片段。访问 Google 地图、PAGASA 官方预报、公开图片来源或 Trip.com 预订服务时，适用各服务自己的隐私政策。Trip.com 可能使用已标示推广链接中的推荐参数。",
+          "p": "在 Cookie 设置中允许访问统计后，Google Analytics 会统计适用页面的访问，并可能设置分析 Cookie。本站发送的页址不含查询参数或片段。访问 Google 地图、PAGASA 官方预报、公开图片来源或 Trip.com 预订服务时，适用各服务自己的隐私政策。Trip.com 可能使用已标示推广链接中的推荐参数。 正式网站也使用 Cloudflare Web Analytics 衡量页面性能，这项服务不使用 Cookie。",
           "li": []
         },
         {
@@ -617,8 +617,8 @@
       "lastUpdated": "最后更新时间：2026 年 10 月",
       "sections": [
         {
-          "h": "访问统计只有在你下方主动允许后才会启用，可随时关闭。",
-          "p": "",
+          "h": "Google Analytics 仅在你下方主动允许后才会启用，可随时关闭。",
+          "p": "正式网站使用 Cloudflare Web Analytics 衡量页面性能，这项服务不使用 Cookie。",
           "li": []
         },
         {
@@ -651,7 +651,7 @@
         },
         {
           "h": "同意管理",
-          "p": "你可以在下方选择是否允许访问统计，并随时返回更改。",
+          "p": "你可以在下方选择是否允许 Google Analytics，并随时返回更改。",
           "actions": [
             { "label": "保存偏好设置", "primary": true },
             { "label": "拒绝一切", "primary": false }

@@ -580,7 +580,7 @@
         },
         {
           "h": "Mga serbisyo ng third-party",
-          "p": "Kapag pinayagan mo ang analytics sa Mga Setting ng Cookie, sinusukat ng Google Analytics ang pagbisita sa mga naaangkop na pahina at maaari itong maglagay ng analytics cookie. Ipinapadala ang address ng pahina nang walang query o fragment. Kapag binuksan mo ang Google Maps, opisyal na taya ng PAGASA, mga pampublikong pinagmulan ng larawan o pagpapareserba sa Trip.com, umiiral ang kani-kanilang patakaran. Maaaring gamitin ng Trip.com ang mga referral parameter sa mga link na may markang affiliate.",
+          "p": "Kapag pinayagan mo ang analytics sa Mga Setting ng Cookie, sinusukat ng Google Analytics ang pagbisita sa mga naaangkop na pahina at maaari itong maglagay ng analytics cookie. Ipinapadala ang address ng pahina nang walang query o fragment. Kapag binuksan mo ang Google Maps, opisyal na taya ng PAGASA, mga pampublikong pinagmulan ng larawan o pagpapareserba sa Trip.com, umiiral ang kani-kanilang patakaran. Maaaring gamitin ng Trip.com ang mga referral parameter sa mga link na may markang affiliate. Sa live na site, sinusukat din ng Cloudflare Web Analytics ang performance ng pahina nang hindi gumagamit ng cookies.",
           "li": []
         },
         {
@@ -631,8 +631,8 @@
       "lastUpdated": "Huling na-update: Oktubre 2026",
       "sections": [
         {
-          "h": "Magsisimula lamang ang opsiyonal na analytics kapag pinayagan mo ito sa ibaba. Maaari mo itong i-off anumang oras.",
-          "p": "",
+          "h": "Magsisimula lamang ang Google Analytics kapag pinayagan mo ito sa ibaba. Maaari mo itong i-off anumang oras.",
+          "p": "Sinusukat ng Cloudflare Web Analytics ang performance ng pahina sa live na site nang hindi gumagamit ng cookies.",
           "li": []
         },
         {
@@ -665,7 +665,7 @@
         },
         {
           "h": "Pamamahala ng pahintulot",
-          "p": "Piliin kung papayagan ang opsiyonal na analytics. Maaari kang bumalik dito anumang oras upang baguhin ang iyong pasya.",
+          "p": "Piliin kung papayagan ang Google Analytics. Maaari kang bumalik dito anumang oras upang baguhin ang iyong pasya.",
           "actions": [
             { "label": "I-save ang mga kagustuhan", "primary": true },
             { "label": "Tanggihan ang lahat", "primary": false }

@@ -578,7 +578,7 @@
         },
         {
           "h": "Third-party services",
-          "p": "If you allow analytics in Cookie Settings, Google Analytics measures eligible page visits and may set analytics cookies. The site sends the page address without the query string or fragment. Google Maps, PAGASA forecasts, public photo sources and Trip.com bookings are governed by their own policies when you visit their services. Trip.com may use referral parameters on marked affiliate links."
+          "p": "If you allow analytics in Cookie Settings, Google Analytics measures eligible page visits and may set analytics cookies. The site sends the page address without the query string or fragment. Google Maps, PAGASA forecasts, public photo sources and Trip.com bookings are governed by their own policies when you visit their services. Trip.com may use referral parameters on marked affiliate links. On the live site, Cloudflare Web Analytics also measures page performance without using cookies."
         },
         {
           "h": "Your rights",
@@ -623,8 +623,8 @@
       "lastUpdated": "Last updated: October 2026",
       "sections": [
         {
-          "h": "Optional analytics starts only after you allow it below. You can turn it off at any time.",
-          "p": ""
+          "h": "Google Analytics starts only after you allow it below. You can turn it off at any time.",
+          "p": "Cloudflare Web Analytics measures page performance on the live site without using cookies."
         },
         {
           "h": "Essential cookies",
@@ -656,7 +656,7 @@
         },
         {
           "h": "Consent management",
-          "p": "Choose whether to allow optional analytics on this site. You can return here to change your choice at any time.",
+          "p": "Choose whether to allow Google Analytics. You can return here to change your choice at any time.",
           "actions": [
             { "label": "Save preferences", "primary": true },
             { "label": "Reject all", "primary": false }
