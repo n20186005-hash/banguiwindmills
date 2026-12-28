@@ -2,6 +2,7 @@
 import en from '../../i18n/en.json';
 import zh from '../../i18n/zh.json';
 import fil from '../../i18n/fil.json';
+import { routeCopy } from '../../i18n/map-itinerary';
 
 export function getStaticPaths() {
   return ['en', 'zh', 'fil', 'km'].map((lang) => ({ params: { lang } }));
@@ -102,6 +103,11 @@ import Footer from '../../components/Footer.astro';
       </ul>
     </section>
     <SeasonalStrategy t={t} />
+    <div class="mx-auto max-w-7xl px-5">
+      <a class="inline-flex min-h-12 items-center rounded-sm py-2 font-semibold text-ocean-dark underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4" href={`/${currentLang}/guides/ilocos-norte-travel-map/`}>
+        {routeCopy[currentLang].link}
+      </a>
+    </div>
     <Itineraries t={t} />
     <Responsibility t={t} />
     <Gallery t={t} lang={currentLang} />

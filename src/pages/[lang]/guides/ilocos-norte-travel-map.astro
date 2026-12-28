@@ -1,0 +1,120 @@
+---
+import en from '../../../i18n/en.json';
+import fil from '../../../i18n/fil.json';
+import zh from '../../../i18n/zh.json';
+import BaseLayout from '../../../components/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import RouteMap from '../../../components/RouteMap.astro';
+import { mapsUrl } from '../../../config';
+import { routeCopy, routeIds, stopSlugs } from '../../../i18n/map-itinerary';
+
+const languages = [
+  { code: 'fil', html: 'tl', name: 'Filipino' },
+  { code: 'en', html: 'en', name: 'English' },
+  { code: 'zh', html: 'zh', name: '简体中文' },
+] as const;
+
+export function getStaticPaths() {
+  return ['fil', 'en', 'zh'].map(lang => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as keyof typeof routeCopy;
+const t = { en, fil, zh }[lang];
+const c = routeCopy[lang];
+const guidePath = (code: string) => `/${code}/guides/ilocos-norte-travel-map/`;
+const sources = [
+  'https://www.ilocosnorte.ph/tour',
+  'https://www.ilocosnorte.ph/tour/fees',
+  'https://www.tourism.gov.ph/dot/news/pbbm-frasco-lead-inauguration-of-tourist-rest-area-in-pagudpud/',
+  'https://www.pagasa.dost.gov.ph/',
+  'https://ehotlines.e.gov.ph/',
+];
+---
+<BaseLayout t={t} lang={lang} pagePath={guidePath(lang)} title={c.title} description={c.description} articleHeadline={c.h1}>
+  <Header t={t} lang={lang} mapHref={mapsUrl} />
+  <main class="mx-auto max-w-4xl px-5 pt-28 pb-16">
+    <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" aria-label={lang === 'zh' ? '攻略语言' : lang === 'fil' ? 'Mga wika ng gabay' : 'Guide languages'}>
+      {languages.map(language => (
+        language.code === lang
+          ? <span lang={language.html} aria-current="page" class="font-semibold">{language.name}</span>
+          : <a class="guide-link inline-flex min-h-12 items-center" href={guidePath(language.code)} hreflang={language.html} lang={language.html}>{language.name}</a>
+      ))}
+    </nav>
+    <h1 class="mt-4 text-3xl leading-tight font-bold tracking-tight text-navy sm:text-5xl">{c.h1}</h1>
+    <p class="mt-5 text-lg leading-relaxed">{c.intro}</p>
+    <nav aria-label={c.jump} class="mt-7 rounded-xl bg-turbine/40 p-4">
+      <h2 class="mb-2 text-xl font-semibold">{c.jump}</h2>
+      <ul class="grid gap-x-5 sm:grid-cols-2">
+        {routeIds.map((id, index) => (
+          <li><a class="guide-link inline-flex min-h-12 items-center py-2" href={`#${id}`}>{c.headings[index]}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {c.routes.map((route, index) => (
+      <section id={routeIds[index]} class="mt-12 scroll-mt-24 border-b border-turbine pb-10">
+        <h2 class="text-2xl font-bold sm:text-3xl">{c.headings[index]}</h2>
+        <p class="mt-2 font-semibold text-ocean-dark">{c.times[index]}</p>
+        <p class="mt-3 leading-relaxed">{route.lead}</p>
+        <figure class="mt-5">
+          <RouteMap route={index} label={c.schematic} stops={route.stops.map(([name], stop) => `${stop + 1}. ${name}`)} />
+          <figcaption class="mt-2 text-sm text-stone">{c.schematic}</figcaption>
+        </figure>
+        <ol class="mt-5 grid gap-3">
+          {route.stops.map(([name, visit], stop) => {
+            const slug = stopSlugs[index][stop];
+            const href = slug ? `/${lang}/nearby/${slug}/` : `/${lang}/`;
+            return (
+              <li class="flex items-start gap-3 rounded-lg border border-turbine px-3 pb-3">
+                <span class="mt-3 inline-grid size-7 shrink-0 place-items-center rounded-full bg-navy text-sm font-bold text-white" aria-hidden="true">{stop + 1}</span>
+                <div>
+                  <a class="guide-link inline-flex min-h-12 items-center py-2 font-semibold" href={href}>{name}</a>
+                  <p class="leading-relaxed">{visit}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p class="mt-5 rounded-lg bg-turbine/40 p-4 leading-relaxed">{route.notes}</p>
+      </section>
+    ))}
+
+    <section class="mt-10">
+      <h2 class="text-2xl font-bold">{c.tipsHeading}</h2>
+      <ul class="mt-4 list-disc space-y-3 pl-5 leading-relaxed">
+        {c.tips.map(tip => <li>{tip}</li>)}
+      </ul>
+    </section>
+    <section class="mt-10">
+      <h2 class="text-2xl font-bold">{c.faqHeading}</h2>
+      {c.faq.map(([question, answer]) => (
+        <div class="mt-5">
+          <h3 class="font-semibold">{question}</h3>
+          <p class="mt-1 leading-relaxed">{answer}</p>
+        </div>
+      ))}
+    </section>
+    <section class="mt-10">
+      <h2 class="text-2xl font-bold">{c.sourcesHeading}</h2>
+      <ul class="mt-2">
+        {sources.map((source, index) => <li><a class="guide-link inline-flex min-h-12 items-center py-2" href={source}>{c.sourceNames[index]}</a></li>)}
+      </ul>
+    </section>
+    <a class="guide-link mt-6 inline-flex min-h-12 items-center font-semibold" href={`/${lang}/`}>{c.back}</a>
+  </main>
+  <Footer t={t} lang={lang} mapHref={mapsUrl} />
+</BaseLayout>
+
+<style>
+  .guide-link {
+    color: #175a71;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .guide-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 0.125rem;
+  }
+</style>

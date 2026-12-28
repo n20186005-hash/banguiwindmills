@@ -1,0 +1,77 @@
+---
+const { stops, route, label } = Astro.props as { stops: string[]; route: number; label: string };
+const maps = [
+  {
+    color: '#8a4a35',
+    water: 'M0 0H230C203 34 159 49 146 75S151 127 119 145 115 186 86 208 89 243 61 280H0Z',
+    hills: 'M356 280Q404 199 473 184T600 129V280Z',
+    river: 'M600 246Q475 214 388 243T70 254',
+    path: 'M282 239Q271 225 248 219T220 196Q198 170 218 143T192 92L178 77',
+    points: [[282, 239], [248, 219], [178, 77]],
+  },
+  {
+    color: '#286047',
+    water: 'M0 0H600V74C515 111 449 103 390 97S289 77 228 90 151 106 99 114 37 160 0 151Z',
+    hills: 'M0 280V210Q105 151 203 197T387 193 600 171V280Z',
+    river: 'M351 280Q326 211 207 215T62 142',
+    path: 'M168 224Q104 203 117 164T182 125Q209 113 235 107L249 95Q280 130 316 136T466 109',
+    points: [[168, 224], [249, 95], [466, 109]],
+  },
+  {
+    color: '#176584',
+    water: 'M0 0H600V81Q553 118 510 100T442 79 376 114 315 126 248 73 174 93 124 147 92 190 34 208 0 237Z',
+    hills: 'M111 280Q134 233 212 220T330 187 498 188 600 168V280Z',
+    river: '',
+    path: 'M95 202Q143 203 160 171T176 127Q183 114 205 108Q204 134 235 142T314 138 365 135 417 104Q435 135 494 143T549 119L560 113',
+    points: [[95, 202], [205, 108], [417, 104], [560, 113]],
+  },
+  {
+    color: '#8a511c',
+    water: 'M224 50Q279 20 320 51T370 81 390 125 353 151 297 140 261 151 221 128 203 90 224 50Z',
+    hills: 'M0 280V142Q80 118 139 150T247 172 357 201 490 204 600 155V280Z',
+    river: '',
+    path: 'M122 233Q144 216 205 218T322 195 410 166L424 140Q472 140 460 100T381 45 228 34L195 71',
+    points: [[122, 233], [424, 140], [195, 71]],
+  },
+  {
+    color: '#654783',
+    water: 'M0 0H75Q64 95 29 128T0 161Z',
+    hills: 'M600 0H439Q462 48 417 110T458 200 509 280H600Z',
+    river: 'M600 85Q481 136 358 100T213 76 115 57 57 47',
+    path: 'M343 233Q267 220 277 187T293 141Q300 119 345 115Q320 129 284 127T238 113 213 90L191 62',
+    points: [[343, 233], [345, 115], [191, 62]],
+  },
+];
+
+const map = maps[route];
+const mapId = `route-map-title-${route}`;
+---
+<svg class="route-map" viewBox="0 0 600 280" width="600" height="280" role="img" aria-labelledby={mapId} xmlns="http://www.w3.org/2000/svg">
+  <title id={mapId}>{label}. {stops.join(' · ')}</title>
+  <rect width="600" height="280" fill="#f5ede0" />
+  <path d={map.hills} fill="#e3e9d6" />
+  <path d={map.water} fill="#d5edf0" stroke="#a8d1d0" stroke-width="2" stroke-linejoin="round" />
+  {map.river && <path d={map.river} fill="none" stroke="#8fbdbf" stroke-width="6" stroke-linecap="round" />}
+  <path d={map.path} fill="none" stroke="#fffbf3" stroke-width="11" stroke-linecap="round" />
+  <path d={map.path} fill="none" stroke={map.color} stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round" />
+  <g fill="#405764" transform="translate(563 42)" text-anchor="middle">
+    <text y="-14" font-family="system-ui, sans-serif" font-size="18" font-weight="700">N</text>
+    <path d="M0 -8L8 17 0 12 -8 17Z" />
+  </g>
+  {map.points.map(([x, y], index) => (
+    <g transform={`translate(${x} ${y})`} text-anchor="middle">
+      <circle r="20" fill={map.color} stroke="#fffdf6" stroke-width="3" />
+      <text fill="white" y="7" font-family="system-ui, sans-serif" font-size="22" font-weight="750">{index + 1}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .route-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #d8dfdc;
+    border-radius: 0.75rem;
+  }
+</style>

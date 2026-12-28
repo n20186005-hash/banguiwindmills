@@ -2,7 +2,7 @@
 import { getBaseUrl, attraction, mapsUrl, govtTourismUrl } from '../config';
 import '../global.css';
 
-const { t, lang, pagePath, title, description, preloadImage } = Astro.props;
+const { t, lang, pagePath, title, description, preloadImage, articleHeadline } = Astro.props;
 
 const baseUrl = getBaseUrl();
 
@@ -41,7 +41,17 @@ const ogLocale = localeMap[lang] || 'en_US';
 // ===== 结构化数据：TouristAttraction =====
 // 注意：必须在 frontmatter 中构建对象，再用 set:html 输出。
 // 若写成 <script is:inline>，Astro 不会解析其中的模板表达式，会输出字面量导致 JSON 无效。
-const structuredData = {
+const structuredData = articleHeadline ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonicalUrl}#article`,
+  headline: articleHeadline,
+  description: pageDesc,
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  image: [ogImage],
+  inLanguage: HREFLANG[lang] || lang,
+} : {
   '@context': 'https://schema.org',
   '@type': 'TouristAttraction',
   '@id': `${canonicalUrl}#attraction`,
@@ -107,7 +117,7 @@ const structuredData = {
     <!-- Open Graph -->
     <meta property="og:title" content={title ?? t.meta.ogTitle} />
     <meta property="og:description" content={description ?? t.meta.ogDescription} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={articleHeadline ? "article" : "website"} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={attraction.name} />
