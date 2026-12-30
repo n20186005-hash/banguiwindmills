@@ -31,6 +31,12 @@ export const stopSlugs = [
 
 export const routeCopy = {
   "en": {
+    "saudLodging": {
+      "heading": "Staying overnight in Saud",
+      "details": "Palm Grove Saud Holiday Complex Hotel is one lodging option in Pagudpud if you split the coast route over two days.",
+      "cta": "Check room rates on Trip.com",
+      "disclosure": "This is a Trip.com affiliate link. We may earn a commission if you book through it."
+    },
     "title": "Bangui Windmills Map Guide: 5 Ilocos Norte Routes",
     "h1": "Bangui Windmills and Ilocos Norte: five routes with maps",
     "description": "Plan five Ilocos Norte routes around Bangui Windmills, with stop-by-stop maps, driving times, beach access and wet-weather alternatives.",
@@ -184,6 +190,12 @@ export const routeCopy = {
     ]
   },
   "zh": {
+    "saudLodging": {
+      "heading": "在 Saud 过夜",
+      "details": "如果把海岸路线分两天走，Pagudpud 的 Palm Grove Saud Holiday Complex Hotel 是其中一个住宿选择。",
+      "cta": "在 Trip.com 查询房价",
+      "disclosure": "这是 Trip.com 联盟推广链接。通过此链接预订住宿，本站可能获得佣金。"
+    },
     "title": "Bangui 风车地图攻略｜北伊罗戈 5 条自驾路线",
     "h1": "Bangui 风车与北伊罗戈：五条路线地图攻略",
     "description": "按五张示意图串游 Bangui 风车与北伊罗戈：查人文、生态、滨海、亲子及乡野路线，掌握接驳时间和雨天备选。",
@@ -337,6 +349,12 @@ export const routeCopy = {
     ]
   },
   "fil": {
+    "saudLodging": {
+      "heading": "Pagpapalipas ng gabi sa Saud",
+      "details": "Kung hahatiin mo sa dalawang araw ang ruta sa baybayin, isa sa mga puwedeng tuluyan sa Pagudpud ang Palm Grove Saud Holiday Complex Hotel.",
+      "cta": "Tingnan ang presyo ng kuwarto sa Trip.com",
+      "disclosure": "Affiliate link ito ng Trip.com. Maaari kaming kumita ng komisyon kung magpapareserba ka sa pamamagitan nito."
+    },
     "title": "Mapa ng Bangui Windmills: 5 Ruta sa Ilocos Norte",
     "h1": "Bangui Windmills at Ilocos Norte: limang rutang may mapa",
     "description": "Pumili ng limang ruta sa Ilocos Norte mula Bangui Windmills. May mapa, oras ng biyahe, daan sa beach at alternatibo kapag maulan.",

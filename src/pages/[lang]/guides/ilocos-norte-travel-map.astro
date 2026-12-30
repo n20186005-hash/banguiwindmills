@@ -23,6 +23,7 @@ const lang = Astro.params.lang as keyof typeof routeCopy;
 const t = { en, fil, zh }[lang];
 const c = routeCopy[lang];
 const guidePath = (code: string) => `/${code}/guides/ilocos-norte-travel-map/`;
+const saudHotelHref = 'https://www.trip.com/hotels/pagudpud-hotel-detail-6055958/palm-grove-saud-holiday-complex-hotel/?Allianceid=7974128&SID=300882170&trip_sub1=banguiwindmills&trip_sub3=D22802355';
 const sources = [
   'https://www.ilocosnorte.ph/tour',
   'https://www.ilocosnorte.ph/tour/fees',
@@ -77,6 +78,19 @@ const sources = [
           })}
         </ol>
         <p class="mt-5 rounded-lg bg-turbine/40 p-4 leading-relaxed">{route.notes}</p>
+        {routeIds[index] === 'coast' && (
+          <div class="mt-4 rounded-lg bg-slate-50 p-4 sm:p-5">
+            <h3 class="text-lg font-semibold">{c.saudLodging.heading}</h3>
+            <p class="mt-2 leading-relaxed">{c.saudLodging.details}</p>
+            <a
+              href={saudHotelHref}
+              rel="sponsored noopener noreferrer"
+              aria-describedby="saud-lodging-disclosure"
+              class="mt-4 inline-flex min-h-[64px] w-full items-center justify-center rounded-lg bg-[#0b2545] px-5 py-3 text-center text-[18px] font-bold text-white hover:bg-[#153958] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b2545] sm:w-auto sm:min-w-[280px]"
+            >{c.saudLodging.cta}</a>
+            <p id="saud-lodging-disclosure" class="mt-2 text-sm text-slate-700">{c.saudLodging.disclosure}</p>
+          </div>
+        )}
       </section>
     ))}
 
